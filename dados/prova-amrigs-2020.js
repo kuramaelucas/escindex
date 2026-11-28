@@ -757,7 +757,7 @@ window.EscDados.registrarQuestoes("prova-amrigs-2020", [
   gabarito:"",
   explicacaoGeral:"Questão anulada pela banca; o gabarito oficial não registra o motivo. Dicas do enunciado: **interação de fármacos com anticoncepcional oral** em quatro afirmativas. O ácido valproico não reduz a eficácia do anticoncepcional (V); o topiramato reduz o nível de etinilestradiol, mas só em doses **acima de 200 mg/dia** (V, com a ressalva de dose); o metronidazol não interage e não exige método de barreira (F); e o anticoncepcional de baixa dose tem baixo risco absoluto cardiovascular em mulheres saudáveis (V). A sequência que decorre disso é V – V – F – V, que é a alternativa C. A dependência de dose do topiramato torna a 2ª afirmativa passível de contestação, e por isso a questão foi anulada. A, B e D trazem sequências incompatíveis com esses fatos.",
   explicacoesAlternativas:{},
-  referencias:"World Health Organization. Medical eligibility criteria for contraceptive use, 5ª ed. Geneva: WHO, 2015.",
+  referencias:"World Health Organization. Medical eligibility criteria for contraceptive use, 5ª ed. Geneva: WHO, 2015. Conferido em 28/11/2026 na OMS, Medical eligibility criteria for contraceptive use, 6ª ed. (2025; resumo executivo enviado pela equipe e texto completo da IRIS/OMS): topiramate e outros anticonvulsivantes indutores diminuem a eficácia dos combinados (categoria 3), e o MEC não lista o valproato entre eles; a interação do ácido valproico não foi conferida em outra fonte. Questão anulada.",
   dificuldadeManual:"avancado", status:"anulada", motivoStatus:"Questão anulada pela banca no gabarito oficial.",
   estatisticas:{respostas:0, acertos:0, distribuicaoAlternativas:{}},
   criadoPor:"seed", criadoEm:"2026-10-04"
