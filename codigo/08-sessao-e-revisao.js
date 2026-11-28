@@ -39,14 +39,16 @@ function montarSessaoRecomendadaDeHoje(minutos){
   const u = usuarioAtual();
   const feitas = questoesRespondidasHoje(u.id);
   const crono = cronogramaDoUsuario(u);
-  // meta batida e cronograma do 6º ano passado da cota: a sessão extra não
-  // pode ser de 5 questões, que não dá para treinar prova
+  // cronograma do 6º ano passado da cota: a sessão não pode ser curta demais para treinar prova
   const piso = crono && feitas >= crono.questoesNoSistema ? crono.sessaoMinimaDeProva : 5;
-  // meta semanal: a sessão completa o que falta para ficar em dia (05b, progressoDaMeta)
-  const restante = Math.max(piso, progressoDaMeta(u).faltam);
+  // meta semanal: a sessão completa o que falta para ficar em dia (05b, progressoDaMeta);
+  // meta batida: vem a SESSÃO EXTRA, no tamanho escolhido em Ajustar meta (05b, tamanhoDaSessaoExtra)
+  const faltam = progressoDaMeta(u).faltam;
+  const restante = faltam > 0 ? Math.min(Math.max(piso, faltam), tamanhoDaSessaoDoUsuario(u)) : Math.max(piso, tamanhoDaSessaoExtra(u));
   // com tempo contado, o tamanho vem do ritmo da pessoa (ver abrirSessaoPorTempo)
-  const tamanho = minutos ? questoesQueCabemEm(u.id, minutos) : Math.min(restante, tamanhoDaSessaoDoUsuario(u));
-  iniciarSessaoComLista(montarSessaoDoDia(u.id, tamanho, feitas), "pratica");
+  const tamanho = minutos ? questoesQueCabemEm(u.id, minutos) : restante;
+  if(!minutos && faltam <= 0) toast("Meta batida: esta é uma sessão extra de "+tamanho+" "+plural(tamanho,"questão","questões")+" (muda em Ajustar meta).");
+  iniciarSessaoComLista(montarSessaoDoDia(u.id, tamanho, feitas), "pratica", true);
 }
 /* "Tempo contado?" — a pessoa diz quanto tempo tem e a sessão se monta para
    caber nele. Atalhos para os tempos comuns e um relógio editável (horas e
@@ -157,7 +159,21 @@ function adiantarTextoDaProximaSessao(){
     }catch(e){ console.warn("Não foi possível adiantar o texto da próxima sessão:", e); }
   }, 1500);
 }
-function iniciarSessaoComLista(itens, tipo){
+function iniciarSessaoComLista(itens, tipo, substituir){
+  // a fila guardada é uma só: começar outra lista por cima apagava, sem avisar, um conjunto
+  // pela metade (ex.: a prática de uma prova antiga, que não tem cronômetro). Pergunta antes.
+  const guardada = substituir ? null : sessaoEmAndamentoDe(usuarioAtual());
+  if(guardada && itens.length > 1 && respostasFeitas(guardada).length){
+    const tratar = ordem => { fecharModal(); if(ordem === "nova") iniciarSessaoComLista(itens, tipo, true); else retomarSessaoEmAndamento(); };
+    window._tratarListaPendente = tratar;
+    abrirModalTitulado("Você tem um conjunto pela metade", `
+      <p class="text-sm">Há ${respostasFeitas(guardada).length} de ${guardada.itens.length} ${flexionar(guardada.itens.length, "respondida(s)")} no conjunto que você começou${guardada.salvaEm ? " em " + formatDataBR(guardada.salvaEm) : ""}. Começar esta lista nova descarta o que falta daquele conjunto (as respostas já dadas continuam no histórico).</p>
+      <div class="flex gap-1 mt-3 quebra">
+        <button class="btn btn-primary" onclick="_tratarListaPendente('continuar')">Continuar o conjunto anterior</button>
+        <button class="btn btn-secondary" onclick="_tratarListaPendente('nova')">Começar esta lista nova</button>
+      </div>`);
+    return;
+  }
   // listas montadas à mão (favoritas, uma prova antiga) também não levam
   // questão à espera da figura — ver aguardaImagem()
   itens = semQuestoesRepetidas(itens.filter(it => !aguardaImagem(getQuestao(it.questaoId))));
@@ -464,6 +480,7 @@ function confirmarResposta(confianca){
   salvarSessaoEmAndamento();
   nuvemEnviarUrgenteLogo();   // a resposta e a fila aberta sobem já, para o outro aparelho não repetir
   render();
+  retroAoResponder(resp.correta, confianca);
 }
 /* Atalho de teclado para responder sem o mouse. No simulado em modo
    aprendizado (o único que tem "Confirmar resposta"), o espaço confirma. Na
@@ -806,6 +823,7 @@ function irParaIndiceDaSessao(indice){
   salvarSessaoEmAndamento();
   render();
   window.scrollTo(0, 0);
+  retroTransicao();
 }
 /* O cartão da questão em si — só ele. Marcar uma alternativa ou riscar outra
    muda esta parte e mais nada: o mapa, a barra e os botões continuam os

@@ -27,7 +27,7 @@ Veja também: **Puericultura** e **Prematuridade** (onde a profilaxia de ferro a
           prosa: `Classificar a anemia é procurar o mecanismo antes da causa: a medula responde (reticulócitos) ou não? E as hemácias saem pequenas, normais ou grandes? Cada combinação reduz a lista de causas a poucas, e só então se pede o exame específico. Quando outras linhagens também caem, o problema está na medula, e o mielograma entra.`,
           texto: `- Sangramento há 7 dias com reticulócitos 10%: **normocítica, hiper-regenerativa**. {q-adap24-023}
 - Pós-quimioterapia: **normocítica, hiporregenerativa**. {q-unifesp2024-033}
-- **Reticulócitos altos** indicam hemólise. {q-usp2023-053}
+- **Reticulócitos altos** indicam medula respondendo: hemólise ou perda aguda (bilirrubina indireta, DHL e haptoglobina separam). {q-usp2023-053}
 - Anemia com produção aumentada = reticulocitose; o índice de reticulócitos **corrige pelo grau** de anemia. {q-amrigs2025-009}
 - Artrite inflamatória: **reticulócitos baixos**. {q-usprp2026-095}
 - Hemogramas: hemólise (reticulócitos), doença crônica (ferritina alta), álcool (VCM alto), ferro (VCM baixo). {q-scmsp2021-002}
@@ -52,7 +52,7 @@ Veja também: **Puericultura** e **Prematuridade** (onde a profilaxia de ferro a
 - Mulher de 47 anos: perguntar o **fluxo menstrual**. {q-usprp2025-027}
 - Idoso: **sangramento digestivo**. {q-sessp2024-003,q-tp20231-015,q-sessp2025-014}
 - Idosa com ferropenia: **endoscopia**; com sangue oculto, **colonoscopia**. {q-usprp2025-071,q-einstein2023-073}
-- Bariátrica: **ferro endovenoso** (não absorve oral). {q-usp2024-041}
+- Bariátrica: a prova deu **ferro endovenoso** (absorve mal o oral); o oral pode ser tentado, e o venoso entra na falha, intolerância ou anemia importante. {q-usp2024-041}
 - Ferropenia com DRC: **EDA e colonoscopia** e ferro EV. {q-uspsp5-016}
 - Idosa hipertensa e diabética: **ferropriva**. {q-einstein2025-015}` },
         { id: "fer-crianca", titulo: "Criança: profilaxia, diagnóstico e tratamento", conferir: false, diretrizes: ["sbp-ferro"],
@@ -99,7 +99,7 @@ Veja também: **Puericultura** e **Prematuridade** (onde a profilaxia de ferro a
 - Neuropatia com macrocitose: **degeneração combinada**, B12. {q-unicampdis2024-008,q-usprp2022-066}
 - Metformina e omeprazol: **deficiência de B12**. {q-unifesp2024-067,q-famerp2022-056}
 - Perniciosa: **anti-fator intrínseco e gastrite atrófica**. {q-unesp2024-048,q-tp20202-023}
-- Tratamento: **B12 IM** em ataque e mensal por toda a vida. {q-adap22-088,q-tp20231-019,q-famerp2023-071}
+- Tratamento: **B12 IM** em ataque e mensal por toda a vida na anemia perniciosa (causa irreversível); nas reversíveis, o tempo depende da causa. {q-adap22-088,q-tp20231-019,q-famerp2023-071}
 - Criança com hipersegmentação: **hidroxicobalamina 1.000 mcg IM** dias alternados, depois semanal. {q-tp20261-095}
 - Esfregaço macrocítico: **B12**. {q-sirio2025-012}` },
       ],
@@ -108,7 +108,7 @@ Veja também: **Puericultura** e **Prematuridade** (onde a profilaxia de ferro a
       id: "hemoliticas", titulo: "Anemias hemolíticas",
       introducao: `[[Hemólise é anemia com reticulócitos altos, bilirrubina indireta e DHL elevados e haptoglobina consumida; o VCM sobe um pouco pelos reticulócitos.|q-amrigs2024-086,q-scmsp2025-006,q-usprp2024-049]] [[O Coombs direto separa a autoimune (anticorpo IgG na hemácia, reação tipo II, esferócitos) das outras; drogas como a metildopa podem causá-la.|q-usprp2024-049,q-unesp2023-049,q-tp20231-033,q-unicampdis2022-009]]
 
-[[Na deficiência de G6PD, ligada ao X, a hemácia não resiste a oxidantes (infecções, fava, primaquina, sulfas): corpúsculos de Heinz e células mordidas, Coombs negativo; por isso a malária, cujo tratamento usa primaquina, é exposição a evitar.|q-adap24-053,q-sessp2023-023,q-scmsp2026-049]] [[A talassemia faz hemácias pequenas com ferro normal e número de hemácias alto; a eletroforese mostra HbA2 elevada no traço beta.|q-adap21-025,q-unifesp2024-089,q-unifesp2026-087,q-usprp2024-002]]`,
+[[Na deficiência de G6PD, ligada ao X, a hemácia não resiste a oxidantes (infecções, fava, primaquina, sulfas): corpúsculos de Heinz e células mordidas, Coombs negativo; por isso se pesquisa a G6PD antes de dar **primaquina** (que cura a malária vivax) ou dapsona, e se evitam oxidantes.|q-adap24-053,q-sessp2023-023,q-scmsp2026-049]] [[A talassemia faz hemácias pequenas com ferro normal e número de hemácias alto; a eletroforese mostra HbA2 elevada no traço beta.|q-adap21-025,q-unifesp2024-089,q-unifesp2026-087,q-usprp2024-002]]`,
       fragmentos: [
         { id: "hem-tipos", titulo: "Autoimune, G6PD, talassemia e microangiopática", conferir: true,
           questoes: ["q-amrigs2024-086","q-scmsp2025-006","q-usprp2024-049","q-unesp2023-049","q-tp20231-033","q-unicampdis2022-009","q-adap24-053","q-sessp2023-023","q-scmsp2026-049","q-adap21-025","q-unifesp2024-089","q-unifesp2026-087","q-usprp2024-002","q-usprp2021-025"],
@@ -119,7 +119,7 @@ Veja também: **Puericultura** e **Prematuridade** (onde a profilaxia de ferro a
 - Autoimune: **anticorpos antieritrócitos (tipo II)**. {q-tp20231-033}
 - Coombs + após troca de anti-hipertensivo: **hemólise por droga** (metildopa). {q-unicampdis2022-009}
 - Heinz, células mordidas, tio afetado: **G6PD**. {q-adap24-053,q-sessp2023-023}
-- G6PD: evitar **malária** (primaquina). {q-scmsp2026-049}
+- G6PD: cuidado com oxidantes, sobretudo a **primaquina** do tratamento da malária. {q-scmsp2026-049}
 - Microcitose sem ferropenia: **eletroforese**, HbA2 alta, suspender ferro. {q-adap21-025,q-unifesp2026-087}
 - Sem resposta ao ferro com ferritina normal: **talassemia minor**. {q-unifesp2024-089,q-usprp2024-002}
 - Diarreia com sangue e esquizócitos: **microangiopática** (SHU). {q-usprp2021-025}` },

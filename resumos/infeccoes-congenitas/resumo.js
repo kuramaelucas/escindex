@@ -27,7 +27,7 @@ Veja também: **Infecções sexualmente transmissíveis** (sífilis da gestante,
         { id: "sif-mae", figuras: [{ arquivo: "figuras/sifilis-fluxo.svg", legenda: "Esquema autoral: a conduta no recém-nascido conforme o tratamento materno." }], titulo: "Mãe adequadamente tratada e criança exposta", conferir: true, diretrizes: ["pcdt-ist"],
           questoes: ["q-famema2023-095","q-amrigs2022-063","q-fmabc2025-048","q-adap24-088","q-famerp2026-036","q-unicampdis2024-034","q-einstein2023-034","q-einstein2024-043","q-famerp2025-050","q-usprp2021-028"],
           texto: `- Mãe adequadamente tratada: **benzatina completa**, iniciada **≥ 30 dias antes do parto**, com **queda do título**. {q-famema2023-095,q-amrigs2022-063,q-fmabc2025-048}
-- Mãe adequada, RN assintomático, VDRL **não reagente ou não maior que 4× o materno**: **criança exposta**, sem tratamento, **VDRL seriado**. {q-adap24-088,q-famerp2026-036,q-unicampdis2024-034}
+- Mãe adequada, RN assintomático, VDRL **não reagente ou menor que 4× o materno**: **criança exposta**, sem tratamento, **VDRL seriado**. {q-adap24-088,q-famerp2026-036,q-unicampdis2024-034}
 - Seguimento da exposta: **VDRL com 1, 3, 6, 12 e 18 meses**. {q-einstein2023-034}
 - Teste rápido positivo no parto: colher **VDRL periférico do binômio**. {q-einstein2024-043}
 - Mãe diz que "tomou injeções doloridas": confirmar no **cartão** e colher VDRL de mãe e RN. {q-famerp2025-050}
@@ -76,7 +76,7 @@ Veja também: **Infecções sexualmente transmissíveis** (sífilis da gestante,
           texto: `- Principal causa infecciosa de **surdez congênita**. {q-unesp2022-019}
 - Microcefalia, icterícia e **calcificações periventriculares**: **CMV**. {q-einstein2023-035,q-unifesp2025-100}
 - Diagnóstico: **PCR na urina (ou saliva) nas primeiras 2 a 3 semanas**. {q-scmsp2021-047,q-unifesp2025-100}
-- Sintomático com SNC ou surdez: **ganciclovir IV / valganciclovir oral por 6 meses**, controlando neutrófilos. {q-adap25-100,q-usprp2023-019}
+- Sintomático com SNC ou surdez: **ganciclovir IV / valganciclovir oral por 6 meses**, controlando neutrófilos; na surdez isolada a evidência é menor e a indicação, discutida. {q-adap25-100,q-usprp2023-019}
 - Feto com RCF, ventriculomegalia e placenta calcificada: pensar em **CMV** e pedir sorologias maternas. {q-famema2025-057}` },
         { id: "vir-outros", titulo: "Rubéola, herpes e varicela", conferir: true,
           questoes: ["q-adap21-028","q-usprp2026-058","q-didepm-074","q-amrigs2020-072"],
@@ -84,7 +84,7 @@ Veja também: **Infecções sexualmente transmissíveis** (sífilis da gestante,
           texto: `- **Catarata, surdez e canal arterial**: **rubéola congênita**. {q-adap21-028}
 - RN de 1 a 3 semanas com **vesículas agrupadas**, febre e apneia: **herpes neonatal**; perguntar por **lesões genitais**. {q-usprp2026-058}
 - Encefalite herpética neonatal: **aciclovir IV 20 mg/kg de 8/8 h por 21 dias**. {q-didepm-074}
-- Varicela materna **dias depois do parto**, RN de termo bem: **cuidados de rotina**, amamentação mantida. {q-amrigs2020-072}` },
+- Varicela materna que começa **de 5 dias antes a 2 dias depois do parto**: o bebê nasce sem os anticorpos da mãe e recebe **imunoglobulina**; começou **mais tarde** (ex.: 10º dia), RN de termo bem: **cuidados de rotina**, amamentação mantida. {q-amrigs2020-072}` },
       ],
     },
     {
@@ -103,6 +103,26 @@ Veja também: **Infecções sexualmente transmissíveis** (sífilis da gestante,
 - Nota Informativa 4/2024: quimioprofilaxia primária com **isoniazida ou rifampicina por 3 meses**; PPD < 5 mm → suspender e **vacinar**; ≥ 5 mm → completar (isoniazida **+3 meses**, rifampicina **+1 mês**). O Manual 2019 só previa a isoniazida. {q-adap24-095,q-unifesp2024-094,q-uspsp4-113}
 - Por isso as provas recentes aceitam **rifampicina** (3 meses, 4 se tratar a infecção) e depois BCG. {q-unicamp2023-036,q-unesp2026-093}
 - Já vacinado com BCG e exposto: **tratar a infecção latente** (as provas trazem isoniazida por 6 meses, sem PPD). {q-unesp2021-089,q-usp2026-088}` },
+      ],
+    },
+    {
+      id: "sepse-neonatal", titulo: "Sepse neonatal",
+      introducao: `[[A sepse **precoce** (até 72 horas) vem da **mãe**: bactérias do trato genital sobem pela bolsa rota ou o bebê as aspira no parto. Os agentes são **estreptococo do grupo B (*S. agalactiae*)** e ***E. coli***; ***Listeria*** é rara, mas clássica (mãe com quadro gripal, líquido acastanhado ou meconial em prematuro, granulomas na placenta). Fatores de risco: **bolsa rota ≥ 18 horas**, **febre materna/corioamnionite**, colonização pelo GBS sem profilaxia adequada, prematuridade.|q-iamspe2023-036,q-tp20202-043,q-fmabc2021-099,q-fmabc2022-045,q-tp20212-054,q-famerp2022-025]] [[A sepse **tardia** (depois de 72 horas) vem do **ambiente**: na UTI neonatal, **estafilococo coagulase-negativo** do cateter central e gram-negativos; em casa, GBS tardio, *E. coli* urinária. O recém-nascido não localiza a infecção: **hipoatividade, recusa alimentar, desconforto respiratório, instabilidade térmica e apneias** são sepse até prova em contrário.|q-didepm-094,q-unesp2023-001,q-unesp2026-002]]`,
+      fragmentos: [
+        { id: "sep-precoce", titulo: "Precoce: quem tratar e quem observar", conferir: true,
+          questoes: ["q-iamspe2023-036","q-tp20202-043","q-fmabc2021-099","q-fmabc2022-045","q-tp20212-054","q-famerp2022-025","q-adap26-098","q-sirio2021-054","q-usprp2025-018","q-unicamp2023-043","q-fmabc2025-049"],
+          prosa: `[[Recém-nascido **com sinais** (taquipneia, hipoatividade, recusa) nas primeiras horas: **hemocultura e ampicilina + gentamicina** de imediato (a ampicilina cobre GBS e *Listeria*, a gentamicina os gram-negativos). Também se trata sem esperar sintoma quando a exposição é forte (corioamnionite) e o bebê é prematuro.|q-adap26-098,q-sirio2021-054]] [[Recém-nascido **≥ 35 semanas, bem**, com fator de risco (corioamnionite, bolsa rota longa): **exame clínico seriado**, sem antibiótico de rotina. Mãe colonizada por GBS que recebeu **penicilina ≥ 4 horas antes do parto** (profilaxia adequada): bebê bem → **só observação**, sem exames. Com menos de 4 horas a profilaxia é inadequada, mas no bebê bem ≥ 35 semanas a conduta também é observar.|q-usprp2025-018,q-unicamp2023-043]] [[**Meningite por GBS**: penicilina ou ampicilina por **14 dias** (a prova associou gentamicina).|q-fmabc2025-049]]`,
+          texto: `- Agentes da precoce: **GBS e *E. coli***; líquido acastanhado no prematuro: ***Listeria***. {q-tp20202-043,q-fmabc2021-099,q-fmabc2022-045,q-tp20212-054,q-famerp2022-025}
+- Fator de risco: **bolsa rota ≥ 18 h**. {q-iamspe2023-036}
+- RN com sinais: **hemocultura + ampicilina e gentamicina**. {q-adap26-098,q-sirio2021-054}
+- RN ≥ 35 sem bem, com fator de risco: **exame seriado**. {q-usprp2025-018,q-unicamp2023-043}
+- Meningite por GBS: **14 dias**. {q-fmabc2025-049}` },
+        { id: "sep-tardia", titulo: "Tardia e febre no primeiro mês", conferir: true,
+          questoes: ["q-didepm-094","q-unesp2023-001","q-unesp2026-002","q-famema2022-089","q-unifesp2026-098","q-uspsp2-071"],
+          prosa: `[[Prematuro com **cateter central** que faz apneia, letargia e instabilidade: **culturas e vancomicina** (estafilococo coagulase-negativo) com aminoglicosídeo ou cefalosporina, e avaliar **retirar o cateter**.|q-didepm-094]] [[Recém-nascido em casa com desconforto e recusa alimentar: **internar, jejum, hidratação venosa, monitorização e oxigênio** se preciso, e investigar.|q-unesp2023-001,q-unesp2026-002]] [[**Febre antes de 28 dias** é infecção bacteriana grave até prova em contrário, mesmo com bom estado: **internar e investigar tudo** — hemograma, PCR, **hemocultura, urina e urocultura por sondagem, líquor** (e radiografia se houver sinal respiratório) — e **antibiótico parenteral**.|q-famema2022-089,q-unifesp2026-098,q-uspsp2-071]]`,
+          texto: `- Prematuro com cateter: **vancomicina** + aminoglicosídeo/cefalosporina; avaliar tirar o cateter. {q-didepm-094}
+- RN com desconforto e recusa: **internar, jejum, hidratação, monitorização**. {q-unesp2023-001,q-unesp2026-002}
+- Febre < 28 dias: **líquor, urina por sondagem, hemocultura**, antibiótico. {q-famema2022-089,q-unifesp2026-098,q-uspsp2-071}` },
       ],
     },
     {

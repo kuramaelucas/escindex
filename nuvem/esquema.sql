@@ -204,12 +204,17 @@ alter table public.perfis add column if not exists prova_alvo_data date;
 -- ou 'estatistico'. Nulo = ainda não escolheu (vale o resumido e a pergunta
 -- aparece uma vez). Só muda a apresentação; nenhum dado de estudo depende dele.
 alter table public.perfis add column if not exists modo_plataforma text;
+-- como o aluno quer começar (codigo/06e-modo-de-inicio.js): 'zero', 'reparar-tema'
+-- ou 'reparar'. Nulo = ainda não escolheu (só 6º ano e Formado(a) escolhem).
+alter table public.perfis add column if not exists modo_inicio text;
 -- resumos marcados como lidos (Estudar › Resumos): { resumoId: 'AAAA-MM-DD' | false }
 alter table public.perfis add column if not exists resumos_lidos jsonb not null default '{}'::jsonb;
 -- meta semanal de questões (nula = meta diária)
 alter table public.perfis add column if not exists meta_questoes_semana integer;
 -- questões por sessão recomendada escolhidas pela pessoa (Ajustar meta); nulo = padrão da plataforma
 alter table public.perfis add column if not exists tamanho_sessao integer;
+-- tamanho da sessão extra (depois da meta batida); nulo = metade da meta diária, mínimo 5
+alter table public.perfis add column if not exists sessao_extra integer;
 -- ritmo das fases do cronograma de Formados ('firme' ou 'rapida'); nulo = padrão
 alter table public.perfis add column if not exists regua_formado text;
 -- a trilha do cronograma de Formado(a): { pulados: {assunto: data}, resumo: {...} }.
@@ -1595,7 +1600,7 @@ as $$
     p.trilha -> 'resumo',
     p.faculdade,
     (select count(*) from jsonb_each(case when jsonb_typeof(p.resumos_lidos) = 'object' then p.resumos_lidos else '{}'::jsonb end) e
-      where e.value not in ('false'::jsonb, 'null'::jsonb))
+      where e.value not in ('false'::jsonb, 'null'::jsonb) and left(e.key, 1) <> '~')  -- "~em" guarda os carimbos, não é resumo
   from public.perfis p
   cross join hoje
   left join lateral (

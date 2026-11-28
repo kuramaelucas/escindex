@@ -58,7 +58,7 @@ Veja também: **Hipertensão arterial**, **Síndromes glomerulares** (nefropatia
 - Glicemia isolada de 120: **TOTG** para definir. {q-famema2021-029}
 - Jejum alterado com HbA1c normal após internação (hemácias jovens): **TOTG**. {q-usp2025-079}
 - Insulina sérica **não** diagnostica diabetes. {q-fmabc2025-098}
-- Rastreio populacional: **todos a partir de 45 anos** (ou antes com sobrepeso e fator de risco). {q-tp20241-118,q-scmsp2022-082-ia}
+- Rastreio populacional: **todos a partir de 35 anos** pela ADA e SBD atuais (provas mais antigas usam 45), ou antes com sobrepeso e fator de risco. {q-tp20241-118,q-scmsp2022-082-ia}
 - Jovem assintomático com pai diabético: **glicemia de jejum** e hábitos saudáveis. {q-famema2025-069}
 - Descompensação com urina alterada no idoso: procurar **infecção** como gatilho. {q-amrigs2020-094}
 - Pré-diabetes no homem de 63 anos: maior risco é **cardiovascular** (e neuropatia). {q-sessp2026-088}` },
@@ -194,7 +194,7 @@ Veja também: **Hipertensão arterial**, **Síndromes glomerulares** (nefropatia
       fragmentos: [
         { id: "com-micro", titulo: "Retina, rim, nervos e pé diabético", conferir: true, diretrizes: ["sbd","ada"],
           questoes: ["q-usprp2022-064","q-fmabc2021-040","q-adap21-047","q-uspsp4-024","q-didepm-031","q-unesp2024-057","q-sessp2026-028","q-einstein2026-015","q-iamspe2026-029"],
-          texto: `- Rastreio anual: **fundo de olho, albuminúria, ECG**. {q-usprp2022-064,q-fmabc2021-040}
+          texto: `- Rastreio anual: **fundo de olho, albuminúria** e pés; o **ECG** de repouso aparece nas provas, mas não rastreia doença coronariana no assintomático (a ADA não indica esse rastreio). {q-usprp2022-064,q-fmabc2021-040}
 - Edema macular central: **anti-VEGF intravítreo**. {q-adap21-047}
 - Albuminúria no DM1 hipertenso: **BRA** (valsartana) ou IECA. {q-uspsp4-024}
 - Monofilamento não sentido: **perda da sensibilidade protetora**, cuidado dos pés. {q-didepm-031}

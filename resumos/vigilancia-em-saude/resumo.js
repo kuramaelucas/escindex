@@ -52,7 +52,7 @@ Veja também: **Medidas epidemiológicas** (incidência, letalidade, curva de ó
 
 A **Saúde Única (One Health)** parte da tríade **humanos, animais e ecossistemas**. [[A resistência antimicrobiana e as zoonoses emergentes são problemas integrados: o crescimento das populações humanas e animais, a modificação dos ecossistemas e as mudanças climáticas facilitam o "salto" de patógenos entre espécies; a falta de estudos que integrem a tríade é uma lacuna.|q-iamspe2026-082,q-iamspe2026-086,q-iamspe2026-083]] Os termos de zoonose cobram a lógica do ciclo: **anfixenose** (o agente circula igualmente em homens e animais, como o estafilococo na pele e no gado) e **metazoonose** (precisa de um vetor invertebrado, como na leishmaniose visceral).
 
-[[O aquecimento global e as queimadas ligam clima e saúde: reduzir as queimadas da Amazônia, reserva de carbono, é a medida de maior efeito para as emissões do Brasil.|q-usprp2022-004,q-usprp2025-037]]`,
+[[O aquecimento global e as queimadas ligam clima e saúde: reduzir o desmatamento e as queimadas da Amazônia, reserva de carbono (mudança de uso da terra, o setor que mais emite no Brasil), é a medida de maior efeito.|q-usprp2022-004,q-usprp2025-037]]`,
           texto: `- **Enchente**: a vigilância em saúde avisa os serviços de assistência sobre leptospirose e outros agravos prováveis. {q-unifesp2022-049}
 - **Passivo ambiental** industrial: identificar a população exposta e montar protocolo de atenção com a atenção básica. {q-unifesp2023-037}
 - Vigilância da **água**: coletar amostras e analisar cloro residual, turbidez e coliformes. {q-adap22-049}
@@ -62,7 +62,7 @@ A **Saúde Única (One Health)** parte da tríade **humanos, animais e ecossiste
 - **Metazoonose**: ciclo com vetor invertebrado (leishmaniose visceral). {q-iamspe2026-084}
 - **Saúde Única**: integra humanos, animais e ecossistemas; lacuna é a falta de estudos integrados. {q-iamspe2026-082,q-iamspe2026-083}
 - Fatores de emergência de zoonoses: crescimento populacional, mudança dos ecossistemas e clima. {q-iamspe2026-086}
-- A maior fatia das emissões brasileiras vem das **queimadas da Amazônia**; reduzi-las é a medida de maior efeito. {q-usprp2022-004,q-usprp2025-037}` },
+- A maior fatia das emissões brasileiras vem da **mudança de uso da terra** (desmatamento, com as queimadas da Amazônia); reduzi-las é a medida de maior efeito. {q-usprp2022-004,q-usprp2025-037}` },
         { id: "vig-dcnt-perfil", titulo: "Vigilância de DCNT, alimentação e o perfil epidemiológico brasileiro", conferir: true,
           questoes: ["q-unifesp2022-050","q-adap22-050","q-famema2022-008","q-sirio2023-092","q-iamspe2023-080","q-udisc20262-016","q-simepm89-070","q-unesp2021-086","q-amrigs2021-093"],
           prosa: `[[O **VIGITEL** é o inquérito telefônico, implantado em 2006, que monitora a frequência e a distribuição de fatores de risco e proteção para doenças crônicas; o **SISVAN** usa o formulário de **marcador de consumo alimentar** do dia anterior e as medidas de peso e estatura. Ambos são vigilância de **fatores de risco**, não de casos.|q-famema2022-008,q-unifesp2022-050]] Na prática clínica, o Guia Alimentar orienta preferir alimentos **in natura ou minimamente processados** e evitar os ultraprocessados.
@@ -76,6 +76,12 @@ A **Saúde Única (One Health)** parte da tríade **humanos, animais e ecossiste
 - Entre 1990 e 2020: mais expectativa de vida, menos mortalidade infantil, polio controlada. {q-unesp2021-086}
 - Diarreias, imunopreveníveis e pneumonia em crianças: sem queda de mesma magnitude (alternativa incorreta sobre o sucesso de HIV, hepatites e outras). {q-amrigs2021-093}
 - Suicídio: as taxas aumentam com a idade e são mais altas nos mais idosos, para os dois sexos. {q-udisc20262-016}` },
+        { id: "saude-planetaria", titulo: "Saúde planetária e mudanças climáticas", conferir: true,
+          questoes: ["q-tp20222-110","q-tp20252-098","q-tp20261-112","q-unicampdis2024-114"],
+          prosa: `[[As mudanças climáticas já são uma emergência de saúde: o **calor extremo** nas cidades aumenta as mortes, sobretudo de idosos, crianças e doentes crônicos; enchentes e secas trazem leptospirose, diarreia, desnutrição e deslocamento; o mosquito se espalha (dengue). Nas crianças menores de 5 anos, as doenças mais ligadas ao ambiente são as **infecções respiratórias baixas** e a **diarreia**.|q-tp20222-110,q-unicampdis2024-114]] [[O setor saúde age nas duas pontas: **adaptação** (protocolos de resposta rápida a epidemias e desastres, treinamento das equipes) e **mitigação** — o próprio sistema de saúde emite gases de efeito estufa, e a transição para **serviços sustentáveis** faz parte do cuidado.|q-tp20252-098,q-tp20261-112]]`,
+          texto: `- Principal impacto (OMS): **calor extremo** e mortes por calor. {q-tp20222-110}
+- < 5 anos: **respiratória baixa e diarreia**. {q-unicampdis2024-114}
+- Saúde: **reduzir as próprias emissões** e preparar resposta a desastres. {q-tp20252-098,q-tp20261-112}` },
       ],
     },
     {
@@ -129,7 +135,7 @@ A **Saúde Única (One Health)** parte da tríade **humanos, animais e ecossiste
 
 [[O **período provável de exposição** se obtém voltando do início dos sintomas: do primeiro caso subtrai-se o **maior** período de incubação, do último caso, o **menor**. Na doença de Chagas aguda oral (incubação de 3 a 22 dias), com casos de 15 a 25 de janeiro, a exposição foi de 24 de dezembro a 22 de janeiro.|q-uspsp2-097]]
 
-[[Na contenção, o **isolamento** separa o doente durante a transmissibilidade (no sarampo, de 4 dias antes a 4 dias depois do exantema) e a **quarentena** restringe o exposto pelo período máximo de incubação (7 a 18 dias). Em surto de sarampo a prioridade é **ampliar a vacinação**, inclusive a dose zero de 6 a 12 meses; na varicela, vacinar os suscetíveis maiores de 9 meses em até 120 horas, dar imunoglobulina a quem não pode ser vacinado (gestante, imunodeprimido, menor de 9 meses) e afastar os doentes até a fase de crosta.|q-usprp2023-054,q-sessp2025-092,q-tp20231-104]] O esquema abaixo resume os passos.`,
+[[Na contenção, o **isolamento** separa o doente durante a transmissibilidade (no sarampo, de 4 dias antes a 4 dias depois do exantema) e a **quarentena** restringe o exposto pelo período máximo de incubação (7 a 21 dias; a USP-RP 2023 usou 7 a 18). Em surto de sarampo a prioridade é **ampliar a vacinação**, inclusive a dose zero de 6 a 12 meses; na varicela, vacinar os suscetíveis maiores de 9 meses em até 120 horas, dar imunoglobulina a quem não pode ser vacinado (gestante, imunodeprimido, menor de 9 meses) e afastar os doentes até a fase de crosta.|q-usprp2023-054,q-sessp2025-092,q-tp20231-104]] O esquema abaixo resume os passos.`,
           texto: `- Primeiro passo diante do aumento de casos: **comparar com a série histórica** e confirmar diagnóstico. {q-adap22-044,q-usp2022-034,q-sessp2026-083,q-usp2023-111}
 - **Agregado de casos com vínculo epidemiológico** caracteriza surto mesmo com poucos casos. {q-usp2023-112}
 - Aumento de dengue numa área: primeiro **investigar** a extensão do problema. {q-sessp2025-082}
@@ -138,7 +144,7 @@ A **Saúde Única (One Health)** parte da tríade **humanos, animais e ecossiste
 - Coletar amostras de casos, não casos e alimentos: **identificar agente, fonte e veículo**. {q-uspsp2-110}
 - **Fonte comum pontual**: início explosivo, após evento comum (maionese de batatas). {q-tp20212-110}
 - Período de exposição: do 1º caso subtrai-se a incubação **máxima**; do último, a **mínima** (Chagas oral, 3 a 22 dias). {q-uspsp2-097}
-- Sarampo: **isolamento** do doente (4 dias após o exantema) e **quarentena** do exposto (até 18 dias). {q-usprp2023-054}
+- Sarampo: **isolamento** do doente (4 dias após o exantema) e **quarentena** do exposto (até 21 dias; a prova usou 18). {q-usprp2023-054}
 - Surto de sarampo: **vacinação ampliada** (6 a 12 meses, dose zero). {q-sessp2025-092}
 - Varicela: vacina para suscetíveis > 9 meses, imunoglobulina para gestante e < 9 meses, afastar até a crosta. {q-tp20231-104}` },
         { id: "epidemia-conceitos", titulo: "Endemia, epidemia, pandemia, caso autóctone, eliminação e propriedades do agente", conferir: true,
@@ -190,9 +196,9 @@ O **diagrama de controle** compara a incidência semanal com a faixa esperada. [
 - Boletim de HIV de 2020: avaliar a alternativa incorreta sobre razão de sexos e faixa etária. {q-sirio2022-096}` },
         { id: "vig-raiva", titulo: "Profilaxia da raiva humana", conferir: true, diretrizes: ["raiva-2022"],
           questoes: ["q-famerp2026-010","q-famerp2022-015","q-fmabc2022-018","q-fmabc2023-002","q-didepm-005"],
-          prosa: `A raiva é **fatal em quase 100%** depois dos sintomas; por isso a conduta se decide pelo **risco do animal** e pela **gravidade da lesão**. [[Lavar a ferida com água corrente abundante e sabão é sempre o primeiro passo. Se o agressor é **cão ou gato doméstico, sadio e observável**, e a lesão é leve ou o contato é com animal vacinado, **observa-se o animal por 10 dias** sem iniciar a profilaxia; se adoecer, morrer ou desaparecer, inicia-se o esquema.|q-famerp2022-015,q-didepm-005]]
+          prosa: `A raiva é **fatal em quase 100%** depois dos sintomas; por isso a conduta se decide pelo **risco do animal** e pela **gravidade da lesão**. [[Lavar a ferida com água corrente abundante e sabão é sempre o primeiro passo. Se o agressor é **cão ou gato doméstico, sadio e observável**, **observa-se o animal por 10 dias** sem iniciar a profilaxia, **qualquer que seja a lesão**: o vírus só está na saliva poucos dias antes dos sintomas, e o animal que segue sadio por 10 dias não transmitia. Se adoecer, morrer ou desaparecer, inicia-se o esquema.|q-famerp2022-015,q-didepm-005]]
 
-[[Se o animal é **desconhecido, fugiu** ou é **mamífero silvestre** (morcego, macaco, raposa), ou se a lesão é **grave** (cabeça, face, pescoço, mãos, polpas digitais, mucosa, ferida profunda), indica-se a profilaxia completa: **soro ou imunoglobulina humana** infiltrados na lesão **mais vacina**. O esquema vigente desde 2022 é de **4 doses (dias 0, 3, 7 e 14)**; era de 5 doses.|q-famerp2026-010,q-fmabc2023-002,q-fmabc2022-018]]`,
+[[Se o animal **não pode ser observado** (desconhecido, fugiu) ou é **mamífero silvestre** (morcego, macaco, raposa), a lesão decide: **leve**, só vacina; **grave** (cabeça, face, pescoço, mãos, polpas digitais, mucosa, ferida profunda ou múltipla), **soro ou imunoglobulina humana** infiltrados na lesão **mais vacina**; no silvestre, sempre soro e vacina. O esquema vigente desde 2022 é de **4 doses (dias 0, 3, 7 e 14)**; era de 5 doses.|q-famerp2026-010,q-fmabc2023-002,q-fmabc2022-018]]`,
           texto: `- Sempre **lavar** com água e sabão antes de tudo. {q-famerp2022-015,q-didepm-005}
 - Cão ou gato **sadio, conhecido e observável**: lesão profunda e única em criança sem vacina: não iniciar a profilaxia e **observar 10 dias**. {q-didepm-005,q-famerp2022-015}
 - Animal **desaparecido** e lesão grave: **soro + vacina** imediatos. {q-fmabc2022-018}

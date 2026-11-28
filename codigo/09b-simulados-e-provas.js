@@ -251,8 +251,7 @@ function renderSimuladoCard(s){
         ${previo.variacao!==null ? `<span class="badge ${previo.variacao>=0?"badge-accent":"badge-danger"}">${previo.variacao>=0?"+":""}${previo.variacao} pts vs. anterior</span>` : ""}
       </div>` : '<div class="qcard-meta mt-1"><span class="badge badge-muted">ainda não realizado</span></div>'}
     <div class="flex gap-1 prova-acoes quebra">
-      ${prog ? `<button class="btn btn-primary btn-sm" onclick="continuarSimulado('${s.id}')">Continuar</button>
-      <button class="btn btn-ghost btn-sm" onclick="iniciarSimulado('${s.id}')" title="Descarta o que já foi respondido e começa do zero">Recomeçar</button>` : `<button class="btn btn-primary btn-sm" onclick="iniciarSimulado('${s.id}')">${previo?"Refazer":"Começar"}</button>`}
+      <button class="btn btn-primary btn-sm" onclick="iniciarSimulado('${s.id}')"${prog ? ` title="Você tem este simulado pela metade: escolha continuar ou recomeçar"` : ""}>${prog ? "Continuar" : previo ? "Refazer" : "Começar"}</button>
       ${previo ? `<button class="btn btn-secondary btn-sm" onclick="abrirHistoricoDoSimulado('${s.id}')" title="Todas as vezes que você fez, lado a lado">Minhas tentativas</button>` : ""}
       ${previo && previo.ultima.itens ? `<button class="btn btn-secondary btn-sm" onclick="verDetalheResultadoSimulado('${previo.ultima.id}')">Ver resultado anterior</button>` : ""}
       ${s.tipo==="simulado_professor" ? (simuladoLiberadoParaEstudo(usuarioAtual().id, s.id)
@@ -448,6 +447,8 @@ function confirmarRespostaSimulado(confianca){
   delete sessao.escolhaPendente[qid];
   salvarSimuladoEmAndamento();
   render();
+  // só aqui (modo aprendizado, que mostra o gabarito na hora): no simulado comum o golpe entregaria o acerto
+  const q = getQuestao(qid); if(q) retroAoResponder(escolha === q.gabarito, confianca);
 }
 function alternarOcultarTimerSimulado(){
   const sessao = state.sessaoAtual; if(!sessao) return;
@@ -455,8 +456,8 @@ function alternarOcultarTimerSimulado(){
   salvarSimuladoEmAndamento();
   render();
 }
-function irQuestaoSimulado(delta){ const s=state.sessaoAtual; acumularTempoQuestaoSimulado(); s.indiceAtual=Math.max(0,Math.min(s.itens.length-1,s.indiceAtual+delta)); salvarSimuladoEmAndamento(); render(); }
-function irQuestaoSimuladoIndice(i){ acumularTempoQuestaoSimulado(); state.sessaoAtual.indiceAtual=i; salvarSimuladoEmAndamento(); render(); }
+function irQuestaoSimulado(delta){ const s=state.sessaoAtual; acumularTempoQuestaoSimulado(); s.indiceAtual=Math.max(0,Math.min(s.itens.length-1,s.indiceAtual+delta)); salvarSimuladoEmAndamento(); render(); retroTransicao(); }
+function irQuestaoSimuladoIndice(i){ acumularTempoQuestaoSimulado(); state.sessaoAtual.indiceAtual=i; salvarSimuladoEmAndamento(); render(); retroTransicao(); }
 function confirmarSairSimulado(){
   abrirModal(`${cabecalhoJanela("Sair do simulado?")}<p class="text-sm">Suas respostas já estão guardadas neste aparelho: você pode <strong>continuar depois</strong>, de onde parou. O relógio fica parado enquanto o simulado está fechado.</p>
     <div class="flex gap-1 mt-2 quebra">

@@ -351,6 +351,27 @@ function nuvemRegistrar(o){
 }
 
 /* ---------------------------- sincronizar --------------------------------- */
+/* O perfil sobe INTEIRO (a coluna resumos_lidos é um só jsonb). Se este
+   aparelho tem perfil por subir (mudou a meta, marcou um resumo), subir antes
+   de baixar gravaria a lista de lidos velha por cima da que outro aparelho
+   já mandou — e a leitura feita lá sumia; o mesmo com o modo da plataforma,
+   o modo de início e os assuntos pulados. Por isso, só quando há o que subir,
+   lê-se o perfil da nuvem e junta-se antes (lidos: carimbo mais novo;
+   escolhas: junção a três, mesclarEscolhasDoPerfil). */
+async function nuvemJuntarPerfilAntesDeEnviar(){
+  const u = db.usuarios.find(x => x.id === nuvemSessao.usuarioId);
+  if(!u) return;
+  const pendente = (db.filaNuvem || []).some(op => op.tabela === "perfis") || db.nuvem.perfilEnviado !== JSON.stringify(linhaDoPerfil(u));
+  if(!pendente) return;
+  try {
+    const p = await nuvemBuscarPerfil();
+    if(p && p.resumos_lidos && typeof p.resumos_lidos === "object" && !Array.isArray(p.resumos_lidos)) mesclarResumosLidos(u, p.resumos_lidos);
+    if(p) mesclarEscolhasDoPerfil(u, p);
+  } catch(e){ /* sem resposta agora: sobe como está, a próxima sincronização junta */ }
+  // a linha que já esperava na fila é refeita com a lista juntada
+  if((db.filaNuvem || []).some(op => op.tabela === "perfis")) db.nuvem.perfilEnviado = null;
+}
+
 async function nuvemSincronizar(opcoes = {}){
   if(!nuvemConectado() || nuvemEstado.sincronizando) return false;
   // sessão vencida: insistir só geraria erro atrás de erro. A fila fica
@@ -368,6 +389,7 @@ async function nuvemSincronizar(opcoes = {}){
   const erroAntes = nuvemEstado.ultimoErro;
   nuvemEstado.ultimoErro = null;
   try{
+    await nuvemJuntarPerfilAntesDeEnviar();
     nuvemConferirPerfil();
     nuvemConferirGrupos();      // seção 2-C, parte 5 (03e): grupos, membros e grupos de estudo
     nuvemConferirCartoes();     // cartões sugeridos à equipe ou compartilhados com o grupo
@@ -424,7 +446,7 @@ function nuvemErroPassageiro(e){
    rodar o nuvem/esquema.sql, um F5 volta a mandar tudo). O dado em si nunca
    se perde: ele vive no navegador como todo o resto. */
 const NUVEM_CAMPOS_NOVOS = {
-  perfis: ["faculdade", "boas_vindas_em", "ordem_estagios", "avisos_lidos", "grupo_questoes_id", "prova_alvo_data", "modo_plataforma", "trilha", "tamanho_sessao", "regua_formado", "resumos_lidos", "meta_questoes_semana"],  // primeiro acesso; ordem própria dos estágios do 6º ano; avisos da coordenação já lidos; segundo grupo (só de questões); data exata da prova-alvo (6º ano)
+  perfis: ["faculdade", "boas_vindas_em", "ordem_estagios", "avisos_lidos", "grupo_questoes_id", "prova_alvo_data", "modo_plataforma", "modo_inicio", "trilha", "tamanho_sessao", "sessao_extra", "regua_formado", "resumos_lidos", "meta_questoes_semana"],  // primeiro acesso; ordem própria dos estágios do 6º ano; avisos da coordenação já lidos; segundo grupo (só de questões); data exata da prova-alvo (6º ano)
   respostas: ["origem", "tentativa", "dias_desde_ultima", "respondida_em", "texto_resposta"],  // de onde veio a questão, que tentativa é, dias desde a anterior, a hora exata e o texto da resposta dissertativa
   resultados_simulados: ["confiancas"],  // certeza/dúvida/chute de cada questão do simulado feito em modo aprendizado
   comentarios: ["resolvido"],     // dúvida marcada como resolvida (sai da fila e da notificação)

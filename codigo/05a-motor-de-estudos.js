@@ -135,10 +135,10 @@ function questoesAtivas(incluirGrupoId){
   // devolve cópia para quem ordenar/embaralhar no lugar não corromper o cache.
   const chave = incluirGrupoId===true ? "tudo" : (incluirGrupoId===undefined ? "geral" : null);
   const visao = faculdadeDaVisao();
-  if(chave && _cacheAtivas[chave] && _cacheAtivas.geracao===_geracaoDb && _cacheAtivas.total===db.questoes.length && _cacheAtivas.visao===visao) return _cacheAtivas[chave].slice();
+  if(chave && _cacheAtivas[chave] && _cacheAtivas.geracao===geracaoDoConteudo() && _cacheAtivas.total===db.questoes.length && _cacheAtivas.visao===visao) return _cacheAtivas[chave].slice();
   const lista = _filtrarQuestoesAtivas(incluirGrupoId);
   if(chave){
-    if(_cacheAtivas.geracao!==_geracaoDb || _cacheAtivas.total!==db.questoes.length || _cacheAtivas.visao!==visao) _cacheAtivas = { geracao:_geracaoDb, total:db.questoes.length, visao };
+    if(_cacheAtivas.geracao!==geracaoDoConteudo() || _cacheAtivas.total!==db.questoes.length || _cacheAtivas.visao!==visao) _cacheAtivas = { geracao:geracaoDoConteudo(), total:db.questoes.length, visao };
     _cacheAtivas[chave] = lista;
     return lista.slice();
   }
@@ -163,7 +163,7 @@ function _estadoDaProva(chave){
 }
 function provaInativa(q){
   if(!q.real) return false;
-  const c = (_cacheProvasInativas && _cacheProvasInativas.geracao === _geracaoDb) ? _cacheProvasInativas : (_cacheProvasInativas = { geracao:_geracaoDb, porChave:{} });
+  const c = (_cacheProvasInativas && _cacheProvasInativas.geracao === geracaoDoConteudo()) ? _cacheProvasInativas : (_cacheProvasInativas = { geracao:geracaoDoConteudo(), porChave:{} });
   const k = chaveDaProvaDe(q);
   if(!(k in c.porChave)) c.porChave[k] = _estadoDaProva(k);
   return c.porChave[k];
@@ -172,7 +172,8 @@ let _cacheProvasInativas = null;
 // as inativas de agora: as do banco mais as que já chegam inativas e ninguém reativou
 function provasInativasLista(){
   const doBanco = (db.provasInativas || []).filter(p => p.inativa !== false);
-  const padrao = (SEED_PROVAS_INATIVAS || []).filter(p => !(db.provasInativas || []).some(e => e.chave === p.chave));
+  const comDecisao = new Set((db.provasInativas || []).map(e => e.chave));
+  const padrao = (SEED_PROVAS_INATIVAS || []).filter(p => !comDecisao.has(p.chave));
   return doBanco.concat(padrao.map(p => ({ chave:p.chave, rotulo:p.rotulo, data:p.data || "", por:p.por || "" })));
 }
 function _registrarEstadoDaProva(chave, rotulo, inativa){
@@ -211,6 +212,10 @@ function blocoAtualDoGrupo(grupo, usuario){
   const hoje = hojeISO();
   const ordenados = blocos.slice().sort((a,b)=>a.ordem-b.ordem);
   for(const b of ordenados){ if(hoje>=b.dataInicio && hoje<=b.dataFim) return b; }
+  // calendário próprio que já terminou: ninguém o renova sozinho (o rodízio a
+  // coordenação renova), e repetir o último bloco para sempre prendia o grupo
+  // numa matéria só — sem bloco, a sessão passa a ser a sem calendário
+  if(grupoComCalendarioProprio(grupo) && hoje > ordenados[ordenados.length-1].dataFim) return null;
   return hoje < ordenados[0].dataInicio ? ordenados[0] : ordenados[ordenados.length-1];
 }
 function getBlocoAtual(usuario){
@@ -241,20 +246,21 @@ function especificidadeNivel(dificuldadeManual){
    ficaria lento à medida que o banco crescer para milhares. */
 let _cachePrevalencias = null;
 function mapaPrevalenciasAssuntos(){
-  if(_cachePrevalencias && _cachePrevalencias.geracao===_geracaoDb) return _cachePrevalencias;
+  if(_cachePrevalencias && _cachePrevalencias.geracao===geracaoDoConteudo()) return _cachePrevalencias;
   const mapa = {};
   questoesAtivas().forEach(q=>{ mapa[q.assuntoId] = (mapa[q.assuntoId]||0)+1; });
   let max = 1;
   db.taxonomia.assuntos.forEach(a=>{ if((mapa[a.id]||0)>max) max = mapa[a.id]; });
-  _cachePrevalencias = { geracao:_geracaoDb, mapa, max };
+  _cachePrevalencias = { geracao:geracaoDoConteudo(), mapa, max };
   return _cachePrevalencias;
 }
-function partesDaDificuldade(q){
-  const taxa = (q.estatisticas && q.estatisticas.respostas>0) ? (q.estatisticas.acertos/q.estatisticas.respostas) : 0.7;
+function partesDaDificuldade(q, semUsuarioId){
+  const est = semUsuarioId ? estatisticasSemOUsuario(q, semUsuarioId) : q.estatisticas;
+  const taxa = (est && est.respostas>0) ? (est.acertos/est.respostas) : 0.7;
   const espNivel = especificidadeNivel(q.dificuldadeManual);
   const pesos = (db.configGeral && db.configGeral.pesosDificuldade) || CONFIG.pesosDificuldade;
   // pouca resposta: a taxa de acerto vale menos e o peso que sobra vai para a dificuldade sugerida
-  const respostas = (q.estatisticas && q.estatisticas.respostas) || 0;
+  const respostas = (est && est.respostas) || 0;
   const confianca = Math.min(1, respostas / (CONFIG.respostasParaConfiarNaTaxa || 1));
   const pesoTaxa = pesos.taxaAcerto*confianca;
   const pesoEspecificidade = pesos.especificidade + pesos.taxaAcerto*(1-confianca);
@@ -271,7 +277,18 @@ function calcularDificuldade(q){
    Formados escolhe fácil/média/difícil DENTRO de um assunto; com a
    prevalência, todo intermediário de assunto pouco cobrado virava difícil e
    104 assuntos ficavam sem nenhuma questão média. */
-function nivelProprioDaQuestao(q){ const p = partesDaDificuldade(q); const s = p.pesoProprio ? 100*p.propria/p.pesoProprio : 50; return s<35 ? 0 : s<60 ? 1 : 2; }
+/* Com `usuarioId`, o nível sai SEM as respostas dessa pessoa. Sem isso, a
+   própria resposta mudava o nível da questão já feita: na contagem da fase
+   (05c), a fácil que o aluno errou passava a "média" e a média que acertou a
+   "fácil", e a mistura da fase 1 entregava 40% de fácil para alvo de 50%
+   (simulador, acerto 50%). O nível que a pessoa recebeu é o de antes dela. */
+function estatisticasSemOUsuario(q, usuarioId){
+  const e = q.estatisticas; if(!e || !e.respostas) return e;
+  const minhas = respostasDaQuestao(usuarioId, q.id); if(!minhas.length) return e;
+  const acertos = minhas.filter(r => r.correta).length;
+  return { respostas: Math.max(0, e.respostas - minhas.length), acertos: Math.max(0, e.acertos - acertos) };
+}
+function nivelProprioDaQuestao(q, semUsuarioId){ const p = partesDaDificuldade(q, semUsuarioId); const s = p.pesoProprio ? 100*p.propria/p.pesoProprio : 50; return s<35 ? 0 : s<60 ? 1 : 2; }
 function rotuloDificuldade(score){ return score<35 ? "Fácil" : score<60 ? "Médio" : "Difícil"; }
 function nivelDaQuestao(q){ const s = calcularDificuldade(q); return s<35 ? 0 : s<60 ? 1 : 2; }
 
@@ -753,7 +770,7 @@ function registrarRevisaoFlashcard(usuarioId, cartaoId, nota){
   const feitosNoDia = (db.cartoesPorDia[usuarioId][hojeISO()] || 0) + 1;
   db.cartoesPorDia[usuarioId][hojeISO()] = feitosNoDia;
   nuvemRegistrar({usuarioId, diaCartao:hojeISO(), quantidadeCartoesDoDia:feitosNoDia});
-  saveState();
+  saveState({soEstudo:true});
 }
 /* Uma linha por avaliação de cartão. A revisão espaçada (revisoesFlashcards)
    guarda só o ESTADO de cada cartão — a última nota e o próximo prazo —, e
@@ -857,8 +874,8 @@ function resumoFlashcards(usuarioId){
   const revs = db.revisoesFlashcards[usuarioId] || {};
   const vencidos = ativos.filter(c=>cartaoVencido(usuarioId, c.id)).length;
   const novos = ativos.filter(c=>!revs[c.id]).length;
-  const falsos = assuntosComFalsaSeguranca(usuarioId).map(f=>f.assuntoId);
-  const deFalsaSeguranca = ativos.filter(c=>falsos.includes(c.assuntoId)).length;
+  const falsos = new Set(assuntosComFalsaSeguranca(usuarioId).map(f=>f.assuntoId));
+  const deFalsaSeguranca = ativos.filter(c=>falsos.has(c.assuntoId)).length;
   return {
     total:ativos.length, vencidos, novos, deFalsaSeguranca,
     meus: meusFlashcards(usuarioId).length,
@@ -933,7 +950,7 @@ function assuntosDeAnosAnteriores(usuarioId){
   const anoAtual = CONFIG.hoje().getFullYear();
   const grupo = getGrupoDoUsuario(usuario);
   const conjunto = new Set();
-  blocosDoGrupo(grupo).filter(b=>anoDaData(b.dataFim) < anoAtual).forEach(b=>assuntoIdsDoBloco(b).forEach(a=>conjunto.add(a)));
+  blocosDoGrupo(grupo, usuario).filter(b=>anoDaData(b.dataFim) < anoAtual).forEach(b=>assuntoIdsDoBloco(b).forEach(a=>conjunto.add(a)));
   db.respostas.filter(r=>r.usuarioId===usuarioId && anoDaData(r.data) < anoAtual).forEach(r=>{ if(r.assuntoId) conjunto.add(r.assuntoId); });
   return [...conjunto];
 }
@@ -947,7 +964,7 @@ function misturaEfetiva(usuario){
   const rampa = (db.configGeral && db.configGeral.rampaRevisaoInicio) || CONFIG.rampaRevisaoInicio;
   const grupo = getGrupoDoUsuario(usuario);
   const blocoAtual = getBlocoAtual(usuario);
-  const passados = blocoAtual ? getBlocosPassados(blocoAtual, blocosDoGrupo(grupo)) : [];
+  const passados = blocoAtual ? getBlocosPassados(blocoAtual, blocosDoGrupo(grupo, usuario)) : [];
   const assuntosPassados = passados.flatMap(assuntoIdsDoBloco);
   const anteriores = assuntosDeAnosAnteriores(usuario.id);
   const indice = blocoAtual ? Math.max(0, blocoAtual.ordem-1) : 0;
@@ -957,7 +974,7 @@ function misturaEfetiva(usuario){
   // montarSessaoSemCalendario
   if(!blocoAtual){
     return {atual:0, revisaoPassados:CONFIG.revisaoSemCalendario, previaFuturos:0, ajustada:false, temAnteriores:false, indiceBloco:0, semCalendario:true,
-      explicacao:"Você não segue um calendário de blocos: a sessão mistura revisão (o que você errou e o que já venceu) com questões que você ainda não viu, começando pelos assuntos que mais caem e em que você mais erra. Para ter bloco atual, entre num grupo com calendário em Meu Grupo."};
+      explicacao:"Você não segue um calendário de blocos agora: a sessão mistura revisão (o que você errou e o que já venceu) com questões que você ainda não viu, começando pelos assuntos que mais caem e em que você mais erra. Para ter bloco atual, entre num grupo com calendário em Meu Grupo."};
   }
   if(anteriores.length){
     return {...base, ajustada:false, temAnteriores:true, indiceBloco:indice,
@@ -1059,6 +1076,6 @@ function registrarResposta(usuarioId, questaoId, alternativaEscolhida, confianca
     });
   }
   registrarRevisao(usuarioId, questaoId, correta, confianca);
-  saveState();
+  saveState({soEstudo:true});   // só o estudo mudou: os caches do conteúdo continuam valendo
   return resposta;
 }

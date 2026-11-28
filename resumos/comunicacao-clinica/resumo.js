@@ -56,7 +56,7 @@ A essência do método é **responder às pistas** do paciente, permitir e encor
 
 [[Diante da **raiva** de uma mãe, o médico **legitima e valida a emoção**, sem interromper a conversa nem pedir que "se acalme"; com a mãe exausta que se sente "invisível" durante a internação do lactente, o caminho é **ouvir ativamente, validar os sentimentos** e, com o consentimento dela, compartilhar essas percepções com a equipe.|q-unifesp2022-067,q-sirio2026-099]]
 
-[[A comunicação envolve também os **sinais não verbais** (expressão, postura, distância, toque, silêncio). Com o idoso, a linguagem se adapta à **capacidade cognitiva**, aos déficits sensoriais e à orientação; com a paciente tímida, **inicia-se com perguntas abertas**, aceitando o silêncio, sem preencher a pausa.|q-famema2022-009,q-uspsp4-079]] O médico também sofre: a **idealização da profissão** gera frustração, com repercussão sobre a saúde do médico (sintomas psiquiátricos, fadiga e ideação suicida).|q-unifesp2023-022]]`,
+[[A comunicação envolve também os **sinais não verbais** (expressão, postura, distância, toque, silêncio). Com o idoso, a linguagem se adapta à **capacidade cognitiva**, aos déficits sensoriais e à orientação; com a paciente tímida, **inicia-se com perguntas abertas**, aceitando o silêncio, sem preencher a pausa.|q-famema2022-009,q-uspsp4-079]] [[O médico também sofre: a **idealização da profissão** gera frustração, com repercussão sobre a saúde do médico (sintomas psiquiátricos, fadiga e ideação suicida).|q-unifesp2023-022]]`,
           texto: `- **Empatia**: colocar-se no lugar do outro; pressuposto do **vínculo**. {q-fmabc2022-089}
 - O cuidado implica **responsabilização, vínculo e reconhecimento do outro como sujeito**. {q-tp20252-109}
 - Mãe com raiva e palavras ofensivas: **legitimar e validar a emoção**. {q-unifesp2022-067}
@@ -140,10 +140,10 @@ A essência do método é **responder às pistas** do paciente, permitir e encor
           questoes: ["q-sirio2024-087","q-sirio2025-088","q-sirio2026-098","q-sirio2027-081"],
           prosa: `[[Quando o paciente chega pedindo **check-up completo** por medo de câncer (um colega adoeceu) ou com uma lista de exames da internet, a atitude é **reconhecer a preocupação, explicar com clareza a ausência de indicação clínica** e discutir os **riscos do rastreamento sem indicação** (falso-positivos, sobrediagnóstico e sobretratamento), restringindo o pedido aos exames recomendados.|q-sirio2026-098,q-sirio2027-081]]
 
-[[A **decisão compartilhada** vale também para o tratamento: na mulher de 55 anos com risco cardiovascular em 10 anos abaixo de 5% e LDL de 70 mg/dL, que questiona a estatina, prioriza-se a intervenção **não farmacológica** (dieta e atividade física), pesando o benefício absoluto mínimo contra o risco de medicalização. E evitar a internação desnecessária da idosa de 83 anos com demência, dor e abdome endurecido há 2 dias é **prevenção quaternária**.|q-sirio2025-088,q-sirio2024-087]]`,
+[[A **decisão compartilhada** vale também para o tratamento: na mulher de 55 anos com risco cardiovascular em 10 anos abaixo de 5% e LDL de 70 mg/dL, que questiona a estatina, prioriza-se a intervenção **não farmacológica** (dieta e atividade física), pesando o benefício absoluto mínimo contra o risco de medicalização. E evitar a internação desnecessária da idosa de 83 anos com demência, dor e abdome endurecido há 2 dias, em quem o exame achou **fecaloma** sem sinal de gravidade (desfeito na UBS), é **prevenção quaternária**; abdome rígido com sinal peritoneal seria urgência.|q-sirio2025-088,q-sirio2024-087]]`,
           texto: `- Check-up pedido por medo: **explicar a ausência de indicação** e os **riscos do rastreamento** sem indicação. {q-sirio2026-098,q-sirio2027-081}
 - Mulher de 55 anos, risco baixo, questiona estatina: **intervenções não farmacológicas** (decisão compartilhada). {q-sirio2025-088}
-- Idosa de 83 anos com demência e abdome endurecido: proteger de internação desnecessária = **prevenção quaternária**. {q-sirio2024-087}` },
+- Idosa de 83 anos com demência e abdome endurecido **por fecaloma**, sem sinal de gravidade: proteger de internação desnecessária = **prevenção quaternária**. {q-sirio2024-087}` },
       ],
     },
     {

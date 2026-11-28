@@ -125,7 +125,7 @@ Veja também: **IST** (verrugas pelo HPV, dono das lesões genitais benignas), *
           casos: ["q-usp2025-009"],
           prosa: `[[Na gestante, o colo só se biopsia se houver suspeita de invasão; a NIC é seguida e tratada depois do parto, porque a progressão na gestação é rara.|q-adap22-030]] [[Adenocarcinoma in situ e lesões que entram no canal pedem conização, que tira um cone mais profundo.|q-sirio2025-072,q-sessp2024-068]] [[No "ver e tratar", com HSIL, zona tipo 1 ou 2 e achado maior sem suspeita de invasão, a exérese é feita na primeira colposcopia.|q-unesp2022-034]]`,
           texto: `- NIC 3 aos 31: **EZT tipo 1 ou 2** com análise da peça. {q-adap26-053}
-- Procedimento para alto grau: **cirurgia de alta frequência** (figura A). {q-usp2025-009}
+- Procedimento para alto grau: **cirurgia de alta frequência** (exérese com alça). {q-usp2025-009}
 - ZT tipo 2 com NIC 2: **CAF tipo 2**. {q-scmsp2022-045}
 - HSIL com ZT tipo 1 visível: **ver e tratar**. {q-unesp2022-034}
 - JEC não vista, ASC-H: **CAF**. {q-unesp2024-035}
@@ -160,6 +160,19 @@ Veja também: **IST** (verrugas pelo HPV, dono das lesões genitais benignas), *
 - Localmente avançado: **radioterapia + cisplatina** e braquiterapia. {q-adap25-081,q-famerp2023-048}
 - Hidronefrose e uremia: **duplo J/nefrostomia**, depois radio e quimio. {q-unifesp2022-030}
 - Sem tratamento ainda, com hidronefrose: **radioterapia com quimio**. {q-unifesp2023-043}` },
+      ],
+    },
+    {
+      id: "vulva", titulo: "Vulva: líquen escleroso, lesões precursoras e câncer",
+      introducao: `[[O câncer de vulva tem dois caminhos. Na **mulher idosa**, nasce do **líquen escleroso** (inflamação crônica que deixa a pele **branca, fina, "papel de seda"**, com **prurido** de anos e apagamento dos pequenos lábios) passando pela **NIV diferenciada**, sem HPV. Na **mulher mais jovem**, vem do **HPV** (lesão intraepitelial de alto grau, **multicêntrica e recidivante**, com **tabagismo** e imunossupressão como fatores). Nos dois, a regra é **biopsiar** a lesão que coça e não melhora: muitas são tratadas meses como "micose".|q-didepm-088,q-unicamp2023-064,q-unicampdis2024-043,q-fmabc2025-062,q-unifesp2026-045]]`,
+      fragmentos: [
+        { id: "vul-conduta", titulo: "Biópsia, líquen e tratamento do câncer", conferir: true,
+          questoes: ["q-didepm-088","q-unicamp2023-064","q-unicampdis2024-043","q-fmabc2025-062","q-usprp2023-032","q-scmsp2022-044","q-adap26-045","q-unifesp2026-045"],
+          prosa: `[[**Líquen escleroso**: **clobetasol 0,05%** (corticoide potente) e seguimento, biopsiando área suspeita. Lesão branca, ulcerada ou elevada na idosa: **biópsia** (incisional, da borda). Lesão intraepitelial: **excisão com margens**.|q-didepm-088,q-unicamp2023-064,q-fmabc2025-062,q-usprp2023-032,q-scmsp2022-044]] [[Carcinoma espinocelular invasor: **excisão local radical com margem de 1 cm**. Com invasão de **até 1 mm** (estádio IA), **sem avaliação linfonodal**; mais profundo, avaliar a virilha — **linfonodo sentinela** se a lesão tem menos de 4 cm e é unifocal, ou esvaziamento.|q-adap26-045,q-unifesp2026-045]]`,
+          texto: `- Prurido crônico, pele branca fina: **líquen escleroso** → clobetasol. {q-didepm-088,q-unicamp2023-064}
+- Lesão vulvar na idosa: **biópsia**. {q-fmabc2025-062,q-usprp2023-032}
+- Lesão de alto grau multicêntrica: **HPV**; tratar com **excisão**. {q-unicampdis2024-043,q-scmsp2022-044}
+- Invasão ≤ 1 mm: **excisão radical sem linfonodo**; maior: **sentinela**. {q-adap26-045,q-unifesp2026-045}` },
       ],
     },
     {

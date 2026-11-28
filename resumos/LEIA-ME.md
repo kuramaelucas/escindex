@@ -89,6 +89,8 @@ Marcações dentro do texto:
 22. **Esquema autoral conferido renderizado** (Playwright, captura de tela): nenhum texto encosta ou sai da caixa, e cada afirmação do esquema existe no texto da seção.
 23. **Fonte lida antes de publicar.** Leia o texto oficial (`npm run texto-oficial`) das diretrizes das seções de conduta e preencha `lidoEm`; só então tire o `conferir: true` daquelas seções. Sem a leitura, a seção continua "a conferir".
 
+24. **Assunto vizinho pequeno vai para dentro de um resumo existente** quando o resumo já trata do tema (capítulo ou seção nova, ligando as questões dele). Ligue **pelo menos metade** das questões do assunto (é o que faz a ferramenta considerá-lo coberto), acrescente o id em `assuntos: [...]` no `catalogo.js` e rode `npm run conjuntos-por-tema -- --gravar`: as questões dele entram além das 20 do tema e vêm primeiro (`docs/PROJETO-INTEGRACAO-RESUMOS.md`, seção 4).
+
 Antes do commit: `npm run resumo -- <tema> --exigir` (os avisos das condições 16 a 21 viram erro) e `node --test testes/resumos.test.mjs`.
 
 ## Ainda por fazer
@@ -177,3 +179,97 @@ Antes do commit: `npm run resumo -- <tema> --exigir` (os avisos das condições 
 | `sepse` | `ass-sepse` | 132 | — |
 | `iras` | `ass-iras` | 147 | — |
 | `pele-partes-moles` | `ass-peleparte` | 188 | — |
+| `antibioticoterapia` | `ass-atb` | 120 | 5 (anuladas sem reposição) |
+| `protozooses` | `ass-leishmaniose` | 101 (malária, leishmaniose visceral e tegumentar, Chagas) | 4 (anuladas sem reposição) |
+| `endocardite` | `ass-endocardite` | 85 (13 dissertativas) | 5 (anuladas sem reposição) |
+| `neutropenia-febril` | `ass-neutropeniafebril` | 73 (3 dissertativas) | 4 (anuladas sem reposição) |
+| `micoses-invasivas` | `ass-micosesinvasivas` | 76 (1 dissertativa) | 1 (anulada sem reposição) |
+| `itu` | `ass-itu` | 72 (2 dissertativas) | 2 (anuladas sem reposição) |
+| `fios-e-cicatrizacao` | `ass-toce-fios` | 57 (1 dissertativa) | 6 (2 anuladas; 4 de doença orificial classificadas por engano) |
+| `cancer-colorretal` | `ass-cacolorretal` | 57 (3 dissertativas) | 2 (anuladas sem reposição) |
+| `avc` | `ass-neuro-avc` | 57 | 1 (anulada sem reposição) |
+| `doenca-peptica` | `ass-doencapeptica` | 57 (1 dissertativa) | 1 (anulada sem reposição) |
+| `isquemia-arterial` | `ass-cirvasc-arterial` | 57 (4 dissertativas) | — |
+| `hemostasia` | `ass-hemato-hemostasia` | 55 (2 dissertativas) | 1 (anulada sem reposição) |
+| `sindromes-gripais` | `ass-infecto-covid` | 54 (2 dissertativas) | 1 (anulada sem reposição) |
+| `drge-esofago` | `ass-drge` | 55 (1 dissertativa) | — |
+| `populacoes-especificas` | `ass-saudepopulacoes` | 54 (2 dissertativas) | — |
+| `bioetica` | `ass-principiosbioetica` | 53 (4 dissertativas) | 1 (anulada sem reposição) |
+| `pleura` | `ass-cirtorax-pleura` | 53 (3 dissertativas) | 1 (desatualizada sem reposição) |
+| `niveis-atencao` | `ass-niveisatencao` | 52 | 1 (anulada sem reposição) |
+| `demencia-delirium` | `ass-geriatria-demencia` | 52 (1 dissertativa) | 1 (anulada sem reposição) |
+| `drc` | `ass-drc` | 53 questões (1 anulada fora); KDIGO G×A, nefroproteção, DMO, TRS; 2 figuras, 2 casos |
+| `abortamento` | `ass-abortamento` | 52 questões (3 anuladas fora); formas, inviabilidade, esvaziamento, ectópica, perda de repetição, aborto legal; 1 figura, 6 casos |
+| `miomatose` | `ass-miomatose` | 51 questões; FIGO, STEP-W, observar × clínico × histeroscopia × miomectomia × histerectomia, adenomiose; 1 figura, 7 casos |
+| `vasculites` | `ass-reumato-vasculites` | 48 questões; calibre, ACG/polimialgia, Takayasu, PAN, Kawasaki, IgA, ANCA, crio, SAF/ES; 1 figura, 5 casos |
+| `humor` | `ass-psiq-humor` | 48 questões (1 anulada fora); depressão, ISRS, perinatal, suicídio, bipolar, lítio; 1 figura |
+| `dpoc` | `ass-dpoc` | 48 questões (1 anulada com reposição); mecanismo, GOLD, LAMA/LABA/CI, O2, exacerbação, VNI, cor pulmonale; 1 figura, 7 casos |
+| `infertilidade` | `ass-infertilidade` | 47 questões; investigação, reserva, SOP/indução, tubário/uterino, espermograma, IIU/FIV/ICSI; 1 figura, 2 casos |
+| `diverticulite` | `ass-diverticulite` | 47 questões (1 anulada com reposição); TC, Hinchey/WSES, antibiótico × drenagem × Hartmann, fístula, HDB; 1 figura, 7 casos |
+| `vigilancia-sanitaria` | `ass-vigilanciasanitaria` | 44 questões; vigilâncias e Anvisa, receituários e resíduos, notificação imediata × semanal, declaração de óbito; 1 figura |
+| `adrenal` | `ass-adrenal` | 42 questões; insuficiência e crise, HAC, Cushing, hiperaldosteronismo, feocromocitoma, incidentaloma; 1 figura, 4 casos |
+| `politicas-nacionais` | `ass-politicasnacionais` | 42 questões; PNH, mulher/criança/homem/idoso/população negra, violência, saúde mental, alimentação, DCNT, telessaúde, transplantes; 1 figura |
+| `vitalidade-fetal` | `ass-vitalidadefetal` | 41 questões; cardiotocografia anteparto e intraparto, categorias, reanimação, PBF, pós-datismo, Bishop, óbito fetal; 1 figura, 16 casos |
+| `queimaduras` | `ass-queimaduras` | 41 questões (3 anuladas, 1 com reposição); profundidade, regra dos nove, via aérea, Parkland × 2 mL, diurese, escarotomia, elétrica; 1 figura, 2 casos |
+| `leptospirose` | `ass-leptospirose` | 41 questões (2 anuladas fora); transmissão, fases, Weil, rim com hipocalemia, MAT, doxiciclina/penicilina, profilaxia; 1 figura, 1 caso |
+| `ira` | `ass-ira` | 41 questões (1 anulada fora); KDIGO, pré-renal × NTA × pós-renal, contraste, rabdomiólise, lise tumoral, SHU, hipercalemia, diálise; 1 figura, 5 casos |
+| `colangite` | `ass-colangite` | 41 questões (1 anulada fora); icterícia obstrutiva, CPRE × colangiorressonância, Tóquio 2018, Klatskin, Courvoisier, cisto de colédoco; 1 figura, 10 casos |
+| `valvopatias` | `ass-valvopatias` | 40 questões (1 anulada com reposição); sopros, EAo/TAVI, IAo, EM/valvuloplastia, IM, tricúspide, gestação e prótese; 1 figura, 10 casos |
+| `artrites` | `ass-reumato-artrites` | 40 questões; padrão articular, séptica/gonocócica/gota, AR, espondiloartrites, psoriásica, AIJ/Still, fibromialgia; 1 figura, 6 casos |
+| `hepatites` | `ass-hepatites` | 40 questões (1 anulada com reposição); padrão enzimático, hepatite A e insuficiência aguda, marcadores e fases da B, transmissão vertical, hepatite C, CBP; 1 figura, 1 caso |
+| `neuromuscular` | `ass-neuro-neuromuscular` | 40 questões (1 anulada fora); topografia, Guillain-Barré, miastenia, ELA, EM, neurite óptica, NMO, anti-NMDA; 1 figura, 2 casos |
+| `cuidados-paliativos` | `ass-cuidadospaliativos` | 40 questões (1 anulada fora); indicação, PPS, DAV, distanásia/ortotanásia, morfina, dispneia, alimentação no fim de vida, luto; 1 figura |
+| `cardiopatias-congenitas` | `ass-cardiopatiascongenitas` | 39 questões (1 anulada fora); shunts, coraçãozinho, hiperóxia, IC no lactente, sopro inocente, CIV, CIA, coarctação, Fallot; 1 figura |
+| `cancer-gastrico` | `ass-cagastrico` | 39 questões; H. pylori/CagA, Lauren, estadiamento e laparoscopia, D2 e quimio perioperatória, dumping, GIST, linfoma, esôfago; 1 figura, 9 casos |
+| `lupus` | `ass-reumato-les` | 38 questões (1 anulada fora); LES, anticorpos, nefrite lúpica, lúpus induzido, anti-Ro na gestação, SAF, esclerose sistêmica, dermatomiosite, Sjögren; 1 figura, 7 casos |
+| `psiquiatria-infantil` | `ass-psiq-infantil` | 37 questões; TDAH, aprendizagem/dislexia, TEA e M-CHAT-R, ansiedade, enurese, autolesão, telas; 1 figura, 3 casos |
+| `financiamento` | `ass-financiamento` | 37 questões (1 anulada fora); gasto público × privado, LC 141, Previne/cofinanciamento, privado complementar, ANS, rol, ressarcimento; 1 figura, 2 casos |
+| `anafilaxia` | `ass-alergia-anafilaxia` | 37 questões; IgE/mastócito, critérios, adrenalina IM, glucagon, observação 6 h, triptase, látex, urticária aguda, angioedema; 1 figura, 4 casos |
+| `ventilacao-mecanica` | `ass-vm` | 35 questões; indicação e VNI, modos, ajuste inicial, SDRA e protetora, prona, auto-PEEP, curvas, capnografia, desmame; 1 figura, 8 casos |
+| `litiase-urinaria` | `ass-uro-litiase` | 35 questões; cólica, TC × US, AINE, alfabloqueador, obstrução infectada, LECO/ureteroscopia/percutânea, tipos de cálculo e investigação metabólica; 1 figura, 3 casos |
+| `hanseniase` | `ass-hanseniase` | 34 questões (1 anulada com reposição no resumo); espectro Th1×Th2, formas, biópsia, neural pura, sinais cardinais, histamina, baciloscopia e classificação, PQT-U, síndrome da sulfona, reações 1 e 2, neurite, contatos e BCG; PCDT 2022 lido; 1 figura, 10 casos |
+| `sindromes-geneticas` | `ass-genetica-sindromes` | 34 questões (1 anulada fora); não disjunção, heredograma, Down (cariótipo, canal AV, seguimento), Edwards, Patau, Turner, Klinefelter, Noonan, insensibilidade androgênica, Marfan, NF1/Sturge-Weber, Alport, Prader-Willi, X frágil, isotretinoína, tubo neural; 1 figura, 5 casos |
+| `doenca-venosa` | `ass-cirvasc-venosa` | 35 questões; Virchow, Wells, D-dímero e Doppler, anticoagulação, câncer, filtro de cava, profilaxia, tromboflebite, CEAP, ablação, úlcera venosa; 1 figura, 5 casos |
+| `neoplasia-pulmonar` | `ass-cirtorax-neoplasia` | 33 questões (1 anulada e 1 desatualizada fora); nódulo, biópsia, Pancoast, veia cava superior, silhueta, PET/EBUS/mediastinoscopia, N2, pequenas células, lobectomia, SBRT/ablação, carcinoide, mesotelioma, cisto broncogênico; 1 figura, 7 casos |
+| `prostata` | `ass-uro-prostata` | 34 questões (3 dissertativas); HPB (avaliação, alfabloqueador, 5-alfarredutase, cirurgia, síndrome pós-RTU, retenção) e câncer (rastreamento, ressonância e biópsia, vigilância × prostatectomia); 1 figura |
+| `doenca-falciforme` | `ass-hemato-hemoglobinopatias` | 32 questões (1 anulada fora, refeita em autoral); falcização, triagem e traço, eletroforese, talassemia menor, dor, síndrome torácica, sequestro, aplástica, hidroxiureia, transfusão, cálculo; 1 figura, 2 casos |
+| `dislipidemia` | `ass-dislipidemia` | 33 questões (1 dissertativa); lipoproteínas, jejum e rastreamento, estratificação e metas de LDL, estatinas, síndrome metabólica, hipercolesterolemia familiar e obesidade na criança; 1 figura, 2 casos |
+| `dermatoses-inflamatorias` | `ass-derm-autoimunes` | 33 questões (3 dissertativas); dermatite atópica, contato e patch test, urticária crônica e vasculite, pênfigos e penfigoide, acne, hidradenite, psoríase, pitiríase rósea, vitiligo, vitropressão; 1 figura, 6 casos |
+| `tep` | `ass-tep` | 30 questões (1 anulada e 1 de derrame pleural fora); fatores, ECG, probabilidade e D-dímero, gestante, sPESI/VD/troponina, trombólise, anticoagulantes, duração, hipertensão pulmonar; 1 figura, 4 casos |
+| `dii` | `ass-dii` | 30 questões (1 desatualizada com reposição no resumo); Crohn × retocolite, extraintestinais, calprotectina, criança, mesalazina/corticoide/colite grave, abscesso e biológico, megacólon tóxico, cirurgia; 1 figura, 2 casos |
+| `doencas-orificiais` | `ass-coloprocto-orificiais` | 31 questões; exame proctológico, graus e tratamento da hemorroida, sangramento que pede colonoscopia, trombose externa, pós-operatório, fissura, abscesso e Fournier, fístula (Goodsall, LIFT), pilonidal, condiloma; 1 figura, 9 casos |
+| `cirurgia-bariatrica` | `ass-cirbariatrica` | 31 questões; indicação, sleeve × bypass, hormônios, atelectasia e dieta, fístula, sangramento, TEP, rabdomiólise, hérnia interna, estenose e úlcera, hipoglicemia, alça aferente, deficiências e Wernicke; 1 figura, 3 casos |
+| `uso-de-substancias` | `ass-psiq-substancias` | 30 questões (1 dissertativa); abstinência e delirium tremens, benzodiazepínico, tiamina e Korsakoff, AUDIT/ASSIST, intervenção breve, CAPS AD, cocaína, opioides; 1 figura |
+| `fraturas` | `ass-orto-fraturas` | 29 questões (1 anulada fora); consolidação, controle de danos, embolia gordurosa, fratura exposta, síndrome compartimental, lesão vascular e do radial, quadril (jovem, idoso, transtrocantérica), Colles, supracondiliana, tornozelo; 1 figura, 7 casos |
+| `cancer-de-ovario` | `ass-caovario` | 29 questões (1 anulada fora); risco e BRCA, sem rastreamento, tuba, massa anexial suspeita, cistoadenomas e pseudomixoma, teratoma, carcinoma seroso (estadiamento, citorredução, laparoscopia), Krukenberg, germinativos; 1 figura, 2 casos |
+| `genitalia-masculina` | `ass-uro-escroto` | 28 questões (1 anulada fora); torção testicular, epididimite, torção do apêndice, criptorquidia, hidrocele/hérnia/cisto de cordão, fimose e parafimose, disfunção erétil, fases da resposta sexual, hipogonadismo, trauma de uretra; 1 figura, 1 caso |
+| `emergencias-ambientais` | `ass-emerg-ambientais` | 29 questões; botrópico, crotálico, elapídico, soro, escorpião (gravidade, edema pulmonar), aranha-marrom, afogamento (graus, prevenção) e hipotermia; dono de peçonhentos; 1 figura, 1 caso |
+| `ortopedia-pediatrica` | `ass-orto-pediatrica` | 27 questões; displasia do quadril, sinovite, Perthes, epifisiólise, escoliose, osteoma osteoide, torcicolo, dor do crescimento, pé plano e geno valgo, pronação dolorosa, Volkmann, osteogênese imperfeita; 1 figura, 3 casos |
+| `ginecologia-infantojuvenil` | `ass-ginecoinfantil` | 26 questões; vulvovaginite, corpo estranho, sinéquia, puberdade precoce, amenorreia primária (Turner, hipogonadotrófico, Rokitansky, hímen, insensibilidade), malformações uterinas, ciclo e sigilo da adolescente; 1 figura, 2 casos |
+| `zoonoses-e-febres-hemorragicas` | `ass-febremaculosa` | 26 questões; febre maculosa (agente, exantema, doxiciclina, sorologia pareada), Lyme, hantavirose cardiopulmonar, Ebola; 1 figura, 1 caso |
+| `tumores-cutaneos` | `ass-derm-tumores` | 26 questões (1 dissertativa); UV e fotossensibilidade, ceratose actínica, biópsia, CBC (aspecto, margem, Mohs), CEC e Marjolin, melanoma (critérios, acral, Breslow, sentinela); 1 figura, 6 casos |
+| `transtornos-ansiosos` | `ass-psiq-ansiedade` | 23 questões (2 anuladas fora); pânico e agorafobia, TAG, ansiedade social, fobia, infância, TOC e síndrome serotoninérgica, trauma agudo, sintomas somáticos, dissociação, insônia; 1 figura |
+| `doencas-osteometabolicas` | `ass-orto-osteometabolicas` | 24 questões (1 anulada fora); osteoporose (risco, T-score, fratura por fragilidade, bisfosfonatos, raloxifeno, denosumabe, vitamina D), osteonecrose, osteogênese imperfeita, osteocondroma; 1 figura, 2 casos |
+| `ma-absorcao` | `ass-gastro-malabsorcao` | 25 questões (2 dissertativas); celíaca (quadro, sorologia, biópsia, HLA, dieta), lactose (secundária e do adulto), enteropatia perdedora e linfangiectasia, vitamina K, Whipple, carcinoide, diarreia crônica do adulto; 1 figura |
+| `diagnostico-pre-natal` | `ass-diagnosticoprenatal` | 25 questões; TN e marcadores, NIPT, malformações e cromossomos, eco fetal, vilo e amniocentese, anemia fetal e hidropsia, centralização, cirurgia fetal, lei; 1 figura, 3 casos |
+| `polifarmacia` | `ass-geriatria-polifarmacia` | 23 questões (1 anulada fora); farmacocinética do idoso, Beers e anticolinérgicos, benzodiazepínicos e quedas, hipotensão postural, sobretratamento, iatrogenia, desprescrição; 1 figura |
+| `constipacao-e-intestino-irritavel` | `ass-gastro-constipacao` | 24 questões (4 dissertativas); constipação funcional da criança (desimpactação, manutenção, alarme), dor abdominal funcional, adulto (PEG, dissinergia, alarme, fecaloma), intestino irritável; 1 figura |
+| `deficiencias-nutricionais` | `ass-deficvitaminica` | 24 questões; B1, B3, B12, C, D, A, remédios que esgotam nutrientes, desnutrição, realimentação, ferropenia e ferritina; 1 figura |
+| `complicacoes-anestesicas` | `ass-anestesio-complicacoes` | 24 questões; hipertermia maligna, succinilcolina, anafilaxia, capnografia, NVPO, propofol, despertar, vasoplegia, anestésico local e lipídio, cefaleia pós-raqui, morfina intratecal, anticoagulante e neuroeixo, fitoterápicos; 1 figura, 1 caso |
+| `violencia-sexual` | `ass-violenciasexual` | 22 questões (1 anulada com reposição no resumo); acolhimento e notificação, contracepção de emergência, ISTs, PEP, hepatite B e HPV, aborto legal; 1 figura |
+| `doencas-da-aorta` | `ass-cirvasc-aneurisma` + `ass-cirvasc-disseccao` | 40 | — |
+| `pericardio` | `ass-pericardio` | 20 | — |
+| `neurologia` | `ass-neuro-epilepsia` + `ass-neuro-coma`, `ass-neuro-cefaleias`, `ass-neuro-vertigem`, `ass-neuro-movimento` | 84 | 1 (anulada pela banca) |
+| `neurocirurgia` | `ass-neurocir-tumores` + `ass-neurocir-hidrocefalia`, `ass-neurocir-plexobraquial` | 37 | — |
+| `oftalmologia` | `ass-oft-olhovermelho` + `ass-oft-glaucoma`, `ass-oft-catarata`, `ass-oft-trauma`, `ass-oft-retina`, `ass-oft-refracao` | 67 | — |
+| `ortopedia` | `ass-orto-infeccoes` + `ass-orto-coluna`, `ass-orto-artrose`, `ass-orto-ombro` | 63 | — |
+| `urologia` | `ass-uro-oncologia` + `ass-uro-malformacoes` | 41 | — |
+| `hipofise` | `ass-hipofise` | 18 | — |
+| `psicoses` | `ass-psiq-psicoses` | 18 | — |
+| `pancreas-e-sarcomas` | `ass-capancreas` + `ass-cironco-sarcomas` | 21 | — |
+| `oncologia-pediatrica` | `ass-oncopediatrica` | 19 | — |
+| `cabeca-e-pescoco` | `ass-cabecapescoco` + `ass-orl-glandulas`, `ass-orl-fratura`, `ass-cirtorax-viaaerea` | 34 | — |
+| `intersticiais` | `ass-pneumo-intersticiais` | 14 | — |
+| `imunodeficiencias` | `ass-imunodeficiencias` | 14 | — |
+| `dor-pelvica` | `ass-dorpelvica` | 21 | — |
+| `anatomia-cirurgica` | `ass-anatomiacirurgica` | 21 | 1 (dor referida do ureter: ligada no resumo de dor pélvica (dor-pelvica)) |

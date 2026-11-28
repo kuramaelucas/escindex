@@ -31,7 +31,7 @@ Veja também: **Diabetes mellitus**, **Síndromes glomerulares** e **Insuficiên
         { id: "dia-medida", titulo: "Técnica da medida e rastreio", conferir: false, diretrizes: ["sbc-has"],
           questoes: ["q-usp2026-017","q-amrigs2025-004","q-unesp2022-011","q-famema2023-011","q-amrigs2024-001","q-einstein2024-069"],
           texto: `- PA alta na triagem do obeso: primeiro **checar o tamanho do manguito**. {q-usp2026-017}
-- Manguito pequeno **superestima**; nas artérias distais, a sistólica sobe e a diastólica cai. {q-amrigs2025-004}
+- Manguito pequeno **superestima** a pressão. Fenômeno à parte, sem relação com o manguito: nas artérias distais (amplificação da onda de pulso), a sistólica sobe e a diastólica cai. {q-amrigs2025-004}
 - **Estetoscópio sob o manguito** altera a medida. {q-unesp2022-011}
 - Todo adulto sem registro recente: **medir a PA** em qualquer ida à UBS. {q-famema2023-011}
 - PA normal: medir **anualmente**; pré-eclâmpsia prévia é **fator de risco** de hipertensão. {q-amrigs2024-001}
@@ -116,7 +116,7 @@ Veja também: **Diabetes mellitus**, **Síndromes glomerulares** e **Insuficiên
         { id: "res-resistente", titulo: "Hipertensão resistente", conferir: false, diretrizes: ["sbc-has"],
           figuras: [{ arquivo: "figuras/resistente.svg", legenda: "Esquema autoral: os passos diante da pressão que não controla com três drogas." }],
           questoes: ["q-unifesp2023-012","q-uspsp3-086","q-usp2024-057","q-famema2022-038","q-famerp2024-068","q-famerp2022-059","q-usprp2024-007","q-sirio2025-014","q-unesp2022-053","q-fmabc2025-003","q-einstein2025-007"],
-          prosa: `A dose inicial de espironolactona é 25 mg; um gabarito usa 50 mg. Se a espironolactona não basta (hipertensão refratária), entram betabloqueador, clonidina ou vasodilatador, e investigam-se causas secundárias.`,
+          prosa: `A dose inicial de espironolactona é 25 mg (a divergência com os 50 mg de uma prova está nas armadilhas). Se a espironolactona não basta (hipertensão refratária), entram betabloqueador, clonidina ou vasodilatador, e investigam-se causas secundárias.`,
           texto: `- Três classes em dose plena sem controle: **associar espironolactona 25 mg**. {q-unifesp2023-012,q-uspsp3-086,q-usp2024-057,q-famema2022-038,q-famerp2022-059,q-usprp2024-007,q-sirio2025-014}
 - Piora após anos de controle, com quatro drogas: **resistente, investigar secundária**. {q-unesp2022-053,q-fmabc2025-003}
 - Refratária com cinco drogas: investigar secundária e **associar clonidina**. {q-einstein2025-007}` },

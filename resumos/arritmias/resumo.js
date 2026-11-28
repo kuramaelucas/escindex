@@ -96,7 +96,7 @@ Veja também: **Insuficiência cardíaca do adulto** (a cardiopatia por trás de
 - Amiodarona EV: **soro glicosado 5%**, em infusão. {q-iamspe2026-013}` },
         { id: "fa-ritmo", titulo: "Cardioversão eletiva e anticoagulação", conferir: true, diretrizes: ["sbc-fa","esc-fa"],
           questoes: ["q-adap23-001","q-usp2024-055-ia","q-einstein2021-010","q-einstein2027-009","q-scmsp2025-020","q-usp2023-050","q-scmsp2025-016","q-scmsp2022-078","q-scmsp2022-064"],
-          prosa: `[[Com mais de 48 horas (ou duração desconhecida), o trombo pode já estar formado: ou se anticoagula por 3 semanas antes de cardioverter, ou se faz ecocardiograma transesofágico para excluir trombo e cardioverte-se com anticoagulação iniciada. Depois da cardioversão, anticoagula-se por pelo menos 4 semanas, porque o átrio "atordoado" demora a voltar a contrair.|q-adap23-001,q-einstein2021-010,q-einstein2027-009]] [[Com menos de 48 horas, anticoagula-se antes da cardioversão e mantém-se depois; a decisão de longo prazo segue o risco de AVC, não a duração.|q-usp2024-055-ia,q-scmsp2025-016]] [[No coração sem doença estrutural, a propafenona mantém o ritmo; com cardiopatia estrutural ela é pró-arrítmica e se usa amiodarona.|q-scmsp2025-020]] [[AVC prévio já pontua alto: aspirina não protege na FA, o tratamento é anticoagulante oral em dose plena.|q-usp2023-050]] [[A varfarina antagoniza a vitamina K; o que desestabiliza o INR é a variação no consumo de folhas verdes (alface, brócolis, couve) e chá verde, e não o alimento em si.|q-scmsp2022-078]]`,
+          prosa: `[[Com mais de 48 horas (ou duração desconhecida), o trombo pode já estar formado: ou se anticoagula por 3 semanas antes de cardioverter, ou se faz ecocardiograma transesofágico para excluir trombo e cardioverte-se com anticoagulação iniciada. Depois da cardioversão, anticoagula-se por pelo menos 4 semanas, porque o átrio "atordoado" demora a voltar a contrair.|q-adap23-001,q-einstein2021-010,q-einstein2027-009]] A diretriz europeia de 2024 baixou esse corte para **24 horas**; as provas brasileiras ainda usam 48. [[Com menos de 48 horas, anticoagula-se antes da cardioversão e mantém-se depois; a decisão de longo prazo segue o risco de AVC, não a duração.|q-usp2024-055-ia,q-scmsp2025-016]] [[No coração sem doença estrutural, a propafenona mantém o ritmo; com cardiopatia estrutural ela é pró-arrítmica e se usa amiodarona.|q-scmsp2025-020]] [[AVC prévio já pontua alto: aspirina não protege na FA, o tratamento é anticoagulante oral em dose plena.|q-usp2023-050]] [[A varfarina antagoniza a vitamina K; o que desestabiliza o INR é a variação no consumo de folhas verdes (alface, brócolis, couve) e chá verde, e não o alimento em si.|q-scmsp2022-078]]`,
           texto: `- FA > 48 h estável: **3 semanas de anticoagulação** ou **ETE**, e **4 semanas** depois. {q-adap23-001,q-einstein2021-010,q-einstein2027-009}
 - FA < 48 h: **anticoagular antes** e manter depois. {q-usp2024-055-ia,q-scmsp2025-016}
 - Manter ritmo sem cardiopatia estrutural: **propafenona**. {q-scmsp2025-020}
@@ -162,6 +162,31 @@ Veja também: **Insuficiência cardíaca do adulto** (a cardiopatia por trás de
 - Desmaio em pé parado, sem cardiopatia: **neuromediada, alta com orientação**. {q-famema2025-034}
 - PA cai ao levantar com diurético: **ajustar anti-hipertensivos**. {q-unicamp2023-002}
 - Toda síncope: **ECG** primeiro. {q-unicamp2022-009}` },
+      ],
+    },
+    {
+      id: "pcr", titulo: "Parada cardiorrespiratória no adulto",
+      introducao: `[[No adulto, a parada súbita fora do hospital é quase sempre **arrítmica e isquêmica**: um **infarto** desencadeia **fibrilação ventricular**. A FV é tratável por choque, mas cada minuto sem desfibrilação reduz a sobrevida em cerca de 10%; por isso o elemento-chave é o **tempo até a desfibrilação**, e enquanto ela não chega, **compressões** mantêm algum fluxo ao cérebro e ao coração.|q-iamspe2025-003,q-amrigs2021-002,q-fmabc2021-026]] Na criança e no afogado a parada é hipóxica (ver o resumo de emergências pediátricas).`,
+      fragmentos: [
+        { id: "pcr-rcp", titulo: "RCP de alta qualidade e monitorização", conferir: true,
+          questoes: ["q-fmabc2021-026","q-card-22","q-amrigs2021-002","q-einstein2024-007","q-sessp2022-002","q-unifesp2025-023"],
+          prosa: `[[Leigo diante de alguém que cai irresponsivo e sem respiração normal: chamar ajuda, pedir o **DEA** e começar **compressões**. Compressão de alta qualidade: **100 a 120 por minuto**, **5 a 6 cm** de profundidade, **retorno completo do tórax**, mínimas interrupções, troca de quem comprime a cada 2 minutos; no time, um **coach** vigia a qualidade.|q-fmabc2021-026,q-card-22,q-einstein2024-007]] [[Com o paciente intubado, a qualidade se mede: **ETCO2 ≥ 10–20 mmHg** e **pressão diastólica ≥ 20–25 mmHg** indicam compressões efetivas; abaixo disso, **ajustar profundidade e frequência**. ETCO2 que sobe de repente sugere retorno da circulação.|q-sessp2022-002,q-unifesp2025-023]]`,
+          texto: `- Leigo: **compressões e DEA**. {q-fmabc2021-026}
+- **100–120/min, 5–6 cm**, retorno completo; coach vigia. {q-card-22,q-einstein2024-007}
+- Chave da sobrevida: **tempo até o choque**. {q-amrigs2021-002}
+- Diastólica 25 e ETCO2 adequado: **continuar**; baixos: **melhorar compressões**. {q-sessp2022-002,q-unifesp2025-023}` },
+        { id: "pcr-ritmos", titulo: "Ritmos chocáveis e não chocáveis, drogas e causas", conferir: true,
+          questoes: ["q-card-21","q-unesp2025-050","q-amrigs2022-011","q-famema2023-039","q-card-23","q-iamspe2025-003"],
+          prosa: `[[**Chocáveis**: **FV e TV sem pulso** — choque o quanto antes, 2 minutos de RCP, checar ritmo, novo choque. Marca-passo não impede: **desfibrilar** com as pás afastadas do gerador. **Adrenalina 1 mg** a cada 3–5 minutos depois do 2º choque e **amiodarona 300 mg, depois 150 mg** (ou lidocaína) na FV refratária.|q-card-21,q-unesp2025-050,q-amrigs2022-011,q-famema2023-039]] [[**Não chocáveis** (assistolia e **AESP**): RCP e **adrenalina** assim que possível, e procurar as **causas reversíveis** — hipovolemia, hipóxia, H+ (acidose), hipo/hipercalemia, hipotermia; tamponamento, tensão (pneumotórax), trombose coronária e pulmonar, tóxicos. No adulto que para durante esforço, pense em **infarto**.|q-card-23,q-iamspe2025-003]]`,
+          texto: `- Chocáveis: **FV e TV sem pulso**. {q-card-21}
+- FV: **choque, RCP, choque, adrenalina**; amiodarona 300 → 150. {q-unesp2025-050,q-famema2023-039}
+- Marca-passo: **desfibrilar** mesmo assim. {q-amrigs2022-011}
+- AESP: **causas reversíveis** (5H e 5T). {q-card-23}
+- FV no esforço: **infarto**. {q-iamspe2025-003}` },
+        { id: "pcr-pos", titulo: "Depois do retorno da circulação", conferir: true,
+          questoes: ["q-adap25-023"],
+          prosa: `[[Quem volta da parada e **não acorda** recebe **controle direcionado da temperatura**: alvo constante entre **32 e 37,5 °C**, e sobretudo **evitar a febre**, que piora a lesão cerebral; além de manter PAM ≥ 65, oxigenação sem hiperóxia e investigar a causa (cateterismo se infarto).|q-adap25-023]]`,
+          texto: `- Comatoso após RCE: **temperatura 32–37,5 °C, evitar febre**. {q-adap25-023}` },
       ],
     },
     {

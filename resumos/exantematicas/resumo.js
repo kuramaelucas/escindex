@@ -183,7 +183,7 @@ O mesmo mecanismo explica as formas graves. [[Na **anemia hemolítica crônica**
     },
     {
       id: "varicela", titulo: "Varicela",
-      introducao: `A varicela é a primoinfecção pelo **vírus varicela-zóster (VZV)**. A transmissão ocorre por aerossol e pelo contato com o líquido das vesículas, de **1 a 2 dias antes do exantema até todas as lesões virarem crosta**. A incubação é de 10 a 21 dias. Antes da vacina, praticamente toda criança tinha varicela. Hoje a vacina faz parte do calendário (tetra viral aos 15 meses e varicela aos 4 anos), e os casos caíram muito, mas surtos em creches continuam.
+      introducao: `A varicela é a primoinfecção pelo **vírus varicela-zóster (VZV)**. A transmissão ocorre por aerossol e pelo contato com o líquido das vesículas, de **1 a 2 dias antes do exantema até todas as lesões virarem crosta**. A incubação é de 10 a 21 dias. Antes da vacina, praticamente toda criança tinha varicela. Hoje a vacina faz parte do calendário (varicela monovalente aos 15 meses e aos 4 anos), e os casos caíram muito, mas surtos em creches continuam.
 
 **Fisiopatologia.** O vírus se multiplica na mucosa respiratória e nos linfonodos. Depois chega à pele em **ondas sucessivas de viremia**. [[Cada onda forma uma nova leva de lesões, e é por isso que coexistem mácula, pápula, vesícula e crosta.|q-einstein2027-062]] Na epiderme, o vírus funde as células e forma vesículas intraepidérmicas. Depois da doença, o vírus sobe pelos nervos sensitivos e fica **latente nos gânglios das raízes dorsais**. A reativação décadas depois, quando a imunidade celular cai, é o **herpes-zóster**.
 
@@ -243,7 +243,7 @@ A **síndrome inflamatória multissistêmica pediátrica (SIM-P)** surgiu na pan
         { id: "kaw-crit", diretrizes: ["aha-kawasaki"], figuras: [{ arquivo: "figuras/kawasaki-criterios.svg", legenda: "Esquema autoral: o critério obrigatório e os cinco critérios clínicos." }], titulo: "Critérios de Kawasaki",
           prosa: `[[Como não existe exame que confirme Kawasaki, o diagnóstico é clínico e se apoia num conjunto de critérios.|q-scmsp2025-057,q-sirio2025-045,q-sirio2024-050]] Os sinais refletem inflamação vascular difusa: a hiperemia conjuntival sem secreção, o edema endurado das extremidades e a descamação periungueal tardia (2ª a 3ª semana). Na fase subaguda, a **plaquetose** é típica. VHS e PCR elevadas, piúria estéril e elevação de transaminases reforçam a suspeita.`, conferir: true,
           questoes: ["q-scmsp2025-057","q-sirio2025-045","q-sirio2024-050","q-scmsp2022-039","q-famema2025-042"],
-          texto: `- Critério obrigatório: **febre por 5 dias ou mais**. Some **4 dos 5 critérios**: {q-scmsp2025-057,q-sirio2025-045}
+          texto: `- Critério obrigatório: **febre por 5 dias ou mais** (a AHA aceita **4 dias** com 4 ou mais critérios, sobretudo com alteração de mãos e pés; e a incompleta não espera completar). Some **4 dos 5 critérios**: {q-scmsp2025-057,q-sirio2025-045}
 - **Conjuntivite bilateral NÃO exsudativa**, que poupa o limbo. {q-famema2025-042,q-sirio2025-045,q-scmsp2025-057}
 - **Alterações de lábios e boca**: lábios secos e fissurados, língua em framboesa, hiperemia. {q-scmsp2025-057}
 - **Exantema polimorfo**, que **não é vesicular nem bolhoso**. {q-famema2025-042}
