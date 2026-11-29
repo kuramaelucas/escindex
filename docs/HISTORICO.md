@@ -838,3 +838,7 @@ Na mesma rodada, o modo da plataforma, o modo de início e os assuntos pulados d
 ## 28/11/2026 — Referências: rastreamento do colo do útero 2025 (vol. 1) e OMS MEC 6ª ed.
 
 Com o PDF do volume 1 das Diretrizes Brasileiras (INCA, 3ª ed., 2025; DNA-HPV oncogênico) e o resumo executivo da OMS MEC 6ª ed. (mais o texto completo da IRIS), conferidas e anotadas 71 questões de rastreamento do colo e 17 de contracepção. Notas de prova real só em `referencias` (as explicações descrevem o esquema de 2016: citologia, 25 a 64 anos, trienal; ficam como o da época da prova). Único ajuste de explicação: `q-unicampdis2024-104` (progestagênios isolados não são categoria 1 em qualquer enxaqueca). Falta o volume 2 do rastreamento (condutas após citologia alterada).
+
+## 29/11/2026 — Referências: volume 2 do rastreamento do colo, GOLD 2026, ADA 2026, hipertensão 2025 e HerniaSurge 2018
+
+Com os cinco PDFs enviados: conferidas e anotadas as questões de rastreamento do colo (volume 2: a explicação de 2016 vale onde não há DNA-HPV; a abordagem conservadora do NIC 2 passou de menores de 25 para até 30 anos), GOLD 2026 (36 + 2 da USP), ADA Standards 2026 (17 + 11 da USP), Diretriz de Hipertensão 2025 (12 + 18 da USP e da UNIFESP), OMS MEC (7 da USP e da UNIFESP) e HerniaSurge (39 + 3; o PDF é a edição de 2018, a de 2023 segue pendente). Correção de nota: `q-unicampdis2024-104` (enxaqueca: categorias dos combinados sem aura). Nenhum gabarito mudou.
