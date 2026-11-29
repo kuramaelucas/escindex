@@ -185,7 +185,7 @@ test("o que mais cai e a nota estimada saem das provas reais", async () => {
   });
   assert.equal(r.total, r.esperado);
   assert.ok(r.total >= 490, "cinco provas de 100 questões, menos as poucas desatualizadas: " + r.total);
-  assert.deepEqual(r.anos, [2022, 2023, 2024, 2025, 2026]);
+  assert.deepEqual(r.anos, [2022, 2023, 2024, 2025, 2026, 2027]);
   assert.equal(r.antes, null);
   assert.ok(r.nota > 0 && r.nota < 100, "nota " + r.nota);
   assert.ok(r.faixa[0] <= r.nota && r.nota <= r.faixa[1]);
