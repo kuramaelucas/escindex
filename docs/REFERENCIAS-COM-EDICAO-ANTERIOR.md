@@ -1,11 +1,10 @@
 # Questões que citam uma diretriz sem a edição vigente
 
-Gerado por `npm run referencias-a-conferir` em 22/11/2026 para **todas** as provas de `dados/` (reais e autorais), com a tabela `ferramentas/edicoes-vigentes.json` (39 diretrizes). Uma questão entra aqui se a referência casa com a diretriz e não menciona o ano da edição vigente nem um posterior. Isso **não** prova que a explicação esteja errada: é a fila de revisão. Questões criadas a partir de 2026-11-02 não podem ficar aqui (o conferidor recusa).
+Gerado por `npm run referencias-a-conferir` em 28/11/2026 para **todas** as provas de `dados/` (reais e autorais), com a tabela `ferramentas/edicoes-vigentes.json` (39 diretrizes). Uma questão entra aqui se a referência casa com a diretriz e não menciona o ano da edição vigente nem um posterior. Isso **não** prova que a explicação esteja errada: é a fila de revisão. Questões criadas a partir de 2026-11-02 não podem ficar aqui (o conferidor recusa).
 
 | Diretriz (edição vigente) | Questões |
 |---|---|
 | NCCN (versões frequentes): Versões 2026 em nccn.org (exigem login) | 108 |
-| Rastreamento do câncer do colo do útero (MS): Portaria Conjunta SAES/SECTICS nº 13/2025 (HPV-DNA) | 71 |
 | HerniaSurge, hérnia inguinal: HerniaSurge 2023 (BJS Open) | 39 |
 | WSES, apendicite aguda: WSES Jerusalem 2025 (JAMA Surg 2026) | 36 |
 | GOLD, DPOC: GOLD 2026 (relatório v1.3) | 34 |
@@ -14,7 +13,6 @@ Gerado por `npm run referencias-a-conferir` em 22/11/2026 para **todas** as prov
 | Lista Nacional de Notificação Compulsória: Portarias GM/MS nº 6.734/2025, 10.175/2026 e 11.211/2026 | 17 |
 | BTS, doença pleural: BTS 2023 (Thorax 2023;78 Suppl 3) | 16 |
 | ADA, Standards of Care in Diabetes: ADA Standards of Care 2026 (Diabetes Care 2026;49 Suppl 1) | 16 |
-| OMS, critérios de elegibilidade contraceptiva: OMS MEC 6ª edição (2025) | 15 |
 | ACC/AHA, síndromes coronarianas agudas: ACC/AHA/ACEP/NAEMSP/SCAI 2025 (Circulation 2025;151) | 14 |
 | AHA/ASA, AVC isquêmico agudo: AHA/ASA 2026 (Stroke, doi 10.1161/STR.0000000000000513) | 11 |
 | SBC, hipertensão arterial: Diretriz Brasileira de Hipertensão 2025 (SBC, SBN, SBH) | 10 |
@@ -25,6 +23,7 @@ Gerado por `npm run referencias-a-conferir` em 22/11/2026 para **todas** as prov
 | ACOG, diabetes na gestação: Atualização clínica ACOG, julho/2024 | 4 |
 | Difficult Airway Society: DAS 2025 (Br J Anaesth) | 4 |
 | EAU (edições anuais): EAU 2026 (urolitíase: revisão completa) | 4 |
+| OMS, critérios de elegibilidade contraceptiva: OMS MEC 6ª edição (2025) | 4 |
 | OMS, Selected practice recommendations: OMS SPR 4ª edição (2025) | 2 |
 | ESMO, CPNPC inicial e localmente avançado: ESMO 2025 (Ann Oncol 2025;36) | 2 |
 | ACG, pancreatite aguda: ACG 2024 (Am J Gastroenterol 2024;119) | 2 |
@@ -37,10 +36,6 @@ Gerado por `npm run referencias-a-conferir` em 22/11/2026 para **todas** as prov
 ## NCCN (versões frequentes) — vigente: Versões 2026 em nccn.org (exigem login) (108)
 
 `q-adap24-010` (unifesp-2024-adaptado), `q-adap24-029` (unifesp-2024-adaptado), `q-adap24-030` (unifesp-2024-adaptado), `q-adap24-060` (unifesp-2024-adaptado), `q-adap24-061` (unifesp-2024-adaptado), `q-adap26-004` (simulado-epm-4), `q-adap26-006` (simulado-epm-4), `q-adap26-013` (simulado-epm-4), `q-adap26-017` (simulado-epm-4), `q-adap26-031` (simulado-epm-4), `q-adap26-045` (simulado-epm-4), `q-adap26-100` (simulado-epm-4), `q-adap23-043` (simulado-epm-5), `q-adap23-063` (simulado-epm-5), `q-adap23-086` (simulado-epm-5), `q-unifesp2022-030` (unifesp-2022), `q-unifesp2023-009` (unifesp-2023), `q-unifesp2023-081` (unifesp-2023), `q-unifesp2024-014` (unifesp-2024), `q-unifesp2025-065` (unifesp-2025), `q-unifesp2025-081` (unifesp-2025), `q-scmsp2021-024` (santacasa-2021), `q-scmsp2021-066` (santacasa-2021), `q-scmsp2025-005` (santacasa-2025), `q-scmsp2025-031` (santacasa-2025), `q-scmsp2025-034` (santacasa-2025), `q-scmsp2026-022` (santacasa-2026), `q-scmsp2026-025` (santacasa-2026), `q-scmsp2026-029` (santacasa-2026), `q-scmsp2026-040` (santacasa-2026), `q-scmsp2026-068` (santacasa-2026), `q-scmsp2026-080` (santacasa-2026), `q-usp2023-011` (usp-2023), `q-usp2023-013` (usp-2023), `q-usp2023-020` (usp-2023), `q-usp2023-025` (usp-2023), `q-usp2024-027` (usp-2024), `q-usp2024-045` (usp-2024), `q-usp2024-046` (usp-2024), `q-usprp2021-066` (usprp-2021), `q-usprp2021-069` (usprp-2021), `q-usprp2022-031` (usprp-2022), `q-usprp2022-054` (usprp-2022), `q-usprp2024-022` (usprp-2024), `q-usprp2024-088` (usprp-2024), `q-usprp2025-086` (usprp-2025), `q-usprp2025-097` (usprp-2025), `q-usprp2026-029` (usprp-2026), `q-usprp2026-069` (usprp-2026), `q-amrigs2022-049` (amrigs-2022), `q-iamspe2021-054` (iamspe-2021), `q-iamspe2022-018` (iamspe-2022), `q-iamspe2022-024` (iamspe-2022), `q-unesp2023-015` (unesp-2023), `q-unesp2023-033` (unesp-2023), `q-unesp2023-036` (unesp-2023), `q-unesp2023-067` (unesp-2023), `q-famema2023-046` (famema-2023), `q-famema2023-073` (famema-2023), `q-tp20202-088` (tp-2020-2), … e mais 48
-
-## Rastreamento do câncer do colo do útero (MS) — vigente: Portaria Conjunta SAES/SECTICS nº 13/2025 (HPV-DNA) (71)
-
-`q-adap24-030` (unifesp-2024-adaptado), `q-adap24-033` (unifesp-2024-adaptado), `q-adap22-030` (simulado-epm-3), `q-unifesp2024-048` (unifesp-2024), `q-unifesp2025-067` (unifesp-2025), `q-unifesp2026-053` (unifesp-2026), `q-scmsp2021-065` (santacasa-2021), `q-scmsp2022-045` (santacasa-2022), `q-scmsp2023-088` (santacasa-2023), `q-scmsp2025-070` (santacasa-2025), `q-scmsp2025-096` (santacasa-2025), `q-usp2024-106` (usp-2024), `q-usp2025-009` (usp-2025), `q-usp2026-085` (usp-2026), `q-usp2026-114` (usp-2026), `q-usprp2021-061` (usprp-2021), `q-usprp2022-055` (usprp-2022), `q-usprp2023-039` (usprp-2023), `q-usprp2024-004` (usprp-2024), `q-usprp2025-052` (usprp-2025), `q-amrigs2022-048` (amrigs-2022), `q-amrigs2023-045` (amrigs-2023), `q-amrigs2021-051` (amrigs-2021), `q-amrigs2021-052` (amrigs-2021), `q-iamspe2022-051` (iamspe-2022), `q-iamspe2023-052` (iamspe-2023), `q-iamspe2025-044` (iamspe-2025), `q-famema2021-056` (famema-2021), `q-famema2021-068` (famema-2021), `q-famema2023-045` (famema-2023), `q-famema2025-055` (famema-2025), `q-sessp2022-069` (sessp-2022), `q-sessp2024-068` (sessp-2024), `q-sessp2025-067` (sessp-2025), `q-sessp2026-074` (sessp-2026), `q-tp20202-086` (tp-2020-2), `q-tp20222-096` (tp-2022-2), `q-tp20231-097` (tp-2023-1), `q-tp20232-095` (tp-2023-2), `q-tp20232-114` (tp-2023-2), `q-tp20251-097` (tp-2025-1), `q-tp20252-083` (tp-2025-2), `q-unesp2022-034` (unesp-2022), `q-unesp2024-033` (unesp-2024), `q-unesp2024-035` (unesp-2024), `q-famerp2023-046` (famerp-2023), `q-famerp2024-041` (famerp-2024), `q-famerp2025-025` (famerp-2025), `q-famerp2025-028` (famerp-2025), `q-famerp2026-013` (famerp-2026), `q-famerp2026-022` (famerp-2026), `q-famerp2022-037` (famerp-2022), `q-unicamp2022-056` (unicamp-2022), `q-unicamp2022-063` (unicamp-2022), `q-unicampdis2022-047` (unicamp-2022-dissertativa), `q-unicamp2023-060` (unicamp-2023), `q-unicamp2023-062` (unicamp-2023), `q-unicampdis2023-043` (unicamp-2023-dissertativa), `q-unicampdis2024-106` (unicamp-2024-dissertativa), `q-unicampdis2025-039` (unicamp-2025-dissertativa), … e mais 11
 
 ## HerniaSurge, hérnia inguinal — vigente: HerniaSurge 2023 (BJS Open) (39)
 
@@ -73,10 +68,6 @@ Gerado por `npm run referencias-a-conferir` em 22/11/2026 para **todas** as prov
 ## ADA, Standards of Care in Diabetes — vigente: ADA Standards of Care 2026 (Diabetes Care 2026;49 Suppl 1) (16)
 
 `q-scmsp2022-071` (santacasa-2022), `q-usprp2022-099` (usprp-2022), `q-usprp2023-067` (usprp-2023), `q-usprp2026-089` (usprp-2026), `q-amrigs2022-012` (amrigs-2022), `q-amrigs2025-005` (amrigs-2025), `q-iamspe2025-018` (iamspe-2025), `q-tp20222-031` (tp-2022-2), `q-tp20222-039` (tp-2022-2), `q-unesp2022-047` (unesp-2022), `q-famerp2025-009` (famerp-2025), `q-unicampdis2022-010` (unicamp-2022-dissertativa), `q-unicampdis2024-008` (unicamp-2024-dissertativa), `q-uspsp2-019` (uspsp-simulado-2), `q-uspsp5-017` (uspsp-simulado-5), `q-uspsp4-111` (uspsp-simulado-4)
-
-## OMS, critérios de elegibilidade contraceptiva — vigente: OMS MEC 6ª edição (2025) (15)
-
-`q-amrigs2020-057` (amrigs-2020), `q-amrigs2021-056` (amrigs-2021), `q-iamspe2021-053` (iamspe-2021), `q-famema2021-051` (famema-2021), `q-sessp2024-069` (sessp-2024), `q-sessp2024-084` (sessp-2024), `q-famerp2023-051` (famerp-2023), `q-famerp2024-046` (famerp-2024), `q-famerp2026-019` (famerp-2026), `q-unicampdis2022-045` (unicamp-2022-dissertativa), `q-unicampdis2024-045` (unicamp-2024-dissertativa), `q-unicampdis2024-053` (unicamp-2024-dissertativa), `q-unicampdis2024-104` (unicamp-2024-dissertativa), `q-unicampdis2025-032` (unicamp-2025-dissertativa), `q-sirio2025-078` (sirio-2025)
 
 ## ACC/AHA, síndromes coronarianas agudas — vigente: ACC/AHA/ACEP/NAEMSP/SCAI 2025 (Circulation 2025;151) (14)
 
@@ -117,6 +108,10 @@ Gerado por `npm run referencias-a-conferir` em 22/11/2026 para **todas** as prov
 ## EAU (edições anuais) — vigente: EAU 2026 (urolitíase: revisão completa) (4)
 
 `q-usprp2025-085` (usprp-2025), `q-unicampdis2023-018` (unicamp-2023-dissertativa), `q-unicampdis2024-024` (unicamp-2024-dissertativa), `q-unicampdis2024-046` (unicamp-2024-dissertativa)
+
+## OMS, critérios de elegibilidade contraceptiva — vigente: OMS MEC 6ª edição (2025) (4)
+
+`q-amrigs2021-056` (amrigs-2021), `q-famema2021-051` (famema-2021), `q-sessp2024-069` (sessp-2024), `q-unicampdis2024-045` (unicamp-2024-dissertativa)
 
 ## OMS, Selected practice recommendations — vigente: OMS SPR 4ª edição (2025) (2)
 

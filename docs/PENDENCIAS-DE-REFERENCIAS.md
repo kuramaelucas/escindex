@@ -17,9 +17,7 @@ Gerado de `docs/REFERENCIAS-COM-EDICAO-ANTERIOR.md` (tabela `ferramentas/edicoes
 | Diretriz | Edição vigente | Questões | Quais |
 |---|---|---|---|
 | NCCN (versões frequentes) | Versões 2026 em nccn.org (exigem login) | 23 | `q-unifesp2022`: 015, 024, 030; `q-unifesp2023`: 043, 045, 086; `q-unifesp2024`: 013, 014; `q-unifesp2025`: 013; `q-unifesp2026`: 006; `q-usp2022`: 061, 073, 085; `q-usp2023`: 011, 013, 020, 025; `q-usp2024`: 025, 027, 036, 045, 046; `q-usp2026`: 031 |
-| Rastreamento do câncer do colo do útero (MS) | Portaria Conjunta SAES/SECTICS nº 13/2025 (HPV-DNA) | 7 | `q-unifesp2024`: 048; `q-unifesp2025`: 067; `q-unifesp2026`: 053; `q-usp2024`: 106; `q-usp2025`: 009; `q-usp2026`: 085, 114 |
 | EAU (edições anuais) | EAU 2026 (urolitíase: revisão completa) | 1 | `q-usp2025`: 061 |
-| OMS, critérios de elegibilidade contraceptiva | OMS MEC 6ª edição (2025) | 7 | `q-unifesp2022`: 025; `q-usp2024`: 098, 101; `q-usp2026`: 018, 116; `q-udisc20262`: 087, 099 |
 | SBC, hipertensão arterial | Diretriz Brasileira de Hipertensão 2025 (SBC, SBN, SBH) | 4 | `q-unifesp2024`: 029; `q-usp2022`: 025; `q-usp2024`: 057; `q-usp2026`: 017 |
 | ADA, Standards of Care in Diabetes | ADA Standards of Care 2026 (Diabetes Care 2026;49 Suppl 1) | 5 | `q-usp2022`: 003; `q-usp2024`: 050, 112; `q-usp2025`: 079; `q-udisc20262`: 081 |
 | HerniaSurge, hérnia inguinal | HerniaSurge 2023 (BJS Open) | 2 | `q-unifesp2023`: 085; `q-usp2025`: 028 |
@@ -225,7 +223,7 @@ Texto oficial que **não** foi lido por falta de acesso. Enquanto não for lido,
 
 | Diretriz | Questões (aprox.) | Onde está o texto | Obstáculo | Como resolver |
 |---|---|---|---|---|
-| Rastreamento do colo do útero: Portaria Conjunta SAES/SECTICS nº 13/2025, anexo “Parte I” (DNA-HPV; idade, intervalo, fluxo de conduta) | 72 | PDF `Diretrizes para o Rastreamento do câncer do colo do útero_2025_completo.pdf` em `ninho.inca.gov.br/jspui/bitstream/123456789/17858/3/` (handle 123456789/18038, linkado em `gov.br/inca/.../legislacao`); a portaria no `gov.br/conitec/.../@@display-file/file` traz só a capa e o DOU | `ninho.inca.gov.br` foi liberado no ambiente em 17/11/2026, mas o classificador de permissões **negou** o download; cópias (cfbm, cofen, saude.mt) são recusadas pelo proxy | Autorizar o download ou enviar o PDF; depois anotar as questões de `auditoria-padrao -- diretriz colo` (inclui USP-RP, TP, Unicamp, FEBRASGO…) |
+| Rastreamento do colo do útero: Portaria Conjunta SAES/SECTICS nº 13/2025, anexo “Parte I” (DNA-HPV; idade, intervalo, fluxo de conduta) | 72 | PDF `Diretrizes para o Rastreamento do câncer do colo do útero_2025_completo.pdf` em `ninho.inca.gov.br/jspui/bitstream/123456789/17858/3/` (handle 123456789/18038, linkado em `gov.br/inca/.../legislacao`); a portaria no `gov.br/conitec/.../@@display-file/file` traz só a capa e o DOU | `ninho.inca.gov.br` foi liberado no ambiente em 17/11/2026, mas o classificador de permissões **negou** o download; cópias (cfbm, cofen, saude.mt) são recusadas pelo proxy | **volume 1 lido em 28/11/2026** (PDF enviado pela equipe; 71 questões anotadas). Falta o **volume 2** (colposcopia, condutas após citologia alterada, tratamento): enviar o PDF para conferir ASC-US, LSIL, HSIL, AGC e EZT |
 | AHA/ASA AVC isquêmico 2026 (doi 10.1161/STR.0000000000000513) | 14 | ahajournals.org | proxy recusa (000) mesmo com o host na lista | PDF |
 | AHA/AAP RCP e atendimento cardiovascular de emergência 2025 (Partes 5, 6, 8 e 11) e PALS | 23 | cpr.heart.org, ahajournals.org | cpr.heart.org dá 403; ahajournals recusa | PDF |
 | Surviving Sepsis Campaign 2026 (Intensive Care Med 2026;52:863-936) | 93 | Springer / sccm.org | Springer recusa; sccm.org recusa (000) | **resolvido em 22–23/11/2026** com o PDF enviado pela equipe: todas as questões da lista anotadas, explicações autorais ajustadas |
@@ -249,7 +247,7 @@ Texto oficial que **não** foi lido por falta de acesso. Enquanto não for lido,
 ### Situação em 18/11/2026 (fim da rodada)
 
 - **Feitas nesta rodada:** EAU 2026 (62 questões; todas as diretrizes citadas), ADA 2026 seções 3, 10–13, 15 e 16 (34 questões), termo `ata-dtc` restrito ao câncer diferenciado.
-- **Só com PDF:** NCCN (119, login), ADA 2026 seções 2, 6 e 9 (17 superadas; PMC em reCAPTCHA), AHA 2025 e AHA/ASA 2026, ESC/EACTS 2025 (19), ESGO 2025 (9), ACOG diabetes na gestação (5), manuais de puerpério do MS (4), rastreamento do colo 2025 (72, `ninho.inca.gov.br`).
+- **Só com PDF:** NCCN (119, login), ADA 2026 seções 2, 6 e 9 (17 superadas; PMC em reCAPTCHA), AHA 2025 e AHA/ASA 2026, ESC/EACTS 2025 (19), ESGO 2025 (9), ACOG diabetes na gestação (5), manuais de puerpério do MS (4), volume 2 do rastreamento do colo 2025 (condutas após citologia alterada).
 - **Host liberado mas sem acesso:** `www.atsjournals.org` (403 do site) e `www.in.gov.br` (conexão recusada).
 - **Gabarito divergente da diretriz (não alterado, conferir pela equipe):** `q-amrigs2025-065` (EAU pediatria), `q-tp20222-071` (EAU urolitíase); três de dose de ferro marcadas `desatualizada` (SBP 2026), à espera de reposição.
 
