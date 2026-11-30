@@ -16,14 +16,14 @@ Gerado de `docs/REFERENCIAS-COM-EDICAO-ANTERIOR.md` (tabela `ferramentas/edicoes
 
 **Rodada de 29/11/2026 (PDFs: volume 2 do rastreamento do colo, GOLD 2026, HerniaSurge 2018, ADA Standards 2026 e Diretriz Brasileira de Hipertensão 2025):** saíram desta tabela as linhas de hipertensão, ADA e GOLD, e as questões da USP e da UNIFESP dessas diretrizes foram conferidas e anotadas (GOLD 2, hipertensão 18, ADA 11, OMS MEC 7, hérnia 3). O PDF de hérnia é de 2018, não de 2023.
 
+**Rodada de 30/11/2026 (PDFs: AHA/AAP 2025 Partes 5 e 6, OMS/FIGO/ICM hemorragia pós-parto 2025 completa e apresentação, WSES Jerusalem 2025 de apendicite):** saíram desta tabela as linhas de WSES e de hemorragia pós-parto; as questões de reanimação neonatal, SBV pediátrico, HPP e apendicite foram conferidas e anotadas. Faltam as Partes 8 e 11 da AHA.
+
 | Diretriz | Edição vigente | Questões | Quais |
 |---|---|---|---|
 | NCCN (versões frequentes) | Versões 2026 em nccn.org (exigem login) | 23 | `q-unifesp2022`: 015, 024, 030; `q-unifesp2023`: 043, 045, 086; `q-unifesp2024`: 013, 014; `q-unifesp2025`: 013; `q-unifesp2026`: 006; `q-usp2022`: 061, 073, 085; `q-usp2023`: 011, 013, 020, 025; `q-usp2024`: 025, 027, 036, 045, 046; `q-usp2026`: 031 |
 | EAU (edições anuais) | EAU 2026 (urolitíase: revisão completa) | 1 | `q-usp2025`: 061 |
 | HerniaSurge, hérnia inguinal | HerniaSurge 2023 (BJS Open) | 41 | PDF recebido em 29/11/2026 é a edição de **2018** (Hernia 2018;22:1-165): as 41 questões que a citam foram conferidas nela; falta a atualização de **2023 (BJS Open)** |
-| WSES, apendicite aguda | WSES Jerusalem 2025 (JAMA Surg 2026) | 2 | `q-usp2023`: 005; `q-usp2025`: 048 |
-| OMS, hemorragia pós-parto | OMS/FIGO/ICM 2025 (51 recomendações) | 3 | `q-unifesp2026`: 050; `q-usp2026`: 105; `q-udisc20262`: 085 |
-| AHA, RCP e atendimento cardiovascular de emergência | AHA/AAP 2025 (Partes 5, 6, 8 e 11) | 3 | `q-unifesp2025`: 023; `q-usp2022`: 013; `q-usp2025`: 062 |
+| AHA, RCP e atendimento cardiovascular de emergência | AHA/AAP 2025 (Partes 5, 6, 8 e 11) | 3 | Partes **5** (neonatal) e **6** (SBV pediátrico) lidas em 30/11/2026 (PDFs enviados pela equipe); faltam as Partes **8** (SAV pediátrico) e **11** (pós-parada) para as questões de PALS e de pós-parada |
 | Lista Nacional de Notificação Compulsória | Portarias GM/MS nº 6.734/2025, 10.175/2026 e 11.211/2026 | 4 | `q-unifesp2024`: 078; `q-usp2024`: 077; `q-usp2025`: 108; `q-usp2026`: 089 |
 | BTS, doença pleural | BTS 2023 (Thorax 2023;78 Suppl 3) | 6 | `q-unifesp2023`: 095; `q-usp2022`: 074; `q-usp2026`: 044; `q-udisc20262`: 076, 077, 078 |
 | ACC/AHA, síndromes coronarianas agudas | ACC/AHA/ACEP/NAEMSP/SCAI 2025 (Circulation 2025;151) | 1 | `q-usp2026`: 006 |
