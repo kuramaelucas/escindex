@@ -20,15 +20,14 @@ Gerado de `docs/REFERENCIAS-COM-EDICAO-ANTERIOR.md` (tabela `ferramentas/edicoes
 
 **Rodada de 30/11/2026 (2): Portaria GM/MS 6.734/2025 (lista de notificação, itens 1 a 36) e AHA 2025, Partes 8, 9 e 11:** saiu desta tabela a linha da AHA; 17 questões de notificação compulsória e 20 de SAV pediátrico, SAV do adulto e pós-parada foram anotadas. Ficam sem conferir os itens da lista de notificação posteriores ao 36 (a continuação da Portaria não veio no PDF) e a bradicardia (atropina).
 
+**Rodada de 01/12/2026 (PDFs: AHA/ASA 2026 de AVC isquêmico, ACC/AHA 2025 de SCA, ATA 2025 de carcinoma diferenciado de tireoide, BTS 2023 de doença pleural e o clinical statement de procedimentos):** saíram desta tabela as linhas de AVC, SCA e BTS; 21 questões de AVC, 28 de SCA, 31 de pleura e 13 de tireoide foram anotadas. A ATA 2025 não cobre o estudo do nódulo (TI-RADS e PAAF) nem hipo ou hipertireoidismo.
+
 | Diretriz | Edição vigente | Questões | Quais |
 |---|---|---|---|
 | NCCN (versões frequentes) | Versões 2026 em nccn.org (exigem login) | 23 | `q-unifesp2022`: 015, 024, 030; `q-unifesp2023`: 043, 045, 086; `q-unifesp2024`: 013, 014; `q-unifesp2025`: 013; `q-unifesp2026`: 006; `q-usp2022`: 061, 073, 085; `q-usp2023`: 011, 013, 020, 025; `q-usp2024`: 025, 027, 036, 045, 046; `q-usp2026`: 031 |
 | EAU (edições anuais) | EAU 2026 (urolitíase: revisão completa) | 1 | `q-usp2025`: 061 |
 | HerniaSurge, hérnia inguinal | HerniaSurge 2023 (BJS Open) | 41 | PDF recebido em 29/11/2026 é a edição de **2018** (Hernia 2018;22:1-165): as 41 questões que a citam foram conferidas nela; falta a atualização de **2023 (BJS Open)** |
 | Lista Nacional de Notificação Compulsória | Portarias GM/MS nº 6.734/2025, 10.175/2026 e 11.211/2026 | 4 | `q-unifesp2024`: 078; `q-usp2024`: 077; `q-usp2025`: 108; `q-usp2026`: 089 |
-| BTS, doença pleural | BTS 2023 (Thorax 2023;78 Suppl 3) | 6 | `q-unifesp2023`: 095; `q-usp2022`: 074; `q-usp2026`: 044; `q-udisc20262`: 076, 077, 078 |
-| ACC/AHA, síndromes coronarianas agudas | ACC/AHA/ACEP/NAEMSP/SCAI 2025 (Circulation 2025;151) | 1 | `q-usp2026`: 006 |
-| AHA/ASA, AVC isquêmico agudo | AHA/ASA 2026 (Stroke, doi 10.1161/STR.0000000000000513) | 3 | `q-unifesp2022`: 020; `q-unifesp2023`: 053; `q-usp2026`: 011 |
 | ATA, câncer diferenciado de tireoide | ATA 2025 (Thyroid 2025, doi 10.1177/10507256251363120) | 2 | `q-usp2024`: 046; `q-usp2025`: 034 |
 | ACG, pancreatite aguda | ACG 2024 (Am J Gastroenterol 2024;119) | 2 | `q-usp2022`: 064; `q-usp2024`: 044 |
 | ESGO/ESTRO/ESP, carcinoma endometrial | ESGO/ESTRO/ESP 2025 (Lancet Oncol 2025;26) | 1 | `q-usp2023`: 025 |

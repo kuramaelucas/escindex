@@ -396,7 +396,7 @@ window.EscDados.registrarQuestoes("prova-famerp-2024", [
   gabarito:"A",
   explicacaoGeral:"A alternativa A está correta. Dicas do enunciado: **pneumotórax de 4 cm** (grande, > 2 cm de distância à parede), **saturação de 93%** e **dor com murmúrio diminuído**: pneumotórax **grande e sintomático** no trauma deve ser **drenado em selo d'água**. B) errada: o tratamento conservador cabe a pneumotórax pequeno, oculto e assintomático, sem necessidade de ventilação. C) errada: a punção de alívio é para pneumotórax hipertensivo, com instabilidade, o que não há. D) errada: ventilação não invasiva com pressão positiva piora o pneumotórax não drenado. Mecanismo: o pneumotórax grande e sintomático comprime o pulmão e prejudica a troca gasosa, e a drenagem em selo d'água reexpande o pulmão. Epidemiologia: o pneumotórax é complicação frequente do trauma torácico.",
   explicacoesAlternativas:{},
-  referencias:"ATLS 10ª edição; EAST. Practice management guidelines for occult pneumothorax; BTS. Pleural disease guideline 2010.",
+  referencias:"ATLS 10ª edição; EAST. Practice management guidelines for occult pneumothorax; BTS. Pleural disease guideline 2010. Conferido em 01/12/2026: a questão é de trauma (pneumotórax grande), e a BTS 2023 trata de pneumotórax espontâneo; nada a conferir. Gabarito mantido.",
   dificuldadeManual:"intermediario", status:"ativa",
   estatisticas:{respostas:0, acertos:0, distribuicaoAlternativas:{}},
   criadoPor:"seed", criadoEm:"2026-10-05"

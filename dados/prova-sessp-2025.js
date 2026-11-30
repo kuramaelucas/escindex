@@ -152,7 +152,7 @@ window.EscDados.registrarQuestoes("prova-sessp-2025", [
   gabarito:"A",
   explicacaoGeral:"A alternativa A está correta. Dicas do enunciado: **cefaleia holocraniana súbita e intensa, vômitos, rebaixamento do nível de consciência**, e tomografia com **grande hematoma intraparenquimatoso com extensão intraventricular e sangue nas cisternas**: hemorragia subaracnóidea com **Fischer IV** (sangue intraventricular ou intraparenquimatoso, com ou sem hemorragia subaracnóidea difusa). B (Fischer III) é o coágulo espesso nas cisternas sem componente intraventricular. C (AVC isquêmico com transformação hemorrágica) não explica a cefaleia em trovoada. D e E (enxaqueca, encefalite) não produzem esse achado. Mecanismo: o sangue no espaço subaracnóideo ou nos ventrículos irrita as meninges e eleva a pressão intracraniana, causando cefaleia súbita muito intensa, vômitos e rebaixamento de consciência; a classificação de Fischer prevê o risco de vasoespasmo pela quantidade e pela localização do sangue. Epidemiologia: a hemorragia subaracnóidea costuma ser causada pela ruptura de aneurisma, é mais comum em adultos de meia-idade e tem alta mortalidade.",
   explicacoesAlternativas:{},
-  referencias:"Powers WJ et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke, 2019.",
+  referencias:"Powers WJ et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke, 2019. Conferido em 01/12/2026: a questão é de hemorragia subaracnóidea (Fisher), fora do escopo da diretriz de AVC isquêmico. Gabarito mantido.",
   dificuldadeManual:"avancado", status:"ativa",
   estatisticas:{respostas:0, acertos:0, distribuicaoAlternativas:{}},
   criadoPor:"seed", criadoEm:"2026-10-03"
@@ -245,7 +245,7 @@ window.EscDados.registrarQuestoes("prova-sessp-2025", [
   gabarito:"E",
   explicacaoGeral:"A alternativa E está correta. Dicas da imagem: **ressonância (FLAIR)** com **hipersinal bilateral e simétrico occipital** em hipertensa com escotomas e turvação visual. A ressonância (FLAIR) mostra **hipersinal bilateral e simétrico nas regiões occipitais e parieto-occipitais**, em hipertensa com escotomas e turvação visual: **síndrome da encefalopatia posterior reversível (PRES)**. A (AVC isquêmico sequelar) e B (hemorragia) não têm essa imagem. C e D (hemorragias subaracnóidea e subdural) teriam sangue extra-axial na tomografia. Mecanismo: a elevação grave da pressão rompe a autorregulação e causa edema vasogênico, sobretudo na região posterior do cérebro, onde a inervação simpática é menor, o que explica o hipersinal bilateral e simétrico occipital e os sintomas visuais; é a síndrome de encefalopatia posterior reversível. Epidemiologia: surge em hipertensos graves, em quem usa imunossupressores e em gestantes com eclâmpsia, e costuma ser reversível com o controle da causa.",
   explicacoesAlternativas:{},
-  referencias:"Powers WJ et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke, 2019.",
+  referencias:"Powers WJ et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke, 2019. Conferido em 01/12/2026: a questão é de encefalopatia posterior reversível, fora do escopo da diretriz de AVC isquêmico. Gabarito mantido.",
   dificuldadeManual:"avancado", status:"ativa",
   estatisticas:{respostas:0, acertos:0, distribuicaoAlternativas:{}},
   criadoPor:"seed", criadoEm:"2026-10-03"

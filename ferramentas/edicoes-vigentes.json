@@ -15,7 +15,7 @@
       "termo": "Early Management of Patients With Acute Ischemic Stroke|AVC isquêmico agudo",
       "vigente": 2026,
       "edicao": "AHA/ASA 2026 (Stroke, doi 10.1161/STR.0000000000000513)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-12-01"
     },
     {
       "id": "acc-sca",
@@ -23,7 +23,7 @@
       "termo": "Acute Coronary Syndromes",
       "vigente": 2025,
       "edicao": "ACC/AHA/ACEP/NAEMSP/SCAI 2025 (Circulation 2025;151)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-12-01"
     },
     {
       "id": "esc-valvas",
@@ -104,7 +104,7 @@
       "vigente": 2025,
       "edicao": "ATA 2025 (Thyroid 2025, doi 10.1177/10507256251363120)",
       "nota": "A edição 2025 trata só do câncer diferenciado; a ATA 2015 de nódulos e câncer (título com \"Thyroid Nodules and Differentiated\") segue como referência de nódulo e não é marcada como superada (decisão de 18/11/2026).",
-      "verificadoEm": "2026-11-18"
+      "verificadoEm": "2026-12-01"
     },
     {
       "id": "ats-pac",
@@ -184,7 +184,7 @@
       "termo": "British Thoracic Society.{0,60}(Pleural|pneumot)|Pleural Disease",
       "vigente": 2023,
       "edicao": "BTS 2023 (Thorax 2023;78 Suppl 3)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-12-01"
     },
     {
       "id": "roma",
