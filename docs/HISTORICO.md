@@ -838,3 +838,19 @@ Na mesma rodada, o modo da plataforma, o modo de início e os assuntos pulados d
 ## 28/11/2026 — Referências: rastreamento do colo do útero 2025 (vol. 1) e OMS MEC 6ª ed.
 
 Com o PDF do volume 1 das Diretrizes Brasileiras (INCA, 3ª ed., 2025; DNA-HPV oncogênico) e o resumo executivo da OMS MEC 6ª ed. (mais o texto completo da IRIS), conferidas e anotadas 71 questões de rastreamento do colo e 17 de contracepção. Notas de prova real só em `referencias` (as explicações descrevem o esquema de 2016: citologia, 25 a 64 anos, trienal; ficam como o da época da prova). Único ajuste de explicação: `q-unicampdis2024-104` (progestagênios isolados não são categoria 1 em qualquer enxaqueca). Falta o volume 2 do rastreamento (condutas após citologia alterada).
+
+## 29/11/2026 — Referências: volume 2 do rastreamento do colo, GOLD 2026, ADA 2026, hipertensão 2025 e HerniaSurge 2018
+
+Com os cinco PDFs enviados: conferidas e anotadas as questões de rastreamento do colo (volume 2: a explicação de 2016 vale onde não há DNA-HPV; a abordagem conservadora do NIC 2 passou de menores de 25 para até 30 anos), GOLD 2026 (36 + 2 da USP), ADA Standards 2026 (17 + 11 da USP), Diretriz de Hipertensão 2025 (12 + 18 da USP e da UNIFESP), OMS MEC (7 da USP e da UNIFESP) e HerniaSurge (39 + 3; o PDF é a edição de 2018, a de 2023 segue pendente). Correção de nota: `q-unicampdis2024-104` (enxaqueca: categorias dos combinados sem aura). Nenhum gabarito mudou.
+
+## 30/11/2026 — Referências: AHA/AAP 2025 (Partes 5 e 6), OMS hemorragia pós-parto 2025 e WSES apendicite 2025
+
+Com os PDFs enviados: conferidas e anotadas 18 questões de reanimação neonatal e SBV pediátrico (Partes 5 e 6; 3:1 no recém-nascido, 15:2 com dois socorristas e 30:2 com um, golpes nas costas mais compressões abdominais na criança com obstrução grave, sem checar pulso para leigos, C-A-B como 2b), 10 de hemorragia pós-parto (ocitocina IV, misoprostol sublingual 800 µg, ácido tranexâmico em até 3 h, critério de ≥ 300 mL com sinal hemodinâmico anormal) e 41 de apendicite (escores AIR/AAS/PAS, ultrassom em crianças, MRI em gestantes, dose única de antibiótico e sem antibiótico pós-operatório na forma não complicada, aspiração sem lavagem, sem dreno de rotina). Divergências registradas nas notas de `q-unesp2024-064`, `q-tp20202-063` e `q-usp2025-032`. Nenhum gabarito mudou. As Partes 8 e 11 da AHA seguem pendentes.
+
+## 30/11/2026 (2) — Referências: Portaria 6.734/2025 e AHA 2025 (Partes 8, 9 e 11)
+
+Com os PDFs: 17 questões de notificação compulsória (a Portaria 6.734/2025 inclui a esporotricose humana; o PDF traz a lista só até o item 36) e 20 de SAV pediátrico (choque inicial 2 J/kg, 4 J/kg depois, epinefrina precoce em ritmo não chocável, cardioversão 0,5 a 1 J/kg), SAV do adulto (epinefrina 1 mg a cada 3 a 5 min, ETCO2 ≥ 10 e idealmente ≥ 20 mmHg, cardioversão da FA com ≥ 200 J) e pós-parada (controle de temperatura por pelo menos 36 h). A dose de atropina (`q-card-24`) e a bradicardia não constam da Parte 9. Nenhum gabarito mudou.
+
+## 01/12/2026 — Referências: AHA/ASA 2026 (AVC), ACC/AHA 2025 (SCA), ATA 2025 (carcinoma diferenciado) e BTS 2023 (pleura)
+
+Com os PDFs: 21 questões de AVC isquêmico (trombólise em até 4,5 h com tenecteplase 0,25 mg/kg ou alteplase 0,9 mg/kg, PA < 185/110 antes e < 180/105 por 24 h depois, trombectomia até 24 h com ASPECTS 3 a 10, cirurgia descompressiva em até 48 h), 28 de SCA (angioplastia primária em até 90 min, 120 min se transferido; ticagrelor ou prasugrel preferíveis ao clopidogrel, prasugrel contraindicado com AVC prévio; estratégia invasiva em até 24 h), 31 de doença pleural (pH ≤ 7,2 indica dreno; cateter pleural ou talco no derrame maligno; triglicerídeos > 110 mg/dL no quilotórax) e 13 de tireoide (lobectomia preferida no baixo risco; sem esvaziamento central profilático em cN0 pequeno). A ATA 2025 não cobre TI-RADS/PAAF, e a RNI de 1,7 como contraindicação à trombólise não consta do texto lido. Nenhum gabarito mudou.

@@ -15,7 +15,7 @@
       "termo": "Early Management of Patients With Acute Ischemic Stroke|AVC isquêmico agudo",
       "vigente": 2026,
       "edicao": "AHA/ASA 2026 (Stroke, doi 10.1161/STR.0000000000000513)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-12-01"
     },
     {
       "id": "acc-sca",
@@ -23,7 +23,7 @@
       "termo": "Acute Coronary Syndromes",
       "vigente": 2025,
       "edicao": "ACC/AHA/ACEP/NAEMSP/SCAI 2025 (Circulation 2025;151)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-12-01"
     },
     {
       "id": "esc-valvas",
@@ -39,7 +39,7 @@
       "termo": "Guidelines for CPR|CPR and ECC|Ressuscitação Cardiopulmonar",
       "vigente": 2025,
       "edicao": "AHA/AAP 2025 (Partes 5, 6, 8 e 11)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-11-30"
     },
     {
       "id": "sbc-has",
@@ -47,7 +47,7 @@
       "termo": "Diretrizes? Brasileiras? de Hipertensão",
       "vigente": 2025,
       "edicao": "Diretriz Brasileira de Hipertensão 2025 (SBC, SBN, SBH)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-11-29"
     },
     {
       "id": "kdigo-anemia",
@@ -79,7 +79,7 @@
       "termo": "\\bGOLD\\b|Global Initiative for Chronic Obstructive|Iniciativa Global.{0,20}DPOC",
       "vigente": 2026,
       "edicao": "GOLD 2026 (relatório v1.3)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-11-29"
     },
     {
       "id": "gina",
@@ -95,7 +95,7 @@
       "termo": "Standards of Care in Diabetes|Padrões de Cuidado em Diabetes",
       "vigente": 2026,
       "edicao": "ADA Standards of Care 2026 (Diabetes Care 2026;49 Suppl 1)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-11-29"
     },
     {
       "id": "ata-dtc",
@@ -104,7 +104,7 @@
       "vigente": 2025,
       "edicao": "ATA 2025 (Thyroid 2025, doi 10.1177/10507256251363120)",
       "nota": "A edição 2025 trata só do câncer diferenciado; a ATA 2015 de nódulos e câncer (título com \"Thyroid Nodules and Differentiated\") segue como referência de nódulo e não é marcada como superada (decisão de 18/11/2026).",
-      "verificadoEm": "2026-11-18"
+      "verificadoEm": "2026-12-01"
     },
     {
       "id": "ats-pac",
@@ -144,7 +144,7 @@
       "termo": "(WHO|OMS|World Health).{0,120}(postpartum haemorrhage|hemorragia pós-parto)|(postpartum haemorrhage|hemorragia pós-parto).{0,120}(WHO|OMS)",
       "vigente": 2025,
       "edicao": "OMS/FIGO/ICM 2025 (51 recomendações)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-11-30"
     },
     {
       "id": "esgo-endometrio",
@@ -160,7 +160,7 @@
       "termo": "WSES.{0,80}(apendicite|appendicitis)|Jerusalem",
       "vigente": 2025,
       "edicao": "WSES Jerusalem 2025 (JAMA Surg 2026)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-11-30"
     },
     {
       "id": "herniasurge",
@@ -184,7 +184,7 @@
       "termo": "British Thoracic Society.{0,60}(Pleural|pneumot)|Pleural Disease",
       "vigente": 2023,
       "edicao": "BTS 2023 (Thorax 2023;78 Suppl 3)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-12-01"
     },
     {
       "id": "roma",
@@ -272,7 +272,7 @@
       "termo": "Lista Nacional de Notificação Compulsória",
       "vigente": 2026,
       "edicao": "Portarias GM/MS nº 6.734/2025, 10.175/2026 e 11.211/2026",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-11-30"
     },
     {
       "id": "calendario-vacinal",

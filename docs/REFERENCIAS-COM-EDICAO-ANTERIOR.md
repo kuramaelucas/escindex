@@ -1,21 +1,17 @@
 # Questões que citam uma diretriz sem a edição vigente
 
-Gerado por `npm run referencias-a-conferir` em 28/11/2026 para **todas** as provas de `dados/` (reais e autorais), com a tabela `ferramentas/edicoes-vigentes.json` (39 diretrizes). Uma questão entra aqui se a referência casa com a diretriz e não menciona o ano da edição vigente nem um posterior. Isso **não** prova que a explicação esteja errada: é a fila de revisão. Questões criadas a partir de 2026-11-02 não podem ficar aqui (o conferidor recusa).
+Gerado por `npm run referencias-a-conferir` em 29/11/2026 para **todas** as provas de `dados/` (reais e autorais), com a tabela `ferramentas/edicoes-vigentes.json` (39 diretrizes). Uma questão entra aqui se a referência casa com a diretriz e não menciona o ano da edição vigente nem um posterior. Isso **não** prova que a explicação esteja errada: é a fila de revisão. Questões criadas a partir de 2026-11-02 não podem ficar aqui (o conferidor recusa).
 
 | Diretriz (edição vigente) | Questões |
 |---|---|
 | NCCN (versões frequentes): Versões 2026 em nccn.org (exigem login) | 108 |
-| HerniaSurge, hérnia inguinal: HerniaSurge 2023 (BJS Open) | 39 |
 | WSES, apendicite aguda: WSES Jerusalem 2025 (JAMA Surg 2026) | 36 |
-| GOLD, DPOC: GOLD 2026 (relatório v1.3) | 34 |
 | AHA, RCP e atendimento cardiovascular de emergência: AHA/AAP 2025 (Partes 5, 6, 8 e 11) | 21 |
 | ESC/EACTS, valvopatias: ESC/EACTS 2025 (doi 10.1093/eurheartj/ehaf194) | 19 |
 | Lista Nacional de Notificação Compulsória: Portarias GM/MS nº 6.734/2025, 10.175/2026 e 11.211/2026 | 17 |
 | BTS, doença pleural: BTS 2023 (Thorax 2023;78 Suppl 3) | 16 |
-| ADA, Standards of Care in Diabetes: ADA Standards of Care 2026 (Diabetes Care 2026;49 Suppl 1) | 16 |
 | ACC/AHA, síndromes coronarianas agudas: ACC/AHA/ACEP/NAEMSP/SCAI 2025 (Circulation 2025;151) | 14 |
 | AHA/ASA, AVC isquêmico agudo: AHA/ASA 2026 (Stroke, doi 10.1161/STR.0000000000000513) | 11 |
-| SBC, hipertensão arterial: Diretriz Brasileira de Hipertensão 2025 (SBC, SBN, SBH) | 10 |
 | Critérios de Roma: Roma V (Gastroenterology 2026;170(6)) | 8 |
 | ESGO/ESTRO/ESP, carcinoma endometrial: ESGO/ESTRO/ESP 2025 (Lancet Oncol 2025;26) | 8 |
 | OMS, hemorragia pós-parto: OMS/FIGO/ICM 2025 (51 recomendações) | 6 |
@@ -37,17 +33,9 @@ Gerado por `npm run referencias-a-conferir` em 28/11/2026 para **todas** as prov
 
 `q-adap24-010` (unifesp-2024-adaptado), `q-adap24-029` (unifesp-2024-adaptado), `q-adap24-030` (unifesp-2024-adaptado), `q-adap24-060` (unifesp-2024-adaptado), `q-adap24-061` (unifesp-2024-adaptado), `q-adap26-004` (simulado-epm-4), `q-adap26-006` (simulado-epm-4), `q-adap26-013` (simulado-epm-4), `q-adap26-017` (simulado-epm-4), `q-adap26-031` (simulado-epm-4), `q-adap26-045` (simulado-epm-4), `q-adap26-100` (simulado-epm-4), `q-adap23-043` (simulado-epm-5), `q-adap23-063` (simulado-epm-5), `q-adap23-086` (simulado-epm-5), `q-unifesp2022-030` (unifesp-2022), `q-unifesp2023-009` (unifesp-2023), `q-unifesp2023-081` (unifesp-2023), `q-unifesp2024-014` (unifesp-2024), `q-unifesp2025-065` (unifesp-2025), `q-unifesp2025-081` (unifesp-2025), `q-scmsp2021-024` (santacasa-2021), `q-scmsp2021-066` (santacasa-2021), `q-scmsp2025-005` (santacasa-2025), `q-scmsp2025-031` (santacasa-2025), `q-scmsp2025-034` (santacasa-2025), `q-scmsp2026-022` (santacasa-2026), `q-scmsp2026-025` (santacasa-2026), `q-scmsp2026-029` (santacasa-2026), `q-scmsp2026-040` (santacasa-2026), `q-scmsp2026-068` (santacasa-2026), `q-scmsp2026-080` (santacasa-2026), `q-usp2023-011` (usp-2023), `q-usp2023-013` (usp-2023), `q-usp2023-020` (usp-2023), `q-usp2023-025` (usp-2023), `q-usp2024-027` (usp-2024), `q-usp2024-045` (usp-2024), `q-usp2024-046` (usp-2024), `q-usprp2021-066` (usprp-2021), `q-usprp2021-069` (usprp-2021), `q-usprp2022-031` (usprp-2022), `q-usprp2022-054` (usprp-2022), `q-usprp2024-022` (usprp-2024), `q-usprp2024-088` (usprp-2024), `q-usprp2025-086` (usprp-2025), `q-usprp2025-097` (usprp-2025), `q-usprp2026-029` (usprp-2026), `q-usprp2026-069` (usprp-2026), `q-amrigs2022-049` (amrigs-2022), `q-iamspe2021-054` (iamspe-2021), `q-iamspe2022-018` (iamspe-2022), `q-iamspe2022-024` (iamspe-2022), `q-unesp2023-015` (unesp-2023), `q-unesp2023-033` (unesp-2023), `q-unesp2023-036` (unesp-2023), `q-unesp2023-067` (unesp-2023), `q-famema2023-046` (famema-2023), `q-famema2023-073` (famema-2023), `q-tp20202-088` (tp-2020-2), … e mais 48
 
-## HerniaSurge, hérnia inguinal — vigente: HerniaSurge 2023 (BJS Open) (39)
-
-`q-scmsp2021-021` (santacasa-2021), `q-scmsp2022-009` (santacasa-2022), `q-scmsp2022-018` (santacasa-2022), `q-scmsp2023-021` (santacasa-2023), `q-scmsp2025-023` (santacasa-2025), `q-usprp2024-023` (usprp-2024), `q-amrigs2025-021` (amrigs-2025), `q-iamspe2022-021` (iamspe-2022), `q-iamspe2022-028` (iamspe-2022), `q-iamspe2022-029` (iamspe-2022), `q-iamspe2023-029` (iamspe-2023), `q-iamspe2025-022` (iamspe-2025), `q-iamspe2025-034` (iamspe-2025), `q-unesp2023-068` (unesp-2023), `q-famema2021-016` (famema-2021), `q-famema2021-017` (famema-2021), `q-famema2025-019` (famema-2025), `q-sessp2022-031` (sessp-2022), `q-sessp2023-003` (sessp-2023), `q-sessp2025-039` (sessp-2025), `q-tp20252-108` (tp-2025-2), `q-famerp2023-057` (famerp-2023), `q-famerp2024-018` (famerp-2024), `q-famerp2025-066` (famerp-2025), `q-famerp2026-066` (famerp-2026), `q-famerp2022-077` (famerp-2022), `q-famerp2022-080` (famerp-2022), `q-uspsp1-026` (uspsp-simulado-1), `q-uspsp5-055` (uspsp-simulado-5), `q-uspsp4-056` (uspsp-simulado-4), `q-sirio2023-031` (sirio-2023), `q-sirio2024-022` (sirio-2024), `q-sirio2024-040` (sirio-2024), `q-sirio2026-035` (sirio-2026), `q-sirio2026-038` (sirio-2026), `q-sirio2027-028` (sirio-2027), `q-sirio2021-022` (sirio-2021), `q-sirio2021-034` (sirio-2021), `q-sirio2022-039` (sirio-2022)
-
 ## WSES, apendicite aguda — vigente: WSES Jerusalem 2025 (JAMA Surg 2026) (36)
 
 `q-007` (didatico), `q-scmsp2021-039` (santacasa-2021), `q-scmsp2022-006` (santacasa-2022), `q-scmsp2023-039` (santacasa-2023), `q-scmsp2025-021` (santacasa-2025), `q-usprp2023-091` (usprp-2023), `q-usprp2024-028` (usprp-2024), `q-usprp2026-008` (usprp-2026), `q-amrigs2022-026` (amrigs-2022), `q-amrigs2024-026` (amrigs-2024), `q-amrigs2024-074` (amrigs-2024), `q-amrigs2025-026` (amrigs-2025), `q-iamspe2021-023` (iamspe-2021), `q-iamspe2022-026` (iamspe-2022), `q-iamspe2022-027` (iamspe-2022), `q-iamspe2023-025` (iamspe-2023), `q-iamspe2025-029` (iamspe-2025), `q-famema2021-020` (famema-2021), `q-famema2023-084` (famema-2023), `q-sessp2022-024` (sessp-2022), `q-sessp2023-013` (sessp-2023), `q-sessp2025-028` (sessp-2025), `q-tp20202-063` (tp-2020-2), `q-tp20222-063` (tp-2022-2), `q-unesp2021-065` (unesp-2021), `q-unesp2022-062` (unesp-2022), `q-unesp2024-064` (unesp-2024), `q-unesp2025-068` (unesp-2025), `q-famerp2023-052` (famerp-2023), `q-famerp2022-078` (famerp-2022), `q-uspsp1-035` (uspsp-simulado-1), `q-uspsp2-082` (uspsp-simulado-2), `q-simepm89-011` (simulado-epm-2026-10), `q-simepm89-014` (simulado-epm-2026-10), `q-sirio2025-035` (sirio-2025), `q-didepm-092` (simulado-didatico-epm)
-
-## GOLD, DPOC — vigente: GOLD 2026 (relatório v1.3) (34)
-
-`q-scmsp2021-007` (santacasa-2021), `q-scmsp2025-013` (santacasa-2025), `q-usprp2021-098` (usprp-2021), `q-usprp2021-109` (usprp-2021), `q-usprp2022-075` (usprp-2022), `q-usprp2024-056` (usprp-2024), `q-usprp2025-075` (usprp-2025), `q-usprp2025-078` (usprp-2025), `q-amrigs2022-014` (amrigs-2022), `q-amrigs2024-016` (amrigs-2024), `q-amrigs2020-007` (amrigs-2020), `q-iamspe2021-008` (iamspe-2021), `q-iamspe2025-009` (iamspe-2025), `q-unesp2023-048` (unesp-2023), `q-famema2021-027` (famema-2021), `q-famema2021-035` (famema-2021), `q-famema2021-036` (famema-2021), `q-sessp2024-096` (sessp-2024), `q-sessp2026-003` (sessp-2026), `q-sessp2026-098` (sessp-2026), `q-tp20202-035` (tp-2020-2), `q-tp20232-004` (tp-2023-2), `q-tp20241-009` (tp-2024-1), `q-tp20251-023` (tp-2025-1), `q-famerp2024-077` (famerp-2024), `q-unicamp2022-013` (unicamp-2022), `q-uspsp1-058` (uspsp-simulado-1), `q-uspsp5-010` (uspsp-simulado-5), `q-uspsp4-017` (uspsp-simulado-4), `q-uspsp3-081` (uspsp-simulado-3), `q-simepm89-048` (simulado-epm-2026-10), `q-didepm-021` (simulado-didatico-epm), `q-gdpneumonias-020` (didatico-grad-pneumonias), `q-gdpneumonias-096` (didatico-grad-pneumonias)
 
 ## AHA, RCP e atendimento cardiovascular de emergência — vigente: AHA/AAP 2025 (Partes 5, 6, 8 e 11) (21)
 
@@ -65,10 +53,6 @@ Gerado por `npm run referencias-a-conferir` em 28/11/2026 para **todas** as prov
 
 `q-scmsp2021-029` (santacasa-2021), `q-usprp2023-073` (usprp-2023), `q-usprp2025-005` (usprp-2025), `q-unesp2023-064` (unesp-2023), `q-famema2023-026` (famema-2023), `q-unesp2021-070` (unesp-2021), `q-unesp2024-076` (unesp-2024), `q-unesp2025-042` (unesp-2025), `q-unesp2025-075` (unesp-2025), `q-famerp2024-029` (famerp-2024), `q-famerp2025-005` (famerp-2025), `q-unicampdis2023-021` (unicamp-2023-dissertativa), `q-unicampdis2024-021` (unicamp-2024-dissertativa), `q-udisc20262-077` (unifesp-discente-2026-2), `q-udisc20262-078` (unifesp-discente-2026-2), `q-sirio2026-004` (sirio-2026)
 
-## ADA, Standards of Care in Diabetes — vigente: ADA Standards of Care 2026 (Diabetes Care 2026;49 Suppl 1) (16)
-
-`q-scmsp2022-071` (santacasa-2022), `q-usprp2022-099` (usprp-2022), `q-usprp2023-067` (usprp-2023), `q-usprp2026-089` (usprp-2026), `q-amrigs2022-012` (amrigs-2022), `q-amrigs2025-005` (amrigs-2025), `q-iamspe2025-018` (iamspe-2025), `q-tp20222-031` (tp-2022-2), `q-tp20222-039` (tp-2022-2), `q-unesp2022-047` (unesp-2022), `q-famerp2025-009` (famerp-2025), `q-unicampdis2022-010` (unicamp-2022-dissertativa), `q-unicampdis2024-008` (unicamp-2024-dissertativa), `q-uspsp2-019` (uspsp-simulado-2), `q-uspsp5-017` (uspsp-simulado-5), `q-uspsp4-111` (uspsp-simulado-4)
-
 ## ACC/AHA, síndromes coronarianas agudas — vigente: ACC/AHA/ACEP/NAEMSP/SCAI 2025 (Circulation 2025;151) (14)
 
 `q-scmsp2026-003` (santacasa-2026), `q-usprp2022-080` (usprp-2022), `q-usprp2023-061` (usprp-2023), `q-amrigs2023-014` (amrigs-2023), `q-iamspe2023-005` (iamspe-2023), `q-iamspe2026-004` (iamspe-2026), `q-iamspe2026-016` (iamspe-2026), `q-iamspe2026-097` (iamspe-2026), `q-iamspe2026-098` (iamspe-2026), `q-tp20222-021` (tp-2022-2), `q-unesp2022-041` (unesp-2022), `q-unesp2025-057` (unesp-2025), `q-famerp2022-064` (famerp-2022), `q-uspsp1-066` (uspsp-simulado-1)
@@ -76,10 +60,6 @@ Gerado por `npm run referencias-a-conferir` em 28/11/2026 para **todas** as prov
 ## AHA/ASA, AVC isquêmico agudo — vigente: AHA/ASA 2026 (Stroke, doi 10.1161/STR.0000000000000513) (11)
 
 `q-usprp2024-038` (usprp-2024), `q-usprp2026-094` (usprp-2026), `q-amrigs2025-016` (amrigs-2025), `q-amrigs2020-013` (amrigs-2020), `q-sessp2022-005` (sessp-2022), `q-sessp2024-007` (sessp-2024), `q-sessp2025-010` (sessp-2025), `q-sessp2025-017` (sessp-2025), `q-tp20212-021` (tp-2021-2), `q-tp20222-034` (tp-2022-2), `q-uspsp5-011` (uspsp-simulado-5)
-
-## SBC, hipertensão arterial — vigente: Diretriz Brasileira de Hipertensão 2025 (SBC, SBN, SBH) (10)
-
-`q-usprp2021-006` (usprp-2021), `q-usprp2024-003` (usprp-2024), `q-amrigs2020-092` (amrigs-2020), `q-amrigs2021-017` (amrigs-2021), `q-iamspe2021-003` (iamspe-2021), `q-famema2021-076` (famema-2021), `q-sessp2022-015` (sessp-2022), `q-sessp2022-097` (sessp-2022), `q-sessp2026-095` (sessp-2026), `q-uspsp1-056` (uspsp-simulado-1)
 
 ## Critérios de Roma — vigente: Roma V (Gastroenterology 2026;170(6)) (8)
 
