@@ -4,3 +4,6 @@ relatos/
 relatos-*.json
 esc-backup-*.json
 lotes/
+
+# Atalho local para o Chromium do Playwright: link absoluto que quebra o deploy do GitHub Pages
+headless_shell
