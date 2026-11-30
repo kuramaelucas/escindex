@@ -26,7 +26,7 @@ async function abrir(){
   return { pagina, contexto, erros };
 }
 
-test("ciclo: graduando lê antes (obrigatório), continua de onde parou, < 75% sugere reler sem travar o próximo", async () => {
+test("ciclo: graduando tem a leitura recomendada mas pode pular, continua de onde parou, < 75% sugere reler sem travar o próximo", async () => {
   const { pagina, contexto, erros } = await abrir();
   try{
     const r = await pagina.evaluate(() => {
@@ -34,11 +34,14 @@ test("ciclo: graduando lê antes (obrigatório), continua de onde parou, < 75% s
       const c0 = cicloDoAluno(u), e = c0.atual;
       // procura um tema com resumo na ordem (o bloco pode começar por um sem resumo)
       const comResumo = e.semResumo ? null : e;
-      const caminho = c0.caminho, obrig = leituraObrigatoria(u, comResumo);
-      navigate("inicio"); const cartao = document.body.innerText.includes("Seu tema");
-      iniciarQuestoesDoTema(comResumo.chave); const travou = !state.sessaoAtual || state.route !== "sessao";
+      const caminho = c0.caminho, recom = leituraRecomendada(u, comResumo);
+      navigate("inicio"); const txt0 = document.body.innerText; const cartao = txt0.includes("Seu tema");
+      const botoes = txt0.includes("Ler o resumo (recomendado)") && txt0.includes("Pular para as questões");
+      // sem ler, as questões abrem do mesmo jeito (leitura nunca obrigatória, 24/11/2026)
+      iniciarQuestoesDoTema(comResumo.chave); const abriuSemLer = !!state.sessaoAtual && state.route === "sessao";
+      state.sessaoAtual = null; navigate("inicio");
       marcarResumoComoLido(comResumo.chave, true);
-      const liberou = !leituraObrigatoria(u, estadoDoTema(u, comResumo.chave));
+      const liberou = !leituraRecomendada(u, estadoDoTema(u, comResumo.chave));
       iniciarQuestoesDoTema(comResumo.chave);
       const sessao = state.sessaoAtual ? state.sessaoAtual.itens.map(i => i.questaoId) : [];
       const motivo = state.sessaoAtual ? state.sessaoAtual.itens[0].motivo : "";
@@ -54,13 +57,14 @@ test("ciclo: graduando lê antes (obrigatório), continua de onde parou, < 75% s
       render(); const texto = document.body.innerText;
       // releu depois de fechar: a sugestão some
       u.resumosLidos[comResumo.chave] = "2099-01-01"; render(); const depoisDeReler = document.body.innerText.includes("Reler o resumo") && document.body.innerText.includes("abaixo de 75%");
-      return { caminho, obrig, cartao, travou, liberou, n: sessao.length, idsN: ids.length, motivoOk: /Conjunto planejado/.test(motivo),
+      return { caminho, recom, cartao, botoes, abriuSemLer, liberou, n: sessao.length, idsN: ids.length, motivoOk: /Conjunto planejado/.test(motivo),
         meio: { feitas: meio.feitas, acertos: meio.acertos, proximas: meio.proximas.length },
         fim: { concluido: fim.concluido, abaixo: fim.abaixoDoCorte }, outroTema: c1.atual && c1.atual.chave !== comResumo.chave, ultimo: c1.ultimoConcluido && c1.ultimoConcluido.chave === comResumo.chave,
         sugere: texto.includes("Reler o resumo") && texto.includes("abaixo de 75%") && texto.includes("o próximo tema já está liberado"), depoisDeReler };
     });
     assert.equal(r.caminho, "graduando");
-    assert.equal(r.obrig, true); assert.ok(r.cartao); assert.ok(r.travou, "sem ler, as questões não abrem");
+    assert.equal(r.recom, true); assert.ok(r.cartao); assert.ok(r.botoes, "ler (recomendado) + pular");
+    assert.ok(r.abriuSemLer, "sem ler, as questões abrem mesmo assim");
     assert.ok(r.liberou); assert.equal(r.n, r.idsN); assert.ok(r.motivoOk);
     assert.deepEqual(r.meio, { feitas: 5, acertos: 5, proximas: r.idsN - 5 }, "a revisão não conta e a passagem seguinte continua de onde parou");
     assert.deepEqual(r.fim, { concluido: true, abaixo: true });
@@ -70,14 +74,26 @@ test("ciclo: graduando lê antes (obrigatório), continua de onde parou, < 75% s
   } finally { await contexto.close(); }
 });
 
-test("ciclo: reparar por tema vai direto às questões; Formado 'como está' fica fora; tema sem resumo diz por quê", async () => {
+test("ciclo: reparar e manter (Formado) vai direto às questões, tema ≥ 75% entra em \"Não esquecer\"; tema sem resumo diz por quê", async () => {
   const { pagina, contexto, erros } = await abrir();
   try{
     const r = await pagina.evaluate(() => {
       const u = usuarioAtual(); u.anoFaculdade = "Formado(a)"; db.respostas = db.respostas.filter(x => x.usuarioId !== u.id);
-      u.modoDeInicio = "reparar"; const fora = cicloDoAluno(u); navigate("inicio"); const semCartao = !document.body.innerText.includes("Seu tema");
-      u.modoDeInicio = "reparar-tema"; const c = cicloDoAluno(u);
-      const semLeitura = !leituraObrigatoria(u, c.atual);
+      u.modoDeInicio = "reparar-manter"; const c = cicloDoAluno(u);
+      const semLeitura = !leituraRecomendada(u, c.atual);
+      const vazio = temasEmManutencao(u).length;
+      // fecha o tema atual com 100%: entra em manutenção, e o ciclo segue para outro tema
+      const e = c.atual, hoje = hojeISO();
+      e.ids.forEach(id => db.respostas.push({ id: uid("r"), usuarioId: u.id, questaoId: id, correta: true, data: hoje }));
+      const mantidos = temasEmManutencao(u).map(x => x.chave);
+      const itens = questoesNaoEsquecer(u);
+      const doTema = itens.every(it => window.EscResumos.conjuntos[e.chave].assuntos.includes(getQuestao(it.questaoId).assuntoId));
+      const novas = itens.every(it => !e.ids.includes(it.questaoId));
+      navigate("inicio"); const card = document.body.innerText.includes("Não esquecer");
+      // um tema lido e não terminado: as pós-resumo vêm primeiro
+      const outro = cicloDoAluno(u).atual;
+      let primeiroPosResumo = null;
+      if(outro && !outro.semResumo){ u.resumosLidos = u.resumosLidos || {}; u.resumosLidos[outro.chave] = hoje; primeiroPosResumo = outro.ids.includes(questoesNaoEsquecer(u)[0].questaoId); }
       u.modoDeInicio = "zero"; const zero = caminhoDoCiclo(u);
       // desde 25/11/2026 todo assunto tem resumo; o caminho "sem resumo" continua valendo para assunto
       // novo da taxonomia, então o teste monta um conjunto provisório quando o arquivo não tem nenhum
@@ -86,12 +102,55 @@ test("ciclo: reparar por tema vai direto às questões; Formado 'como está' fic
       if(!chaveSem){ const base = cj[Object.keys(cj)[0]]; chaveSem = "ass-teste-sem-resumo"; cj[chaveSem] = { semResumo: true, assunto: chaveSem, assuntos: [chaveSem], ids: base.ids.slice(0, 5) }; }
       const eSem = estadoDoTema(u, chaveSem);
       iniciarQuestoesDoTema(chaveSem); const abriuSemResumo = state.route === "sessao";
-      return { fora, semCartao, caminho: c.caminho, semLeitura, zero, semResumo: eSem.semResumo, obrigSem: leituraObrigatoria(u, eSem), abriuSemResumo };
+      return { caminho: c.caminho, semLeitura, vazio, mantido: mantidos.includes(e.chave), n: itens.length, doTema, novas, card, primeiroPosResumo, outroTema: outro && outro.chave !== e.chave,
+        zero, semResumo: eSem.semResumo, recSem: leituraRecomendada(u, eSem), abriuSemResumo };
     });
-    assert.equal(r.fora, null); assert.ok(r.semCartao);
-    assert.equal(r.caminho, "reparar-tema"); assert.ok(r.semLeitura);
+    assert.equal(r.caminho, "reparar-manter"); assert.ok(r.semLeitura, "reparar não recomenda ler antes");
+    assert.equal(r.vazio, 0); assert.ok(r.mantido, "tema ≥ 75% entra em manutenção");
+    assert.ok(r.n > 0 && r.n <= 10, "meta pequena: " + r.n); assert.ok(r.doTema && r.novas, "questões novas do tema mantido, fora do conjunto");
+    assert.ok(r.card); assert.ok(r.outroTema);
+    if(r.primeiroPosResumo !== null) assert.ok(r.primeiroPosResumo, "pós-resumo não feitas vêm primeiro");
     assert.equal(r.zero, "zero");
-    assert.deepEqual([r.semResumo, r.obrigSem, r.abriuSemResumo], [true, false, true]);
+    assert.deepEqual([r.semResumo, r.recSem, r.abriuSemResumo], [true, false, true]);
+    assert.deepEqual(erros, []);
+  } finally { await contexto.close(); }
+});
+
+test("prática extra: acima das 20, fora do conjunto e nunca respondidas, origem pela proporção do perfil; o conjunto não muda", async () => {
+  const { pagina, contexto, erros } = await abrir();
+  try{
+    const r = await pagina.evaluate(() => {
+      const u = usuarioAtual(); db.respostas = db.respostas.filter(x => x.usuarioId !== u.id);
+      const conj = window.EscResumos.conjuntos;
+      // o tema com resumo que tem mais questões fora do conjunto, dos dois lados (consolidação e residência)
+      const ativas = questoesParaEstudo(u.id);
+      const chave = Object.keys(conj).filter(k => !conj[k].semResumo).map(k => {
+        const fora = ativas.filter(q => conj[k].assuntos.includes(q.assuntoId) && !conj[k].ids.includes(q.id) && !ehDissertativa(q));
+        return { k, cons: fora.filter(ehConsolidacao).length, res: fora.filter(q => !ehConsolidacao(q)).length };
+      }).filter(x => x.cons >= 10 && x.res >= 10).sort((a, b) => (b.cons + b.res) - (a.cons + a.res))[0].k;
+      const idsAntes = JSON.stringify(conj[chave].ids);
+      const uma = conj[chave].ids[0]; db.respostas.push({ id: uid("r"), usuarioId: u.id, questaoId: uma, correta: true, data: hojeISO() });
+      const fora = conj[chave].ids.filter(id => id !== uma)[0];
+      const naoFeita = ativas.find(q => conj[chave].assuntos.includes(q.assuntoId) && !conj[chave].ids.includes(q.id) && !ehDissertativa(q));
+      db.respostas.push({ id: uid("r"), usuarioId: u.id, questaoId: naoFeita.id, assuntoId: naoFeita.assuntoId, correta: false, data: hojeISO() });
+      const fracoes = {};
+      for(const ano of ["3º ano", "Formado(a)"]){
+        u.anoFaculdade = ano;
+        const m = montarPraticaExtra(u, chave, 10);
+        fracoes[ano] = { n: m.itens.length, cons: m.itens.filter(it => ehConsolidacao(getQuestao(it.questaoId))).length, esperado: Math.round(10 * fracaoConsolidacao(u)),
+          foraDoConjunto: m.itens.every(it => !conj[chave].ids.includes(it.questaoId)), nuncaRespondida: m.itens.every(it => it.questaoId !== naoFeita.id),
+          doTema: m.itens.every(it => conj[chave].assuntos.includes(getQuestao(it.questaoId).assuntoId)), motivo: m.itens[0].motivo };
+      }
+      return { fracoes, intocado: JSON.stringify(conj[chave].ids) === idsAntes, fora };
+    });
+    for(const ano of ["3º ano", "Formado(a)"]){
+      const f = r.fracoes[ano];
+      assert.equal(f.n, 10); assert.equal(f.cons, f.esperado, ano + ": proporção de consolidação do perfil");
+      assert.ok(f.foraDoConjunto && f.nuncaRespondida && f.doTema, ano);
+      assert.match(f.motivo, /Prática extra de .*além das \d+ do conjunto/);
+    }
+    assert.notEqual(r.fracoes["3º ano"].cons, r.fracoes["Formado(a)"].cons, "a origem muda com o perfil");
+    assert.ok(r.intocado, "o conjunto de 20 não muda");
     assert.deepEqual(erros, []);
   } finally { await contexto.close(); }
 });

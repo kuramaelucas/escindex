@@ -417,7 +417,8 @@ const ESCOLHAS_DO_PERFIL = [
   { coluna: "modo_plataforma", ler: u => u.modoPlataforma || null, gravar: (u, v) => { u.modoPlataforma = v; },
     daNuvem: p => (p.modo_plataforma === "resumido" || p.modo_plataforma === "estatistico") ? p.modo_plataforma : null },
   { coluna: "modo_inicio", ler: u => u.modoDeInicio || null, gravar: (u, v) => { u.modoDeInicio = v; },
-    daNuvem: p => MODOS_DE_INICIO[p.modo_inicio] ? p.modo_inicio : null },
+    // valor antigo vindo de outro aparelho ("reparar", do Formado) é aceito e traduzido (06e)
+    daNuvem: p => { const m = p.modo_inicio === "reparar" ? "reparar-manter" : p.modo_inicio; return MODOS_DE_INICIO[m] ? m : null; } },
   { coluna: "trilha", ler: u => u.trilhaPulados || null, gravar: (u, v) => { u.trilhaPulados = v; },
     daNuvem: p => (p.trilha && typeof p.trilha === "object" && p.trilha.pulados && typeof p.trilha.pulados === "object") ? p.trilha.pulados : null },
 ];
