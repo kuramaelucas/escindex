@@ -255,6 +255,7 @@ window.EscDados.registrarQuestoes("prova-unifesp-2026", [
 },
 {
   id:"q-unifesp2026-018", banca:"UNIFESP-EPM", real:true, ano:2026, numeroNaProva:18,
+  imagemUrl:"dados/imagens/q-unifesp2026-018.webp", imagemLegenda:"Angiotomografia de tórax (corte axial)",
   justificativaEm:"2026-11",
   areaId:"area-cg", especialidadeId:"esp-cirvascular", assuntoId:"ass-cirvasc-disseccao",
   enunciado:"Homem, 32 anos de idade, portador de Síndrome de Marfan, procura o PS com dor no dorso de forte intensidade, incaracterística, com irradiação para abdômen, associada a sudorese, há 2 horas. Exame físico: consciente, GCS 15, PA 180 x 100 mmHg, FC 120 bpm, BRNF em 2T sem sopros, MV presente com macicez à percussão no terço inferior do hemitórax esquerdo, abdômen doloroso à palpação superficial, DB negativo, RHA presentes e diminuídos, sem sinais de isquemia mesentérica ou alterações de pulsos nos membros inferiores. Após avaliação da angiotomografia, qual é a conduta mais adequada?",

@@ -451,6 +451,7 @@ window.EscDados.registrarQuestoes("prova-unifesp-2022", [
 },
 {
   id:"q-unifesp2022-032", banca:"UNIFESP-EPM", real:true, ano:2022, numeroNaProva:32,
+  imagemUrl:"dados/imagens/q-unifesp2022-032.webp", imagemLegenda:"Cardiotocografia",
   justificativaEm:"2026-11",
   areaId:"area-go", especialidadeId:"esp-obstetricia", assuntoId:"ass-trabalhoparto",
   enunciado:"Primigesta de 41 semanas, 28 anos de idade, relata diminuição da movimentação fetal. Prénatal sem complicações, feto com crescimento e desenvolvimento normais. Exame físico: bom estado geral, sinais vitais normais, altura uterina 34 cm, BCF 140 bpm, dinâmica uterina ausente. Toque: apresentação cefálica, plano –2, colo pérvio para 2 cm, 40% de esvaecimento e bolsa íntegra. Perfil biofísico fetal de 8 com a seguinte cardiotocografia: Qual é a interpretação da cardiotocografia e a conduta?",
@@ -521,6 +522,7 @@ window.EscDados.registrarQuestoes("prova-unifesp-2022", [
 },
 {
   id:"q-unifesp2022-037", banca:"UNIFESP-EPM", real:true, ano:2022, numeroNaProva:37,
+  imagemUrl:"dados/imagens/q-unifesp2022-037.webp", imagemLegenda:"Quadro do seguimento pré-natal (peso, PA, edema, AU, BCF, idade gestacional e conduta em cada consulta)",
   justificativaEm:"2026-11",
   areaId:"area-go", especialidadeId:"esp-obstetricia", assuntoId:"ass-prenatal",
   enunciado:"Gestante, 39 anos de idade, 2G 1P normal anterior (nativivo de termo, 3 950 gr), veio para consulta pré-natal de rotina. Os dados de seguimento estão a seguir. DUM: 03/01/2021 Peso inicial: 70 kg Est: 1,61 m IMC inicial: 27 kg/m2 Exames: 08/03/2021 Hb = 10,1, Ht = 31, Leucograma = 10 200, Plaquetas: 221 100, Glicemia de jejum: 94 mg/dL, Sorologias: VDRL não reagente/ Teste rápido não reagente, HIV: não reagente, HBsAg: não reagente, Hepatite C: não reagente, Toxoplasmose: IgG reagente; IgM não reagente, Rubéola: IgG reagente; IgM não reagente. A alternativa que descreve os exames que devem ser solicitados na consulta de 20 de julho é:",
@@ -535,6 +537,7 @@ window.EscDados.registrarQuestoes("prova-unifesp-2022", [
 },
 {
   id:"q-unifesp2022-038", banca:"UNIFESP-EPM", real:true, ano:2022, numeroNaProva:38,
+  imagemUrl:"dados/imagens/q-unifesp2022-038.webp", imagemLegenda:"Perfil glicêmico dos 7 dias (jejum e 1 h após café, almoço e jantar)",
   justificativaEm:"2026-11",
   areaId:"area-go", especialidadeId:"esp-obstetricia", assuntoId:"ass-dmg",
   enunciado:"Gestante, de 28 semanas, apresenta TTOG com sobrecarga de 75 g de glicose realizada com 26 semanas: 92-182-152 mg/dL. Recebe orientação quanto à dieta, atividade física e controle glicêmico. Retorna 7 dias depois dessa consulta, relatando ter seguido todas as orientações, perdeu 2 kg de peso. Com esse perfil glicêmico, a conduta correta será a seguinte:",

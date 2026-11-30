@@ -59,6 +59,7 @@ window.EscDados.registrarQuestoes("prova-unifesp-2025", [
 },
 {
   id:"q-unifesp2025-004", banca:"UNIFESP-EPM", real:true, ano:2025, numeroNaProva:4,
+  imagemUrl:"dados/imagens/q-unifesp2025-004.webp", imagemLegenda:"Eletrocardiograma da admissão",
   justificativaEm:"2026-11",
   areaId:"area-cg", especialidadeId:"esp-cirvascular", assuntoId:"ass-cirvasc-disseccao",
   enunciado:"Homem, 48 anos de idade, previamente assintomático, comparece ao PS com dor torácica de forte intensidade, em aperto, com início súbito e irradiação para dorso e região interescapular, há 2 horas. Exame físico: sudoreico, FC 100 bpm, PA 190 x 100 mm Hg nos quatro membros, pulsos rítmicos e presença de sopro diastólico suave, 4+/6+, no foco aórtico. Após análise do eletrocardiograma, qual é a conduta mais adequada?",
