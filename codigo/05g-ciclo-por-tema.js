@@ -265,7 +265,7 @@ function htmlResumoAoLadoDaMeta(u){
     const n = s.lidosAbertos.length;
     texto = `Resumo indicado: <strong>${escapeHtml(e.titulo)}</strong>${e.lidoEm ? " (lido)" : ""} · <span class="badge badge-amber">questões atrasadas</span> ${n} ${plural(n, "tema lido espera", "temas lidos esperam")} ${s.faltamQuestoes} ${plural(s.faltamQuestoes, "questão", "questões")} do conjunto.`;
     const alvo = s.lidosAbertos[0];
-    botao = `<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema('${escapeHtml(alvo.chave)}')">Fazer as questões de ${escapeHtml(alvo.titulo)}</button>`;
+    botao = `<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(alvo.chave)})">Fazer as questões de ${escapeHtml(alvo.titulo)}</button>`;
   }else{
     texto = `Resumo indicado: <strong>${escapeHtml(e.titulo)}</strong>${e.semResumo ? " (sem resumo: direto às questões)" : ""} · resumos e questões em dia.`;
     botao = "";
@@ -307,7 +307,7 @@ function iniciarPraticaExtra(chave){
 function _htmlResultadoDoTema(e){
   if(!e) return "";
   const pctTxt = Math.round(e.taxa * 100) + "%";
-  if(!e.abaixoDoCorte) return `<p class="text-sm mt-1">${iconeSvg("check")} Último tema fechado: <strong>${escapeHtml(e.titulo)}</strong>, ${pctTxt} de acerto (${e.acertos} de ${e.feitas}). <button class="link-btn" onclick="iniciarPraticaExtra('${escapeHtml(e.chave)}')">Prática extra deste tema</button></p>`;
+  if(!e.abaixoDoCorte) return `<p class="text-sm mt-1">${iconeSvg("check")} Último tema fechado: <strong>${escapeHtml(e.titulo)}</strong>, ${pctTxt} de acerto (${e.acertos} de ${e.feitas}). <button class="link-btn" onclick="iniciarPraticaExtra(${argJs(e.chave)})">Prática extra deste tema</button></p>`;
   /* releu depois de fechar? então a sugestão já foi atendida. Estrito (>): a marca de lido guarda só
      o dia, e quem leu ANTES das questões no mesmo dia em que fechou o tema ainda deve ver a sugestão. */
   if(e.lidoEm && e.lidoEm > e.ultimaData) return "";
@@ -315,7 +315,7 @@ function _htmlResultadoDoTema(e){
     ${e.semResumo ? "Este assunto ainda não tem resumo: vale revisar os erros dele." : "Recomendamos reler o resumo — ele abre marcado nos trechos em que você errou. É opcional: o próximo tema já está liberado."}</p>
     <div class="flex gap-1 mt-1 quebra">${e.semResumo
       ? `<button class="btn btn-secondary btn-sm" onclick="navigate('revisao')">Revisar os erros</button>`
-      : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema('${escapeHtml(e.chave)}')">${iconeSvg("book")} Reler o resumo</button>`}</div></div>`;
+      : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema(${argJs(e.chave)})">${iconeSvg("book")} Reler o resumo</button>`}</div></div>`;
 }
 function htmlCartaoDoCicloPorTema(u){
   if(!CONFIG.integracaoResumos.cicloNoInicio) return "";
@@ -336,10 +336,10 @@ function htmlCartaoDoCicloPorTema(u){
     corpo = `<div class="text-sm mt-1">Tema agora: <strong>${escapeHtml(e.titulo)}</strong></div>
       <ol class="mt-1">${passo1}${passo2}</ol>
       <div class="flex gap-1 mt-1 quebra">
-        ${e.semResumo ? "" : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema('${escapeHtml(e.chave)}')">${iconeSvg("book")} ${e.lidoEm ? "Reler o resumo" : recomendada ? "Ler o resumo (recomendado)" : "Ler o resumo"}</button>`}
+        ${e.semResumo ? "" : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema(${argJs(e.chave)})">${iconeSvg("book")} ${e.lidoEm ? "Reler o resumo" : recomendada ? "Ler o resumo (recomendado)" : "Ler o resumo"}</button>`}
         ${recomendada
-          ? `<button class="link-btn text-sm" onclick="iniciarQuestoesDoTema('${escapeHtml(e.chave)}')">Pular para as questões</button>`
-          : `<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema('${escapeHtml(e.chave)}')">${e.feitas ? "Continuar as questões" : "Fazer as questões"}</button>`}
+          ? `<button class="link-btn text-sm" onclick="iniciarQuestoesDoTema(${argJs(e.chave)})">Pular para as questões</button>`
+          : `<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(e.chave)})">${e.feitas ? "Continuar as questões" : "Fazer as questões"}</button>`}
       </div>`;
   }
   // botões secundários: o Início tem uma só ação principal ("Começar agora"), regra do visual
@@ -371,6 +371,6 @@ function htmlPosLeituraDoResumo(u, resumoId){
   // fechado o conjunto, a prática extra (acima das 20) — só se ainda há questão nova do tema
   const extra = e.concluido && montarPraticaExtra(u, resumoId).disponiveis > 0;
   return `<div class="resumo-pos-leitura card-flat mt-1 flex justify-between items-center gap-1 quebra"><span class="text-sm">${linha}</span>${botao
-    ? `<button class="btn btn-primary btn-sm" onclick="iniciarQuestoesDoTema('${escapeHtml(resumoId)}')">${botao}</button>`
-    : extra ? `<button class="btn btn-secondary btn-sm" title="Questões do tema fora do conjunto, na proporção de origem do seu perfil" onclick="iniciarPraticaExtra('${escapeHtml(resumoId)}')">Prática extra</button>` : ""}</div>`;
+    ? `<button class="btn btn-primary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(resumoId)})">${botao}</button>`
+    : extra ? `<button class="btn btn-secondary btn-sm" title="Questões do tema fora do conjunto, na proporção de origem do seu perfil" onclick="iniciarPraticaExtra(${argJs(resumoId)})">Prática extra</button>` : ""}</div>`;
 }
