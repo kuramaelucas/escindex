@@ -21,16 +21,20 @@
 
    Quem segue o ciclo:
    - antes do 6º ano: sempre, pelos assuntos do bloco atual do calendário;
-     a leitura é OBRIGATÓRIA na primeira passagem (sem ela as questões do tema
-     não abrem); depois de lido, reler é opcional;
+     a leitura é RECOMENDADA, nunca obrigatória (24/11/2026);
    - 6º ano e Formado(a) em "do zero": mesma regra (6º ano pelo bloco do
      calendário; Formado pela fila da trilha, dados/trilha-formados.js);
-   - "reparar falhas por tema": direto às questões, pela trilha, sem leitura;
-   - Formado em "continuar como está": fora do ciclo (cronograma de 05c).
+   - 6º ano em "reparar falhas por tema": direto às questões, sem leitura;
+   - Formado em "reparar e manter": 1º estágio, o conjunto de cada tema da
+     trilha como diagnóstico (< 75% recomenda o resumo); 2º estágio, o tema
+     fechado com ≥ 75% entra em MANUTENÇÃO — "Não esquecer": poucas questões
+     por dia, primeiro as do conjunto pós-resumo ainda não feitas (temas que a
+     pessoa leu e não terminou), depois questões novas dos temas mantidos.
    Tema sem resumo: só as questões, e a tela diz por quê (seção 4-B).
    Fechou o tema com menos de 75% de acerto: sugere reler o resumo — sempre
    opcional, nunca trava o tema seguinte. */
-const CICLO_POR_TEMA = { corteDeAcerto: 0.75 };
+// questoesDeManutencao: a meta pequena do "Não esquecer" (seção 7 do projeto: "metas diárias pequenas")
+const CICLO_POR_TEMA = { corteDeAcerto: 0.75, questoesDeManutencao: 10 };
 
 /* ---------------------------- os conjuntos (carga sob demanda) ---------------------------- */
 // Pede resumos/conjuntos-por-tema.js (e o catálogo) na primeira vez e redesenha quando chegam.
@@ -85,17 +89,19 @@ function estadoDoTema(u, chave, primeiras){
 }
 
 /* ---------------------------- quem segue o ciclo e em que ordem ---------------------------- */
-// "graduando" | "zero" | "reparar-tema" | null (fora do ciclo)
+// "graduando" | "zero" | "reparar-tema" | "reparar-manter" | null (fora do ciclo: equipe)
 function caminhoDoCiclo(u){
   u = u || usuarioAtual();
   if(!u || !(u.papel === "aluno" || state.modoAluno)) return null;
   const grupo = grupoDoModoDeInicio(u);
   if(!grupo) return "graduando";
-  const modo = modoDeInicio(u);
-  return modo === "reparar" ? null : modo;
+  return modoDeInicio(u);
 }
-// a leitura trava as questões? Só para quem constrói do zero e só enquanto não leu.
-function leituraObrigatoria(u, e){
+/* A leitura é recomendada (botão "Ler o resumo (recomendado)") para quem
+   constrói do zero, enquanto não leu. Nunca trava as questões, nem para o
+   graduando (decisão de 24/11/2026, seção 7 do PROJETO-INTEGRACAO-RESUMOS):
+   travar afastava quem já sabe o tema e só queria praticar. */
+function leituraRecomendada(u, e){
   const cam = caminhoDoCiclo(u);
   return !!e && !e.semResumo && !e.lidoEm && (cam === "graduando" || cam === "zero");
 }
@@ -163,11 +169,59 @@ function questoesDaSessaoRecomendada(usuarioId){
   return reservadas.size ? todas.filter(q => !reservadas.has(q.id)) : todas;
 }
 
+/* ---------------------------- "Não esquecer" (manutenção, reparar e manter) ----------------------------
+   Nada guardado: o tema entra em manutenção quando o conjunto dele fecha com
+   ≥ 75% (mesma régua do resultado). Só para o Formado em "reparar e manter". */
+function temasEmManutencao(u, primeiras){
+  const c = conjuntosPorTema();
+  if(!c || caminhoDoCiclo(u) !== "reparar-manter") return [];
+  primeiras = primeiras || _primeirasRespostas(u.id);
+  return Object.keys(c).map(k => estadoDoTema(u, k, primeiras)).filter(e => e && e.concluido && !e.abaixoDoCorte);
+}
+/* As questões da manutenção de hoje, até `n`: primeiro as do conjunto
+   pós-resumo que a pessoa ainda não fez (temas lidos e não terminados — a
+   leitura já foi investida, falta fixar), depois questões novas (nunca
+   respondidas, fora do conjunto) dos temas em manutenção, alternando os temas
+   para não virar uma sessão de um assunto só. Cada item diz o porquê. */
+function questoesNaoEsquecer(u, n){
+  const c = conjuntosPorTema();
+  if(!c || caminhoDoCiclo(u) !== "reparar-manter") return [];
+  n = n || CICLO_POR_TEMA.questoesDeManutencao;
+  const primeiras = _primeirasRespostas(u.id), itens = [], usados = new Set();
+  const por = (id, motivo) => { if(itens.length < n && !usados.has(id)){ usados.add(id); itens.push({ questaoId: id, motivo }); } };
+  for(const k of Object.keys(c)){
+    const e = estadoDoTema(u, k, primeiras);
+    if(e && e.lidoEm && !e.concluido) e.proximas.forEach(id => por(id, "Não esquecer: questão pós-resumo de " + e.titulo + " que ainda falta (você leu o resumo em " + formatDataBR(e.lidoEm) + ")"));
+  }
+  const mantidos = temasEmManutencao(u, primeiras);
+  if(itens.length < n && mantidos.length){
+    const disponiveis = questoesParaEstudo(u.id);
+    const filas = mantidos.map(e => {
+      const assuntos = new Set(c[e.chave].assuntos), doConjunto = new Set(c[e.chave].ids);
+      return { e, ids: disponiveis.filter(q => assuntos.has(q.assuntoId) && !doConjunto.has(q.id) && !primeiras.has(q.id) && !aguardaImagem(q)).map(q => q.id) };
+    }).filter(f => f.ids.length);
+    for(let i = 0; itens.length < n && filas.some(f => i < f.ids.length); i++)
+      filas.forEach(f => { if(i < f.ids.length) por(f.ids[i], "Não esquecer: " + f.e.titulo + " está em manutenção (" + Math.round(f.e.taxa * 100) + "% no conjunto) — questão nova para manter"); });
+  }
+  return itens;
+}
+function iniciarNaoEsquecer(){
+  const u = usuarioAtual(), itens = u && questoesNaoEsquecer(u);
+  if(!itens || !itens.length){ toast("Nada para manter agora: nenhum tema fechado com 75% ou mais ainda tem questão nova."); return; }
+  iniciarSessaoComLista(itens, "pratica");
+}
+function _htmlNaoEsquecer(u){
+  if(caminhoDoCiclo(u) !== "reparar-manter") return "";
+  const mantidos = temasEmManutencao(u), hoje = questoesNaoEsquecer(u);
+  if(!mantidos.length && !hoje.length) return `<p class="text-xs muted mt-1">Não esquecer: quando um tema fechar com ${Math.round(CICLO_POR_TEMA.corteDeAcerto * 100)}% ou mais, ele entra em manutenção aqui.</p>`;
+  return `<div class="card-flat mt-1 flex justify-between items-center gap-1 quebra"><span class="text-sm"><strong>Não esquecer</strong>: ${mantidos.length} ${mantidos.length === 1 ? "tema em manutenção" : "temas em manutenção"}${hoje.length ? ` · ${hoje.length} ${hoje.length === 1 ? "questão" : "questões"} para hoje` : " · nada pendente hoje"}</span>${hoje.length
+    ? `<button class="btn btn-secondary btn-sm" onclick="iniciarNaoEsquecer()">Fazer a manutenção</button>` : ""}</div>`;
+}
+
 /* ---------------------------- ações ---------------------------- */
 function iniciarQuestoesDoTema(chave){
   const u = usuarioAtual(), e = u && estadoDoTema(u, chave);
   if(!e) return;
-  if(leituraObrigatoria(u, e)){ toast("Leia o resumo de " + e.titulo + " primeiro: as questões do tema abrem depois.", "err"); return; }
   if(!e.proximas.length){ toast("Você já fez todas as questões do conjunto deste tema."); return; }
   const total = e.ids.length;
   iniciarSessaoComLista(e.proximas.map(id => ({ questaoId: id,
@@ -211,7 +265,7 @@ function htmlResumoAoLadoDaMeta(u){
     const n = s.lidosAbertos.length;
     texto = `Resumo indicado: <strong>${escapeHtml(e.titulo)}</strong>${e.lidoEm ? " (lido)" : ""} · <span class="badge badge-amber">questões atrasadas</span> ${n} ${plural(n, "tema lido espera", "temas lidos esperam")} ${s.faltamQuestoes} ${plural(s.faltamQuestoes, "questão", "questões")} do conjunto.`;
     const alvo = s.lidosAbertos[0];
-    botao = `<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema('${escapeHtml(alvo.chave)}')">Fazer as questões de ${escapeHtml(alvo.titulo)}</button>`;
+    botao = `<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(alvo.chave)})">Fazer as questões de ${escapeHtml(alvo.titulo)}</button>`;
   }else{
     texto = `Resumo indicado: <strong>${escapeHtml(e.titulo)}</strong>${e.semResumo ? " (sem resumo: direto às questões)" : ""} · resumos e questões em dia.`;
     botao = "";
@@ -219,40 +273,73 @@ function htmlResumoAoLadoDaMeta(u){
   return `<div class="text-sm mt-1 flex gap-1 items-center quebra">${iconeSvg("book")} <span>${texto}</span>${botao}</div>`;
 }
 
+/* ---------------------------- prática extra (acima das 20) ----------------------------
+   O conjunto de 20 é igual para todos os perfis e não muda (é a régua). O que
+   passa dele é PRÁTICA EXTRA: questões do tema fora do conjunto e nunca
+   respondidas, na proporção da origem pelo perfil — consolidação (Teste de
+   Progresso, autorais) × provas de residência, a mesma de fracaoConsolidacao
+   (05a), que a pessoa já vê explicada nas sessões. Dentro de cada lado,
+   primeiro os assuntos do tema em que ela mais erra, depois as provas mais
+   recentes. */
+const PRATICA_EXTRA_TAMANHO = 10;
+function montarPraticaExtra(u, chave, n){
+  const c = conjuntosPorTema(), t = c && c[chave];
+  if(!t) return { itens: [], disponiveis: 0 };
+  n = n || PRATICA_EXTRA_TAMANHO;
+  const primeiras = _primeirasRespostas(u.id), doConjunto = new Set(t.ids), assuntos = new Set(t.assuntos);
+  const pool = questoesParaEstudo(u.id).filter(q => assuntos.has(q.assuntoId) && !doConjunto.has(q.id) && !primeiras.has(q.id) && !ehDissertativa(q) && !aguardaImagem(q));
+  const erro = {};
+  primeiras.forEach(r => { if(r.assuntoId && assuntos.has(r.assuntoId)){ const e = erro[r.assuntoId] = erro[r.assuntoId] || [0, 0]; e[0]++; if(!r.correta) e[1]++; } });
+  const taxa = a => erro[a] ? erro[a][1] / erro[a][0] : 0;
+  const ordenar = (p, k) => p.slice().sort((a, b) => taxa(b.assuntoId) - taxa(a.assuntoId) || (Number(b.ano) || 0) - (Number(a.ano) || 0) || String(a.id).localeCompare(String(b.id))).slice(0, k);
+  const escolhidas = selecionarComProgressao(pool, Math.min(n, pool.length), u, ordenar);
+  const origem = textoProgressao(u);
+  return { disponiveis: pool.length, itens: escolhidas.map(q => ({ questaoId: q.id,
+    motivo: "Prática extra de " + tituloDoTema(chave) + ": além das " + t.ids.length + " do conjunto · " + (ehConsolidacao(q) ? "consolidação" : "prova de residência") + " (no seu perfil: " + origem + ")" })) };
+}
+function iniciarPraticaExtra(chave){
+  const u = usuarioAtual(), r = u && montarPraticaExtra(u, chave);
+  if(!r || !r.itens.length){ toast("Não sobrou questão nova deste tema fora do conjunto: você já respondeu todas."); return; }
+  iniciarSessaoComLista(r.itens, "pratica");
+}
+
 /* ---------------------------- o cartão do Início ---------------------------- */
 function _htmlResultadoDoTema(e){
   if(!e) return "";
   const pctTxt = Math.round(e.taxa * 100) + "%";
-  if(!e.abaixoDoCorte) return `<p class="text-sm mt-1">${iconeSvg("check")} Último tema fechado: <strong>${escapeHtml(e.titulo)}</strong>, ${pctTxt} de acerto (${e.acertos} de ${e.feitas}).</p>`;
+  if(!e.abaixoDoCorte) return `<p class="text-sm mt-1">${iconeSvg("check")} Último tema fechado: <strong>${escapeHtml(e.titulo)}</strong>, ${pctTxt} de acerto (${e.acertos} de ${e.feitas}). <button class="link-btn" onclick="iniciarPraticaExtra(${argJs(e.chave)})">Prática extra deste tema</button></p>`;
   /* releu depois de fechar? então a sugestão já foi atendida. Estrito (>): a marca de lido guarda só
      o dia, e quem leu ANTES das questões no mesmo dia em que fechou o tema ainda deve ver a sugestão. */
   if(e.lidoEm && e.lidoEm > e.ultimaData) return "";
   return `<div class="card-flat mt-1"><p class="text-sm"><strong>${escapeHtml(e.titulo)}</strong>: ${pctTxt} de acerto (${e.acertos} de ${e.feitas}), abaixo de ${Math.round(CICLO_POR_TEMA.corteDeAcerto * 100)}%.
-    ${e.semResumo ? "Este assunto ainda não tem resumo: vale revisar os erros e os cartões dele." : "Recomendamos reler o resumo — ele abre marcado nos trechos em que você errou. É opcional: o próximo tema já está liberado."}</p>
+    ${e.semResumo ? "Este assunto ainda não tem resumo: vale revisar os erros dele." : "Recomendamos reler o resumo — ele abre marcado nos trechos em que você errou. É opcional: o próximo tema já está liberado."}</p>
     <div class="flex gap-1 mt-1 quebra">${e.semResumo
       ? `<button class="btn btn-secondary btn-sm" onclick="navigate('revisao')">Revisar os erros</button>`
-      : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema('${escapeHtml(e.chave)}')">${iconeSvg("book")} Reler o resumo</button>`}</div></div>`;
+      : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema(${argJs(e.chave)})">${iconeSvg("book")} Reler o resumo</button>`}</div></div>`;
 }
 function htmlCartaoDoCicloPorTema(u){
   if(!CONFIG.integracaoResumos.cicloNoInicio) return "";
   const ciclo = cicloDoAluno(u);
   if(!ciclo) return "";
   const e = ciclo.atual, cam = ciclo.caminho;
-  const porque = cam === "graduando" ? "Você constrói o conhecimento do zero pelo calendário: em cada tema do bloco, primeiro o resumo, depois as questões."
-    : cam === "zero" ? "Você escolheu construir do zero: primeiro o resumo do tema, depois as questões."
+  const porque = cam === "graduando" ? "Você constrói o conhecimento do zero pelo calendário: em cada tema do bloco, recomendamos ler o resumo antes das questões — se já domina o tema, pode pular direto para elas."
+    : cam === "zero" ? "Você escolheu construir do zero: recomendamos ler o resumo do tema antes das questões, mas pode pular direto para elas."
+    : cam === "reparar-manter" ? "Você escolheu reparar e manter: 20 questões por tema como diagnóstico (abaixo de 75%, o resumo é recomendado); tema com 75% ou mais entra em \"Não esquecer\", com poucas questões por dia."
     : "Você escolheu reparar falhas por tema: direto às questões; abaixo de 75% no tema, o resumo é sugerido.";
   let corpo;
   if(!e) corpo = `<p class="text-sm mt-1">Todos os temas ${ciclo.peloCalendario ? "deste bloco" : "da sua trilha"} com conjunto planejado estão fechados. A sessão recomendada segue com revisão e questões novas.</p>`;
   else {
-    const obrigatoria = leituraObrigatoria(u, e);
+    const recomendada = leituraRecomendada(u, e);
     const passo1 = e.semResumo ? `<li class="text-sm muted">Este assunto ainda não tem resumo: o tema vai direto às questões.</li>`
-      : `<li class="text-sm">${e.lidoEm ? `${iconeSvg("check")} Resumo lido em ${formatDataBR(e.lidoEm)}` : obrigatoria ? "<strong>Ler o resumo</strong> (as questões abrem depois)" : "Resumo (opcional neste caminho)"}</li>`;
+      : `<li class="text-sm">${e.lidoEm ? `${iconeSvg("check")} Resumo lido em ${formatDataBR(e.lidoEm)}` : recomendada ? "<strong>Ler o resumo</strong> (recomendado antes das questões)" : "Resumo (opcional neste caminho)"}</li>`;
     const passo2 = `<li class="text-sm">${e.feitas ? `Questões: <strong>${e.feitas} de ${e.ids.length}</strong>${e.feitas ? ` · ${Math.round(e.taxa * 100)}% de acerto até aqui` : ""}` : `<strong>${e.ids.length} questões</strong> escolhidas para cobrir cada parte do tema`}</li>`;
     corpo = `<div class="text-sm mt-1">Tema agora: <strong>${escapeHtml(e.titulo)}</strong></div>
       <ol class="mt-1">${passo1}${passo2}</ol>
       <div class="flex gap-1 mt-1 quebra">
-        ${e.semResumo ? "" : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema('${escapeHtml(e.chave)}')">${iconeSvg("book")} ${e.lidoEm ? "Reler o resumo" : "Ler o resumo"}</button>`}
-        <button class="btn btn-secondary btn-sm" ${obrigatoria ? "disabled title=\"Leia o resumo primeiro\"" : ""} onclick="iniciarQuestoesDoTema('${escapeHtml(e.chave)}')">${e.feitas ? "Continuar as questões" : "Fazer as questões"}</button>
+        ${e.semResumo ? "" : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema(${argJs(e.chave)})">${iconeSvg("book")} ${e.lidoEm ? "Reler o resumo" : recomendada ? "Ler o resumo (recomendado)" : "Ler o resumo"}</button>`}
+        ${recomendada
+          ? `<button class="link-btn text-sm" onclick="iniciarQuestoesDoTema(${argJs(e.chave)})">Pular para as questões</button>`
+          : `<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(e.chave)})">${e.feitas ? "Continuar as questões" : "Fazer as questões"}</button>`}
       </div>`;
   }
   // botões secundários: o Início tem uma só ação principal ("Começar agora"), regra do visual
@@ -261,6 +348,7 @@ function htmlCartaoDoCicloPorTema(u){
     ${explicacaoRecolhida("Por que este tema?", `<p class="text-sm muted">${porque} As questões contam para a sua meta normalmente.</p>`)}
     ${corpo}
     ${_htmlResultadoDoTema(ciclo.ultimoConcluido)}
+    ${_htmlNaoEsquecer(u)}
   </div>`;
 }
 
@@ -280,6 +368,9 @@ function htmlPosLeituraDoResumo(u, resumoId){
     ? ` O resumo passou a cobrir um assunto vizinho: ${e.novasIncorporadas === 1 ? "a questão nova vem" : `as <strong>${e.novasIncorporadas} questões novas</strong> vêm`} primeiro.` : ""); botao = "Continuar as questões"; }
   else linha = `Questões pós-leitura feitas: <strong>${pctTxt}</strong> de acerto (${e.acertos} de ${e.feitas}).` + (e.abaixoDoCorte
     ? ` Abaixo de ${Math.round(CICLO_POR_TEMA.corteDeAcerto * 100)}%: vale reler os trechos marcados acima — opcional.` : "");
+  // fechado o conjunto, a prática extra (acima das 20) — só se ainda há questão nova do tema
+  const extra = e.concluido && montarPraticaExtra(u, resumoId).disponiveis > 0;
   return `<div class="resumo-pos-leitura card-flat mt-1 flex justify-between items-center gap-1 quebra"><span class="text-sm">${linha}</span>${botao
-    ? `<button class="btn btn-primary btn-sm" onclick="iniciarQuestoesDoTema('${escapeHtml(resumoId)}')">${botao}</button>` : ""}</div>`;
+    ? `<button class="btn btn-primary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(resumoId)})">${botao}</button>`
+    : extra ? `<button class="btn btn-secondary btn-sm" title="Questões do tema fora do conjunto, na proporção de origem do seu perfil" onclick="iniciarPraticaExtra(${argJs(resumoId)})">Prática extra</button>` : ""}</div>`;
 }

@@ -111,6 +111,7 @@ envio, num PostgreSQL de verdade, junto com as regras de segurança).
 > | O **Livro de Ouro** para toda a turma | cria a tabela `livro_ouro` (todos leem, a equipe grava) |
 > | A **formatação aprovada** em Revisar Formatação | cria a tabela `formatacao_aprovada` e a função `e_revisor()` (grava equipe e residentes) |
 > | **Prova inativada** pelo administrador (Provas antigas › Inativar prova; Banco de Questões › Excluir › Inativar) para todos | cria a tabela `provas_inativas` (todos leem, a equipe grava) |
+> | **Configurações Gerais** (metas recomendadas, mistura de blocos, rampa de revisão, pesos da dificuldade) valendo para toda a turma | cria a tabela `config_geral` (todos leem, o administrador grava) |
 > | A tela de **primeiro acesso** não reaparecer em outro aparelho | `alter table public.perfis add column if not exists boas_vindas_em date` |
 > | **Grupos na nuvem** (01/10/2026): o grupo, o pedido de entrada e a aprovação pelo dono, os integrantes, os grupos de estudo, as **questões enviadas para o grupo** (só os membros veem) e os **cartões**: sugeridos à equipe (o professor aprova) ou compartilhados com o grupo | cria as tabelas `grupos`, `grupo_membros`, `subgrupos` e `flashcards_enviados`, as funções `e_do_grupo()` e `e_dono_do_grupo()` e `alter table public.questoes_enviadas add column if not exists grupo_id text`, com RLS e permissões. Sem rodar, os grupos e os cartões continuam só no navegador (e as questões de grupo esperam na fila) — nada se perde |
 > | **Exclusão de questão de grupo restrita** (23/10/2026): só quem enviou a questão, a dona do grupo e a equipe a removem; autoria e grupo de uma questão não mudam | cria o gatilho `proteger_questao_de_grupo` em `questoes_enviadas`. **Já aplicado no projeto em 23/10/2026.** Em outro banco, sem rodar, a tela já esconde o botão de excluir dos outros integrantes, mas o banco ainda aceitaria o pedido |
@@ -186,6 +187,13 @@ notificação no aparelho com o app instalado, mesmo com ele fechado:
    Turma > Cadastros e usuários e toca em **Receber também como notificação do
    sistema** — uma vez por aparelho. Rode o `esquema.sql` de novo (cria
    `push_inscricoes`).
+
+6. **Sinalização de questão** usa a mesma função: crie um segundo webhook em
+   **Database > Webhooks**, tabela `sinalizacoes_questoes`, evento **Insert**, →
+   `avisar-pedido`, com o mesmo cabeçalho `x-esc-segredo`, e publique a função de
+   novo. Quem revisa (professor, administrador, residente) abre
+   **Controle de Qualidade** e toca em **Receber notificação do sistema**, uma
+   vez por aparelho.
 
 ### 4. Colar os dois valores em `codigo/01-config.js`
 

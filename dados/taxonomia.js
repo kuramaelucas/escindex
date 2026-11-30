@@ -108,7 +108,7 @@ window.EscDados.registrarTaxonomia("taxonomia", {
     { id: "ass-neutropeniafebril", especialidadeId: "esp-infecto", nome: "Neutropenia Febril e Febre de Origem Indeterminada" },
     { id: "ass-micosesinvasivas", especialidadeId: "esp-infecto", nome: "Micoses Sistêmicas e Oportunistas (paracoccidioidomicose, candidíase, criptococose, aspergilose, histoplasmose, mucormicose)" },
     { id: "ass-endocardite", especialidadeId: "esp-infecto", nome: "Endocardite Infecciosa" },
-    { id: "ass-imunizacao", especialidadeId: "esp-infecto", nome: "Imunização do Adulto" },
+    { id: "ass-imunizacao", especialidadeId: "esp-infecto", nome: "Imunização do Adulto e Imunobiológicos Especiais (raiva, febre amarela, imunossuprimidos)" },
     { id: "ass-iras", especialidadeId: "esp-infecto", nome: "Infecções Relacionadas à Assistência (IRAS)" },
 
     { id: "ass-ira", especialidadeId: "esp-nefro", nome: "Injúria Renal Aguda" },
@@ -135,7 +135,7 @@ window.EscDados.registrarTaxonomia("taxonomia", {
     { id: "ass-reanimacao", especialidadeId: "esp-neonato", nome: "Reanimação Neonatal" },
 
     { id: "ass-puericultura", especialidadeId: "esp-crescdesenv", nome: "Puericultura" },
-    { id: "ass-calendariovacinal", especialidadeId: "esp-crescdesenv", nome: "Calendário Vacinal" },
+    { id: "ass-calendariovacinal", especialidadeId: "esp-crescdesenv", nome: "Calendário Vacinal da Criança (PNI)" },
 
     { id: "ass-exantematicas", especialidadeId: "esp-infectoped", nome: "Doenças Infecciosas Imunopreveníveis da Infância (Exantemáticas, Coqueluche)" },
     { id: "ass-ivas", especialidadeId: "esp-infectoped", nome: "Infecções de Vias Aéreas Superiores" },
@@ -204,7 +204,7 @@ window.EscDados.registrarTaxonomia("taxonomia", {
     { id: "ass-reumato-artrites", especialidadeId: "esp-reumato", nome: "Artrite Reumatoide e Espondiloartrites" },
     { id: "ass-reumato-les", especialidadeId: "esp-reumato", nome: "Lúpus e Outras Conectivopatias (inclui Esclerose Sistêmica)" },
     { id: "ass-reumato-cristais", especialidadeId: "esp-reumato", nome: "Artrites por Cristais (Gota e Pseudogota)" },
-    { id: "ass-reumato-vasculites", especialidadeId: "esp-reumato", nome: "Vasculites e Outras Conectivopatias" },
+    { id: "ass-reumato-vasculites", especialidadeId: "esp-reumato", nome: "Vasculites, SAAF e Polimialgia" },
 
     { id: "ass-hemato-anemias", especialidadeId: "esp-hemato", nome: "Anemias" },
     { id: "ass-hemato-neoplasias", especialidadeId: "esp-hemato", nome: "Neoplasias Hematológicas" },

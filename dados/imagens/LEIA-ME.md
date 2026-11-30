@@ -10,7 +10,7 @@ antigas e dos simulados. Continuam no banco, separadas para a equipe em
 ## Como anexar
 
 1. Recorte a figura do PDF oficial da prova (um print da região basta).
-2. Salve aqui com o **nome da questão**: `q-unifesp2026-036.png`.
+2. Salve aqui com o **nome da questão**: `q-scmsp2026-010.png`.
    `.jpg`, `.jpeg` e `.webp` também servem — a plataforma tenta as quatro.
 3. Apague a linha `imagemPendente` da questão no arquivo `dados/prova-*.js`
    (e, se quiser, acrescente `imagemLegenda`). É isso que a devolve aos alunos.
@@ -192,6 +192,17 @@ As quatro provas vieram no caderno oficial, e as 23 figuras (5 de 2022, 9 de
 olho: `.jpg` para fotos, radiografia, ECG e ilustrações; `.png` para gráficos,
 esquemas e tabelas. Na 2023-54, na 2024-46 e na 2024-60, as quatro
 alternativas são as próprias ilustrações (A a D), reunidas numa figura só.
+
+### UNIFESP 2022–2026 — nenhuma pendente
+
+As 13 figuras que faltavam (28/09) foram recortadas de uma edição da Medway só
+com as questões que têm imagem, na resolução em que o PDF as trazia, sobre
+fundo branco; `.jpg` para exames de imagem e traçados, `.png` para tabelas e
+gráficos. Na 2026-61 os dois cortes da ressonância (sagital e axial) ficaram
+numa figura só. Do mesmo PDF saíram também as figuras de cinco questões que já
+estavam no estudo com o dado da figura só no texto ou sem ele — 2022-32
+(cardiotocografia), 2022-37 (quadro do pré-natal), 2022-38 (perfil
+glicêmico), 2025-4 (ECG) e 2026-18 (angiotomografia).
 
 ## Questão nova com imagem
 

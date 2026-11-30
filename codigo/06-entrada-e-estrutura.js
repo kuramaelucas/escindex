@@ -477,10 +477,17 @@ function desenharTela(conteudoHtml){
   const topo = document.getElementById("topoBarra");
   const u = usuarioAtual();
   const chave = (u ? u.id : "") + "|" + (state.modoAluno ? "aluno" : "papel");
+  /* Redesenho na MESMA tela (a nuvem chegou, o estado mudou): trocar o HTML
+     encolhe a página por um instante e o navegador joga a rolagem para o topo.
+     Guarda a posição e devolve depois; só tela nova começa do alto. */
+  const mesmaTela = !!(_telaDesenhada && _telaDesenhada.rota === state.route && _telaDesenhada.chave === chave);
+  const rolagem = window.scrollY;
   if(pagina && menu && topo && _telaDesenhada && _telaDesenhada.chave === chave){
     const trocouDeTela = _telaDesenhada.rota !== state.route;
     menu.innerHTML = htmlMenuLateral(u);
     topo.innerHTML = htmlTopo(u);
+    const faixa = document.getElementById("faixaSemEnvio");
+    if(faixa) faixa.innerHTML = htmlFaixaSemEnvio();
     const campos = (_renderEmSegundoPlano && !trocouDeTela) ? guardarCamposDaPagina(pagina) : null;
     pagina.innerHTML = conteudoHtml;
     if(campos) devolverCamposDaPagina(pagina, campos);
@@ -489,6 +496,7 @@ function desenharTela(conteudoHtml){
     app.innerHTML = renderShell(conteudoHtml);
   }
   _telaDesenhada = { rota: state.route, chave };
+  if(mesmaTela && rolagem > 0 && Math.abs(window.scrollY - rolagem) > 1) window.scrollTo(0, rolagem);
   rotularCamposParaLeitorDeTela();
   document.body.classList.toggle("modo-foco", !!state.modoFoco && (state.route==="sessao" || state.route==="simulado-ativo"));
   ativarGestoDeArrastar();
@@ -830,6 +838,7 @@ function renderShell(conteudoHtml){
     <aside class="sidebar" id="sidebarMenu">${htmlMenuLateral(u)}</aside>
     <div class="main">
       <div class="topbar" id="topoBarra">${htmlTopo(u)}</div>
+      <div id="faixaSemEnvio">${htmlFaixaSemEnvio()}</div>
       <div class="page entrando" id="conteudoPagina">${conteudoHtml}</div>
     </div>
   </div>`;
