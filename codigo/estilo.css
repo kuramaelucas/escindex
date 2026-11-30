@@ -1141,3 +1141,7 @@ body.retro-tremor #conteudoPagina{animation:retroTremor .35s steps(6)}
 @media (prefers-reduced-motion: reduce){ .retro-golpe{animation:retroSome .7s forwards} .retro-erro::after,.retro-acerto::after{display:none} .retro-titulo-pisca{animation:none} }
 /* controle de videogame (06d): o elemento em que as setas pararam */
 .controle-foco{outline:3px solid var(--amber) !important;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,210,63,.25)}
+/* zoom de imagem (ampliarImagemQuestao) */
+.zoom-img{overflow:hidden;touch-action:none;border-radius:var(--radius-sm);cursor:zoom-in;user-select:none}
+.zoom-img.ampliada{cursor:grab}
+.zoom-img img{display:block;width:100%;transform-origin:0 0;will-change:transform}
