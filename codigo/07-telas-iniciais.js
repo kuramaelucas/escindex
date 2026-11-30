@@ -4,11 +4,13 @@
 /* ==========================================================================
    8. TELAS PÚBLICAS — landing / login / cadastro
    ========================================================================== */
-/* A página de quem chega. Ela diz primeiro o que o Esc É — um projeto sem
-   fins lucrativos, de alunos e ex-alunos da Escola Paulista de Medicina,
-   para os alunos de lá — e só depois o que ele faz. Os números do resumo
-   vêm do conteúdo carregado, não de texto fixo: acrescentar uma prova muda
-   a página sozinho. */
+/* A página de quem chega. Diz primeiro POR QUE o Esc existe (estudar bem
+   não deveria depender de quanto se pode pagar), depois o que ele faz e como
+   as explicações são feitas (com apoio de IA, conferidas em fonte primária —
+   dito às claras, porque quem estuda precisa saber em que confiar). Não cita
+   uma escola específica: a plataforma é para qualquer estudante. Os números
+   vêm do conteúdo carregado, não de texto fixo: acrescentar uma prova muda a
+   página sozinho. */
 /* Os números do resumo ficam guardados no navegador (CHAVE_NUMEROS_LANDING): a
    moldura, que aparece antes de o conteúdo chegar, mostra os da última visita;
    na primeira, texto sem número. */
@@ -22,7 +24,8 @@ function numerosDaLanding(){
   const anos = [...new Set(reais.map(q=>q.ano))].sort();
   const n = { questoes: ativas.length, reais: reais.length, anoDe: anos[0] || null, anoAte: anos[anos.length-1] || null,
     cartoes: (db.flashcards||[]).filter(c=>!c.usuarioId && c.status!=="arquivado").length,
-    especialidades: (db.taxonomia.especialidades||[]).length };
+    especialidades: (db.taxonomia.especialidades||[]).length,
+    instituicoes: new Set(reais.map(q=>q.banca).filter(Boolean)).size };
   try{ localStorage.setItem(CHAVE_NUMEROS_LANDING, JSON.stringify(n)); }catch(e){ /* sem armazenamento: a moldura fica sem números */ }
   return n;
 }
@@ -32,19 +35,80 @@ function renderCarregando(){
     <div class="card mt-3"><div class="card-title">Carregando o conteúdo…</div>
     <div class="text-sm muted mt-1">Só um instante: as questões estão chegando ao seu aparelho.</div></div></div>`;
 }
+/* Curva do esquecimento desenhada à mão (SVG, sem biblioteca): sem revisão a
+   lembrança cai e não volta; com revisões espaçadas cada queda é menor. É o
+   argumento da seção "Aprender para não esquecer" em uma imagem. Cores pelos
+   tokens do tema, para valer no claro e no escuro. */
+function svgCurvaDoEsquecimento(){
+  return `<svg class="lp-curva" viewBox="0 0 320 180" role="img" aria-label="Gráfico: sem revisão a lembrança cai até perto de 20%; com revisões espaçadas ela volta a subir a cada revisão e se mantém alta.">
+    <line x1="30" y1="150" x2="310" y2="150" class="lp-eixo"/><line x1="30" y1="20" x2="30" y2="150" class="lp-eixo"/>
+    <text x="34" y="168" class="lp-rotulo">5º ano</text><text x="262" y="168" class="lp-rotulo">6º ano</text>
+    <text x="26" y="28" text-anchor="end" class="lp-rotulo">100%</text>
+    <path d="M30 25 C 60 95, 110 125, 310 135" class="lp-sem"/>
+    <path d="M30 25 C 45 60, 55 68, 70 70 L70 25 C 90 52, 105 56, 125 57 L125 25 C 155 45, 175 48, 200 48 L200 25 C 240 38, 270 40, 310 41" class="lp-com"/>
+    <circle cx="70" cy="25" r="3.5" class="lp-ponto"/><circle cx="125" cy="25" r="3.5" class="lp-ponto"/><circle cx="200" cy="25" r="3.5" class="lp-ponto"/>
+    <text x="236" y="112" class="lp-rotulo lp-rotulo-sem">sem revisão</text>
+    <text x="214" y="60" class="lp-rotulo lp-rotulo-com">com revisões</text>
+  </svg>`;
+}
+/* Perguntas frequentes da landing. Texto fixo de propósito: muda junto com as
+   regras de preço e bolsa (docs/lancamento/PLANO-DE-LANCAMENTO.md). */
+const PERGUNTAS_DA_LANDING = [
+  ["Preciso pagar para usar?", "Não para o essencial: provas antigas, responder questões e ver o gabarito ficam abertos a todos. O plano completo — explicações, simulados, cronograma, revisão espaçada e desempenho — terá preço pensado para estudante, anunciado no lançamento."],
+  ["Como funciona a bolsa?", "Para cada cinco cadastros pagos, uma bolsa de acesso completo é concedida a quem pedir, sujeita a avaliação. No lançamento, os alunos que ingressaram por cota de renda em 10 faculdades públicas de medicina recebem a bolsa direto, sem precisar pedir."],
+  ["Para quem é o " + CONFIG.nomePlataforma + "?", "Para quem se prepara para a prova de residência médica: alunos do internato e médicos já formados. Há um cronograma próprio para quem já se formou e estuda por conta."],
+  ["As explicações são confiáveis?", "São escritas com apoio de inteligência artificial e conferidas contra a fonte primária, com a referência e a data à vista. Erros acontecem — por isso cada questão tem um botão para sinalizar, e a correção chega a todo mundo."],
+  ["Funciona no celular? E sem internet?", "Sim. Dá para instalar como aplicativo no celular, e as questões já baixadas continuam disponíveis sem internet; o progresso sincroniza quando a conexão volta."],
+  ["Meus dados ficam seguros?", "Guardamos só o necessário para o seu estudo funcionar (cadastro e respostas). Você pode baixar ou apagar seus dados a qualquer momento pelo Perfil."],
+];
+/* Questão de exemplo da landing: autoral e escrita aqui, não tirada de dados/,
+   porque a landing aparece antes de o conteúdo carregar. Escolher uma
+   alternativa revela o gabarito e a explicação sem sair da página. */
+const QUESTAO_DE_EXEMPLO = {
+  enunciado: "Homem de 68 anos, com doença renal crônica, chega ao pronto-socorro com fraqueza. Potássio sérico de 7,4 mEq/L; o eletrocardiograma mostra ondas T apiculadas e alargamento do QRS. Qual é a primeira medida?",
+  alternativas: ["Furosemida endovenosa", "Gluconato de cálcio endovenoso", "Resina de troca (poliestirenossulfonato)", "Hemodiálise de urgência"],
+  gabarito: 1,
+  explicacao: "Dicas do enunciado: potássio de **7,4 mEq/L** (normal 3,5–5,0) com **alteração no eletrocardiograma** (T apiculada, QRS largo) — hipercalemia grave, com risco iminente de arritmia. O cálcio não baixa o potássio: ele estabiliza a membrana do miócito, restaurando a diferença entre o potencial de repouso e o limiar, e age em minutos. Por isso vem primeiro; depois, insulina com glicose (e beta-agonista) desloca o potássio para dentro das células, e só então se trata de eliminá-lo. Furosemida e resina eliminam potássio, mas demoram horas. A hemodiálise é definitiva e pode ser necessária neste paciente renal crônico, mas leva tempo para ser iniciada — o coração precisa ser protegido antes.",
+};
+function htmlQuestaoDeExemplo(){
+  const q = QUESTAO_DE_EXEMPLO;
+  const negrito = t => escapeHtml(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  return `<div class="lp-figura lp-exemplo" id="lpExemplo">
+    <div class="text-xs muted">Clínica médica · Nefrologia</div>
+    <p class="mt-1" style="line-height:1.6">${escapeHtml(q.enunciado)}</p>
+    <div class="lp-alternativas mt-2">${q.alternativas.map((a,i)=>`<button type="button" class="lp-alt" onclick="responderQuestaoDeExemplo(${i})"><span>${"ABCD"[i]}</span>${escapeHtml(a)}</button>`).join("")}</div>
+    <div class="lp-explicacao text-sm mt-2" hidden><div class="peso-700 lp-resultado"></div><p class="mt-1">${negrito(q.explicacao)}</p></div>
+  </div>`;
+}
+function responderQuestaoDeExemplo(i){
+  const caixa = document.getElementById("lpExemplo"); if(!caixa) return;
+  const certa = QUESTAO_DE_EXEMPLO.gabarito;
+  caixa.querySelectorAll(".lp-alt").forEach((b,j)=>{
+    b.disabled = true;
+    b.classList.toggle("lp-alt-certa", j === certa);
+    b.classList.toggle("lp-alt-errada", j === i && i !== certa);
+  });
+  const exp = caixa.querySelector(".lp-explicacao"); exp.hidden = false;
+  exp.querySelector(".lp-resultado").textContent = i === certa ? "Você acertou." : "Não foi dessa vez — a resposta é a "+"ABCD"[certa]+".";
+}
 function renderLanding(n){
   if(n === undefined) n = numerosDaLanding();   // false = moldura sem números
   const numero = x => x.toLocaleString("pt-BR");
-  const capacidades = [
-    ["book", n ? numero(n.questoes)+" questões" : "Milhares de questões", n && n.reais ? numero(n.reais)+" delas das provas reais da "+CONFIG.bancaFoco+(n.anoDe?" ("+n.anoDe+"–"+n.anoAte+")":"")+", com explicação escrita pela equipe." : "Organizadas por área, especialidade e assunto, com explicação escrita pela equipe."],
-    ["calendar","No ritmo dos seus blocos","A sessão do dia segue o calendário da sua turma, do 3º ao 6º ano: o bloco atual, revisão do que já passou e uma prévia do próximo."],
+  const ferramentas = [
+    ["book", n ? numero(n.questoes)+" questões comentadas" : "Questões comentadas", "Cada uma explica o raciocínio, inclusive por que as outras alternativas estão erradas."],
+    ["clipboard","Provas antigas e simulados","Provas inteiras por instituição e ano e simulados cronometrados, com a nota guardada para comparar."],
+    ["calendar","Cronograma para quem já se formou","Uma trilha de assuntos na ordem do que mais cai e do que precisa vir antes, com a dificuldade subindo no seu ritmo."],
     ["refresh","Revisão no momento certo","Cada questão volta quando você está para esquecê-la — e as que você errou voltam antes."],
     ["cards", n ? numero(n.cartoes)+" flashcards" : "Flashcards","Para fixar conceito em poucos segundos, com intervalo próprio de revisão."],
-    ["clipboard","Provas e simulados","Provas antigas inteiras e simulados cronometrados, com a nota guardada para comparar."],
-    ["chart","Seu desempenho, sem mistério","Acerto por área e por "+(n ? numero(n.especialidades)+" " : "")+"especialidades, onde a sua confiança engana e o que revisar hoje."],
+    ["chart","Seu desempenho, sem mistério","Acerto por área e por "+(n ? numero(n.especialidades)+" " : "")+"especialidades, onde a sua confiança engana, nota estimada e o que revisar hoje."],
   ];
+  const numeros = n && n.reais ? [
+    [numero(n.reais), "questões de provas reais"],
+    [String(n.instituicoes || ""), "instituições"],
+    [n.anoDe ? n.anoDe+"–"+n.anoAte : "", "anos de prova"],
+  ].filter(([v]) => v) : [];
   return `
-  <div class="container">
+  <div class="container lp">
     <nav class="public-nav">
       <div class="brand"><span class="mark">E</span>${CONFIG.nomePlataforma}</div>
       <div class="flex gap-1">
@@ -55,47 +119,88 @@ function renderLanding(n){
     </nav>
     <div class="hero">
       <div>
-        <span class="badge badge-accent">Projeto sem fins lucrativos</span>
-        <h1 class="mt-2">Feito por quem passou pela EPM, para quem está passando.</h1>
-        <p class="mt-2" style="font-size:var(--fs-base);color:var(--ink-2);max-width:48ch;line-height:1.55">O ${CONFIG.nomePlataforma} é uma plataforma de estudos gratuita para os alunos de medicina da Escola Paulista de Medicina (UNIFESP), administrada por alunos e ex-alunos — do primeiro bloco do curso até a prova de residência.</p>
+        <span class="badge badge-accent">Estudo para residência médica</span>
+        <h1 class="mt-2">Estudar bem não deveria depender de quanto você pode pagar.</h1>
+        <p class="mt-2 lp-lead">O ${CONFIG.nomePlataforma} reúne provas reais de residência, explicações que ensinam o porquê e um método de revisão que se ajusta a você — do internato ao dia da prova.</p>
         <div class="flex gap-1 mt-3 quebra">
           <button class="btn btn-primary" onclick="navigate('cadastro')">Solicitar cadastro</button>
-          <button class="btn btn-secondary" onclick="navigate('login')">Já tenho conta</button>
+          <button class="btn btn-secondary" onclick="aposBancoPronto(() => fazerLoginDemo('aluno'))">Ver por dentro</button>
         </div>
-        <p class="text-xs muted mt-2">O acesso é liberado depois que alguém da equipe confere o cadastro.</p>
+        <p class="text-xs muted mt-2">O acesso é liberado depois que alguém da equipe confere o cadastro. Já tem conta? <a href="#" onclick="navigate('login');return false">Entrar</a>.</p>
+        ${numeros.length ? `<div class="lp-numeros">${numeros.map(([v,r])=>`<div><strong>${escapeHtml(v)}</strong><span>${escapeHtml(r)}</span></div>`).join("")}</div>` : ""}
       </div>
       <div class="hero-card">
-        <div class="card-title" style="margin-bottom:.6rem">Seja bem-vindo(a)</div>
-        <p class="text-sm" style="line-height:1.65">Montamos o ${CONFIG.nomePlataforma} com o material que gostaríamos de ter tido: as provas da nossa escola, organizadas no ritmo dos nossos blocos, com explicação de verdade. <strong>Espero que isso os ajude.</strong></p>
-        <p class="text-sm mt-2" style="line-height:1.65">Isto aqui é uma <strong>comunidade</strong>, não um produto. Ninguém é pago e nada é vendido — e a sobrevivência do ${CONFIG.nomePlataforma} depende da ajuda de quem usa: enviar uma questão, corrigir um erro, responder a dúvida de um colega, contribuir com os custos do site.</p>
-        <p class="text-xs muted mt-2">— Alunos e ex-alunos da EPM que mantêm o ${CONFIG.nomePlataforma}</p>
+        <div class="card-title" style="margin-bottom:.6rem">Por que o ${CONFIG.nomePlataforma} existe</div>
+        <p class="text-sm" style="line-height:1.65">A preparação para a residência virou um mercado — e um mercado caro, cobrado justamente de quem ainda nem começou a ganhar. Muita gente boa estuda com menos porque não pode pagar o pacote completo.</p>
+        <p class="text-sm mt-2" style="line-height:1.65">Aqui a ideia é outra: o essencial aberto a todos, um preço que caiba no bolso de estudante para o resto, e bolsa para quem precisa. <strong>Conhecimento médico rende mais quando circula.</strong></p>
       </div>
     </div>
-    <div class="card-title">O que você encontra aqui</div>
-    <div class="grid grid-3 mt-1">
-      ${capacidades.map(([icon,titulo,desc])=>`
-        <div class="card-flat">
-          <div class="flex items-center gap-1 peso-700">${iconeSvg(icon)} ${escapeHtml(titulo)}</div>
-          <div class="text-sm muted mt-1">${escapeHtml(desc)}</div>
-        </div>`).join("")}
-    </div>
-    <div class="card mt-3">
-      <div class="card-title">${iconeSvg("users")} Como ajudar a comunidade</div>
-      <div class="grid grid-2 mt-1 text-sm">
-        <div>${iconeSvg("upload")} <strong>Envie questões</strong> — de prova, de aula, de lista. Dentro da plataforma, em "Enviar Questões".</div>
-        <div>${iconeSvg("flag")} <strong>Sinalize o que está errado</strong> — um gabarito desatualizado ou um erro de digitação, na própria questão.</div>
-        <div>${iconeSvg("message")} <strong>Responda dúvidas</strong> — residentes e alunos dos anos acima respondem a fila de dúvidas dos mais novos.</div>
-        <div>${iconeSvg("star")} <strong>Apoie os custos</strong> — quem contribui entra no Livro de Ouro, na tela inicial de todo mundo.</div>
+
+    <section class="lp-secao lp-duas">
+      <div>
+        <div class="lp-sobre">Aprender para não esquecer</div>
+        <h2 class="lp-titulo">Ensinar medicina, não só treinar prova</h2>
+        <p class="lp-texto">Decorar a letra certa não forma médico. Cada explicação começa pelas pistas do enunciado e vai até o mecanismo da doença, para que você entenda <em>por que</em> a resposta é aquela — e consiga reconhecer o mesmo raciocínio numa questão que nunca viu.</p>
+        <p class="lp-texto">E entender não basta: <strong>a matéria do quinto ano pode estar esquecida no sexto.</strong> A memória cai rápido quando o assunto não volta. Por isso o ${CONFIG.nomePlataforma} traz de volta cada questão e cada cartão pouco antes de você esquecê-los — e o que você errou volta mais cedo. Revisar pouco e sempre vale mais do que reler tudo na véspera.</p>
       </div>
-    </div>
-    <div class="card-flat mt-3">
-      <div class="text-sm" style="font-weight:600;margin-bottom:.5rem">Quer ver antes de se cadastrar?</div>
-      <div class="flex gap-1 quebra">
-        <button class="pill" onclick="aposBancoPronto(() => fazerLoginDemo('aluno'))">${iconeSvg("user")} Ver como aluno</button>
+      <div class="lp-figura">${svgCurvaDoEsquecimento()}<div class="text-xs muted mt-1">Cada revisão (ponto) devolve a lembrança e faz a próxima queda ser menor.</div></div>
+    </section>
+
+    <section class="lp-secao">
+      <div class="lp-sobre">O que tem dentro</div>
+      <h2 class="lp-titulo">As principais ferramentas</h2>
+      <div class="grid grid-3 mt-2">
+        ${ferramentas.map(([icon,titulo,desc])=>`
+          <div class="lp-ferramenta">
+            <span class="lp-icone">${iconeSvg(icon)}</span>
+            <div class="peso-700 mt-1">${escapeHtml(titulo)}</div>
+            <div class="text-sm muted mt-1">${escapeHtml(desc)}</div>
+          </div>`).join("")}
       </div>
-      <div class="text-xs muted mt-2">Uma conta de teste, sem memória: nada do que você fizer nela é guardado.</div>
-    </div>
-    <footer class="site-footer">${CONFIG.nomePlataforma} — projeto sem fins lucrativos, mantido por alunos e ex-alunos da Escola Paulista de Medicina (UNIFESP).</footer>
+    </section>
+
+    <section class="lp-secao lp-faixa">
+      <div class="lp-sobre">Acesso para quem não pode pagar</div>
+      <h2 class="lp-titulo">Ninguém fica de fora por falta de dinheiro</h2>
+      <div class="grid grid-2 mt-2">
+        <div class="lp-bolsa"><strong>1 a cada 5</strong><p>Para cada cinco cadastros pagos, uma bolsa de acesso completo é concedida a quem pedir e precisar, sujeita a avaliação.</p></div>
+        <div class="lp-bolsa"><strong>10 faculdades</strong><p>No lançamento, todos os alunos que ingressaram por cota de renda em 10 faculdades públicas de medicina recebem acesso completo, sem custo.</p></div>
+      </div>
+    </section>
+
+    <section class="lp-secao lp-duas">
+      <div>
+        <div class="lp-sobre">Experimente</div>
+        <h2 class="lp-titulo">Uma questão de exemplo</h2>
+        <p class="lp-texto">É assim que cada questão funciona: você escolhe, vê se acertou e lê o porquê — inclusive o que torna as outras alternativas erradas.</p>
+      </div>
+      ${htmlQuestaoDeExemplo()}
+    </section>
+
+    <section class="lp-secao">
+      <div class="lp-sobre">Transparência</div>
+      <h2 class="lp-titulo">Inteligência artificial a serviço do acesso</h2>
+      <p class="lp-texto">A inteligência artificial abriu um universo novo: ler uma diretriz de cem páginas, cruzar com os artigos que a sustentam e transformar tudo numa explicação clara deixou de ser trabalho de semanas. Isso muda quem pode ter acesso a material de qualidade — e é essa porta que o ${CONFIG.nomePlataforma} quer manter aberta.</p>
+      <p class="lp-texto">Por isso dizemos às claras: as explicações são escritas <strong>com apoio de inteligência artificial</strong> e conferidas pela equipe contra a fonte primária — diretrizes, protocolos do Ministério da Saúde e artigos. Cada uma mostra a referência e o mês em que foi escrita, para você saber quando uma diretriz mudou depois. Achou um erro? Sinalize na própria questão: ela entra na fila de revisão e a correção chega a todo mundo.</p>
+    </section>
+
+    <section class="lp-secao">
+      <div class="lp-sobre">Dúvidas</div>
+      <h2 class="lp-titulo">Perguntas frequentes</h2>
+      <div class="lp-perguntas mt-2">
+        ${PERGUNTAS_DA_LANDING.map(([pergunta,resposta])=>`<details><summary>${escapeHtml(pergunta)}</summary><p>${escapeHtml(resposta)}</p></details>`).join("")}
+      </div>
+    </section>
+
+    <section class="lp-final">
+      <h2 class="lp-titulo">Comece hoje. O seu eu do sexto ano agradece.</h2>
+      <div class="flex gap-1 mt-2 quebra" style="justify-content:center">
+        <button class="btn btn-primary" onclick="navigate('cadastro')">Solicitar cadastro</button>
+        <button class="btn btn-secondary" onclick="aposBancoPronto(() => fazerLoginDemo('aluno'))">${iconeSvg("user")} Ver como aluno</button>
+      </div>
+      <div class="text-xs muted mt-2">A conta de teste não tem memória: nada do que você fizer nela é guardado.</div>
+    </section>
+    <footer class="site-footer">${CONFIG.nomePlataforma} — estudo para residência médica, feito para circular.</footer>
   </div>`;
 }
 
@@ -135,7 +240,7 @@ function renderBoasVindas(){
   <div class="auth-wrap">
     <div class="auth-card" style="max-width:560px">
       <h2>Bem-vindo(a), ${escapeHtml((u.nome||"").split(" ")[0])}!</h2>
-      <p class="text-sm mt-2" style="line-height:1.6">O ${CONFIG.nomePlataforma} é um projeto sem fins lucrativos, feito por alunos e ex-alunos da Escola Paulista de Medicina para quem está no curso. Esperamos que ele te ajude — e, quando puder, ajude de volta: uma questão enviada, um erro sinalizado ou uma dúvida respondida mantêm a comunidade viva.</p>
+      <p class="text-sm mt-2" style="line-height:1.6">Esperamos que o ${CONFIG.nomePlataforma} te ajude — e, quando puder, ajude de volta: um erro sinalizado ou uma dúvida respondida melhoram a plataforma para todo mundo.</p>
       <p class="text-sm muted mt-2">Três perguntas rápidas, para a sua sessão do dia já nascer certa:</p>
 
       <div class="field mt-2"><label class="label">1. Em que ano do curso você está?</label>
