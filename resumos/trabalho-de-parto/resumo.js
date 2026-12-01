@@ -33,21 +33,17 @@
 Veja também: **Pré-natal** (idade gestacional e vitalidade), **Sangramentos na gestação** (descolamento, rotura uterina, hemorragia pós-parto e atonia), **Puerpério**, **Parto pré-termo e rotura de membranas** (dono da tocólise e da rotura), **Reanimação neonatal**.`,
       fragmentos: [
         { id: "mec-estatica", titulo: "Situação, apresentação, variedade e deflexões",
-          figuras: [{ arquivo: "figuras/deflexoes.svg", legenda: "Esquema autoral: graus de deflexão da cabeça, ponto de referência e diâmetro que se apresenta." }],
+          figuras: [{ arquivo: "figuras/variedades.svg", legenda: "Esquema autoral: as oito variedades da apresentação cefálica fletida no relógio da pelve, o ponto de referência de cada apresentação e a rotação interna até occipito-púbica." },
+                    { arquivo: "figuras/deflexoes.svg", legenda: "Esquema autoral: graus de deflexão da cabeça, ponto de referência e diâmetro que se apresenta." }],
           questoes: ["q-amrigs2020-045","q-iamspe2025-052","q-iamspe2026-057","q-scmsp2021-077","q-scmsp2023-075","q-usp2023-039","q-usp2025-020","q-unifesp2026-054","q-sessp2025-077","q-famerp2023-043","q-einstein2026-052","q-sirio2023-064","q-udisc20262-083","q-famema2023-052"],
           casos: ["q-usp2025-020","q-iamspe2026-057"],
           prosa: `A palpação (manobras de Leopold) acha o dorso e o polo que ocupa a pelve; o foco de ausculta fica do lado do dorso, abaixo do umbigo na cefálica e acima na pélvica. [[No toque, a fontanela menor (lambda, triangular) indica o occipício; a maior (bregma, losangular) fica do lado oposto: lambda à direita e posterior é occipito-direita-posterior.|q-unifesp2026-054,q-sirio2023-064,q-udisc20262-083]] [[Útero com fundo baixo para a idade, polo cefálico num flanco e nada na pelve sugerem situação transversa: o ponto de referência é o acrômio e, a termo, o parto é cesárea.|q-famerp2023-043]] [[Na pélvica, o polo volumoso e mole na pelve é a nádega; sem pés palpáveis, a pélvica é incompleta (modo de nádegas).|q-einstein2026-052]]`,
-          texto: `- Na nomenclatura OET, o **T** indica a **variedade de posição** (transversa). {q-amrigs2020-045}
-- Foco de ausculta no quadrante **inferior esquerdo**: **cefálico, dorso à esquerda**. {q-usp2025-020}
-- Fontanela maior à esquerda junto à sínfise e menor à direita posterior: **ODP**. {q-unifesp2026-054}
-- ODT: lambda às **9 h** no relógio da pelve. {q-sirio2023-064}
-- Lambda voltado para a sínfise, sutura sagital no diâmetro anteroposterior: **occipito-púbica**, rotação interna já feita. {q-udisc20262-083}
-- Defletida de 1º grau: referência **bregma**, linha de orientação **sagitometópica**. {q-scmsp2021-077,q-scmsp2023-075,q-sessp2025-077}
-- Defletida de 2º grau (fronte): referência **glabela/raiz do nariz**; a termo, **cesárea**. {q-iamspe2025-052,q-usp2023-039}
-- Variedade pela figura: **sacro direita posterior**. {q-iamspe2026-057}
-- Situação transversa: referência **acrômio**, conduta **cesárea**. {q-famerp2023-043}
-- Polo mole na pelve sem pés: **pélvica incompleta**. {q-einstein2026-052}
-- Ponto mais baixo abaixo das espinhas (+1): apresentação **insinuada**. {q-famema2023-052}` },
+          texto: `- **Como ler o nome:** 1ª letra = ponto de referência da apresentação (O, B, N, M, S, A); 2ª = lado materno (E/D); 3ª = anterior, transversa ou posterior. OET: o **T** é a variedade (transversa). {q-amrigs2020-045}
+- **Como achar no toque:** localize o **lambda** (fontanela menor, triangular) no relógio da pelve — sínfise às 12 h, sacro às 6 h, direita materna às 9 h, esquerda às 3 h; o bregma (losangular) fica no lado oposto. Lambda às 9 h = **ODT**; bregma à esquerda junto à sínfise e lambda à direita posterior = **ODP**; lambda na sínfise = **OP**, rotação já feita. {q-sirio2023-064,q-unifesp2026-054,q-udisc20262-083}
+- **Pela palpação:** o foco de ausculta fica do lado do dorso, abaixo do umbigo na cefálica — quadrante inferior esquerdo = **cefálica, dorso à esquerda**. {q-usp2025-020}
+- **Defletidas mudam a letra e a linha de orientação:** 1º grau, **bregma** (sutura sagitometópica); 2º grau, **glabela/naso**, e a termo é **cesárea**. {q-scmsp2021-077,q-scmsp2023-075,q-sessp2025-077,q-iamspe2025-052,q-usp2023-039}
+- **Pélvica e córmica:** referência **sacro** (figura com sacro à direita e atrás = **SDP**; polo mole sem pés = pélvica incompleta) e **acrômio** (situação transversa: cesárea). {q-iamspe2026-057,q-einstein2026-052,q-famerp2023-043}
+- Altura (DeLee): ponto mais baixo em **+1**, abaixo das espinhas = **insinuada**. {q-famema2023-052}` },
         { id: "mec-bacia", titulo: "Bacia, estreitos e planos de DeLee",
           questoes: ["q-scmsp2023-076","q-usp2022-098","q-usp2025-011","q-einstein2025-047","q-sessp2025-075","q-sirio2025-066"],
           casos: ["q-scmsp2023-076"],
@@ -86,7 +82,6 @@ Veja também: **Pré-natal** (idade gestacional e vitalidade), **Sangramentos na
           texto: `- 2 cm, contrações irregulares: **fase latente**; cardiotocografia e reavaliação em **1–2 h**. {q-fmabc2024-071,q-fmabc2024-072,q-uspsp1-087}
 - 3 cm, plano −2, feto bem: **alta** com medidas não farmacológicas e sinais de alerta. {q-tp20252-055}
 - 4 cm sem mudança em 4 h: **fase latente prolongada**, aguardar. {q-amrigs2025-051}
-- Trabalho de parto estabelecido: dilatação de **4 a 6 cm** com contrações regulares (OMS: **5 cm**). {q-einstein2021-037}
 - 5 cm com contrações regulares: **internar e abrir o partograma**. {q-sirio2023-063,q-fmabc2026-061,q-uspsp2-045}
 - Feto bem na admissão: **ausculta intermitente**. {q-iamspe2026-052}
 - Pré-termo com contrações fracas e colo que não muda: **alta** com orientação. {q-usp2023-038,q-unifesp2022-035}` },
@@ -141,7 +136,7 @@ Veja também: **Pré-natal** (idade gestacional e vitalidade), **Sangramentos na
 [[A distocia funcional é do motor: contrações poucas, fracas ou incoordenadas; corrige-se com amniotomia, ocitocina e analgesia.|q-famerp2022-046,q-famema2022-045,q-amrigs2023-060]] [[A distocia mecânica é do canal ou do feto: com contrações eficazes, a cabeça não desce, forma bossa e cavalga suturas; a ocitocina não resolve, e insistir leva à rotura uterina.|q-adap24-075,q-unifesp2024-059,q-famema2022-044]]`,
       fragmentos: [
         { id: "par-leitura", titulo: "Ler o partograma",
-          figuras: [{ arquivo: "figuras/partograma.svg", legenda: "Esquema autoral: linhas de alerta e de ação e o desenho de cada distocia." }],
+          figuras: [{ arquivo: "figuras/partograma.svg", legenda: "Esquema autoral: a folha do partograma (dilatação ▲ e altura ○ no mesmo quadriculado, linhas de alerta e de ação, registros de BCF, contrações, líquido e ocitocina) e o desenho de cada distocia." }],
           questoes: ["q-fmabc2023-068","q-sirio2021-080","q-uspsp1-093","q-unicampdis2022-048","q-usprp2021-056"],
           casos: ["q-sirio2021-080","q-usprp2021-056"],
           prosa: `[[A dilatação que segue à esquerda da linha de alerta, com descida progressiva, é trabalho de parto eutócico; o que muda a conduta, mesmo assim, é a vitalidade fetal.|q-sirio2021-080,q-unicampdis2022-048,q-usprp2021-056,q-uspsp1-093]]`,
@@ -161,8 +156,7 @@ Veja também: **Pré-natal** (idade gestacional e vitalidade), **Sangramentos na
 - Distocia de dilatação: **analgesia** e ocitocina se preciso. {q-fmabc2023-069,q-uspsp1-088}
 - Ocitocina: encurta, **não decide a via**. {q-famerp2022-043}
 - Amniotomia: perfurar às **12 horas**. {q-famema2023-051}
-- Incoordenação e inversão do gradiente: **decúbito lateral, ocitocina/amniotomia, analgesia e sedação**. {q-amrigs2023-060}
-- Partograma da banca: "desproporção relativa" corrigida com **ocitocina**. {q-famerp2023-044}` },
+- Incoordenação e inversão do gradiente: **decúbito lateral, ocitocina/amniotomia, analgesia e sedação**. {q-amrigs2023-060}` },
         { id: "par-descida", titulo: "Distocias da descida e parto precipitado",
           questoes: ["q-iamspe2025-056","q-tp20202-092","q-tp20222-083","q-famema2022-044","q-famerp2026-032","q-fmabc2021-056","q-famerp2024-035","q-unicampdis2023-040","q-unesp2024-024","q-amrigs2021-043"],
           casos: ["q-tp20202-092"],
@@ -228,8 +222,7 @@ Traçado suspeito (categoria II) pede ressuscitação intrauterina: decúbito la
 - Primeira manobra: **McRoberts com pressão suprapúbica**. {q-adap22-034,q-usp2022-096,q-simepm89-028,q-sirio2025-077}
 - McRoberts e suprapúbica falharam: **braço posterior**. {q-einstein2027-051}
 - Woods: rotação do **ombro posterior**. {q-fmabc2026-065}
-- Manobras aceitas: McRoberts, Rubin, Jacquemier, **Gaskin**. {q-fmabc2024-074}
-- Opção imediata citada pela banca: **quatro apoios**. {q-famerp2022-044}` },
+- Manobras aceitas: McRoberts, Rubin, Jacquemier, **Gaskin**. {q-fmabc2024-074}` },
         { id: "ope-pelvica", titulo: "Apresentação pélvica e córmica",
           questoes: ["q-amrigs2020-046","q-sessp2022-073","q-sessp2022-074","q-sessp2025-080","q-fmabc2025-079","q-usprp2025-046","q-uspsp2-046","q-sirio2025-067","q-didepm-053","q-sirio2024-066"],
           prosa: `[[Na pélvica, o polo mais volumoso (a cabeça) sai por último, sem tempo de moldar; por isso a mortalidade perinatal é maior e, em primigesta, feto grande ou prematuro extremo, indica-se cesárea.|q-amrigs2020-046,q-usprp2025-046,q-uspsp2-046]] [[A versão cefálica externa, a partir de 37 semanas, dá certo em cerca de dois terços e reduz cesárea; se falha, cesárea eletiva com 39 semanas.|q-sessp2022-074,q-didepm-053]] [[No parto pélvico, Bracht desprende ombros e cabeça; a cabeça derradeira retida pede o fórcipe de Piper.|q-sessp2025-080,q-sessp2022-073,q-fmabc2025-079]] [[Braço prolapsado com dilatação avançada é apresentação córmica: cesárea.|q-sirio2025-067]] [[A incisão uterina segmentar transversa é a padrão, mesmo em cesárea iterativa de feto pélvico.|q-sirio2024-066]]`,
@@ -299,8 +292,7 @@ Traçado suspeito (categoria II) pede ressuscitação intrauterina: decúbito la
           texto: `- Infecção urinária pelo estreptococo na gestação: **penicilina cristalina**, mesmo com cultura negativa. {q-unifesp2026-056}
 - Filho anterior com sepse por EGB: **profilaxia**. {q-uspsp1-092}
 - Pré-termo em trabalho de parto, cultura desconhecida: **profilaxia**. {q-usp2026-112,q-usprp2022-045,q-unesp2026-021}
-- Cultura colhida há **mais de 5 semanas**: perde validade; profilaxia. {q-usprp2026-078}
-- Bolsa rota a termo, cultura desconhecida: iniciar profilaxia se a rotura chegar a **18 h** (a banca: iniciar em 6 h). {q-unicamp2022-052}` },
+- Cultura colhida há **mais de 5 semanas**: perde validade; profilaxia. {q-usprp2026-078}` },
       ],
     },
     {

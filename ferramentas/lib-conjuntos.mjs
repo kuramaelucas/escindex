@@ -32,9 +32,14 @@ export function questaoServe(q){
 export function montarConjunto(r, porId, tamanho = TAMANHO_DO_CONJUNTO){
   const anoMax = Math.max(0, ...[...porId.values()].map(q => +q.ano || 0));
   const peso = q => Math.pow(DECAIMENTO, Math.max(0, anoMax - (+q.ano || anoMax)));
+  /* Questão do capítulo "armadilhas" (gabarito que contraria a diretriz atual) não entra no
+     conjunto: depois de ler, o aluno treina com questões que confirmam a regra, não com as que a
+     contradizem (pedido do administrador, 01/12/2026). Ela continua no resumo, à parte. */
+  const divergentes = new Set(r.doencas.filter(d => d.id === "armadilhas").flatMap(d => d.fragmentos.flatMap(f => f.questoes)));
   const frags = [];
   for(const d of r.doencas) for(const f of d.fragmentos){
-    const qs = [...new Set(f.questoes)].map(id => porId.get(id)).filter(questaoServe);
+    if(d.id === "armadilhas") continue;
+    const qs = [...new Set(f.questoes)].filter(id => !divergentes.has(id)).map(id => porId.get(id)).filter(questaoServe);
     frags.push({ id: `${d.id}/${f.id}`, qs, peso: qs.reduce((s, q) => s + peso(q), 0) });
   }
   const fragsDa = new Map();   // questão → fragmentos que ela cobre (pode cobrir mais de um)
