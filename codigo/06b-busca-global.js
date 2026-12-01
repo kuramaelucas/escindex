@@ -84,6 +84,29 @@ function buscaItensDeAssuntos(u, palavras){
     .slice(0, BUSCA_MAX_ASSUNTOS)
     .map(a => ({ tipo:"Assunto", icone:"book", titulo:a.nome, detalhe:"Escolher quantidade, instituições e anos (sugestão: 15 questões)", acao:() => abrirConjuntoRapido(a.id) }));
 }
+/* Conjuntos dos resumos: o mesmo grupo que o resumo usa (pode juntar mais de um
+   assunto, ex.: "Trabalho de parto" cobre parto, partograma, fórcipe…). Acha pelo
+   título do resumo ou pelo nome de qualquer assunto do grupo e começa o conjunto
+   planejado (iniciarQuestoesDoTema, 05g), na ordem do resumo. Os conjuntos e o
+   catálogo chegam sob demanda: enquanto não chegam, o grupo só não aparece
+   (abrirBuscaGlobal pede os dois e redesenha). */
+function buscaItensDeConjuntos(u, palavras){
+  const c = window.EscResumos && window.EscResumos.conjuntos, cat = catalogoDeResumos();
+  if(!buscaComoAluno(u) || !palavras.length || !c || !cat) return [];
+  const itens = [];
+  for(const r of cat){
+    const t = c[r.id];
+    if(!t || !t.ids || !t.ids.length) continue;
+    const nomes = (t.assuntos || []).map(nomeAssunto);
+    const alvo = buscaNormalizar(r.titulo + " " + nomes.join(" "));
+    if(!palavras.every(p => alvo.includes(p))) continue;
+    itens.push({ tipo:"Conjunto", icone:"clipboard", titulo:r.titulo,
+      detalhe:"Conjunto do resumo · " + t.ids.length + " " + plural(t.ids.length, "questão", "questões") + (nomes.length > 1 ? " · " + nomes.length + " assuntos: " + nomes.join(", ") : ""),
+      acao:() => iniciarQuestoesDoTema(r.id) });
+    if(itens.length >= BUSCA_MAX_ASSUNTOS) break;
+  }
+  return itens;
+}
 function buscaItensDeQuestoes(u, palavras){
   if(palavras.join("").length < BUSCA_MIN_LETRAS_QUESTAO) return [];
   const achadas = [];
@@ -101,7 +124,7 @@ function buscaResultados(termo){
   const u = usuarioAtual();
   if(!u) return [];
   const palavras = buscaPalavras(termo);
-  return buscaItensDeTelas(u, palavras).concat(buscaItensDeAssuntos(u, palavras), buscaItensDeQuestoes(u, palavras));
+  return buscaItensDeTelas(u, palavras).concat(buscaItensDeConjuntos(u, palavras), buscaItensDeAssuntos(u, palavras), buscaItensDeQuestoes(u, palavras));
 }
 
 function htmlItensDaBusca(termo){
@@ -110,7 +133,7 @@ function htmlItensDaBusca(termo){
   }
   let tipoAnterior = "";
   return _buscaItens.map((it, i) => {
-    const cab = it.tipo !== tipoAnterior ? `<div class="busca-grupo">${it.tipo === "Tela" ? "Telas" : it.tipo === "Assunto" ? "Assuntos" : "Questões"}</div>` : "";
+    const cab = it.tipo !== tipoAnterior ? `<div class="busca-grupo">${it.tipo === "Tela" ? "Telas" : it.tipo === "Assunto" ? "Assuntos" : it.tipo === "Conjunto" ? "Conjuntos dos resumos" : "Questões"}</div>` : "";
     tipoAnterior = it.tipo;
     return cab + `<button class="busca-item ${i===_buscaSel?"sel":""}" role="option" aria-selected="${i===_buscaSel}" data-i="${i}" onclick="buscaEscolher(${i})" onmousemove="buscaDestacar(${i}, true)">
       ${iconeSvg(it.icone)}<span class="busca-item-texto"><span class="busca-item-titulo">${escapeHtml(it.titulo)}</span>${it.detalhe ? `<span class="busca-item-detalhe">${escapeHtml(it.detalhe)}</span>` : ""}</span>
@@ -154,13 +177,18 @@ function abrirBuscaGlobal(){
   if(state.route === "simulado-ativo" && state.sessaoAtual && !state.sessaoAtual.finalizado) return;
   abrirModal(`
     <div class="busca-global">
-      <div class="busca-campo">${iconeSvg("search")}<input class="input" id="buscaGlobalCampo" type="search" autocomplete="off" aria-label="Buscar telas, assuntos e questões" placeholder="${buscaComoAluno(u) ? "Ir para uma tela, um assunto ou achar uma questão…" : "Ir para uma tela ou achar uma questão…"}" oninput="buscaDesenhar()" onkeydown="buscaTeclado(event)"></div>
+      <div class="busca-campo">${iconeSvg("search")}<input class="input" id="buscaGlobalCampo" type="search" autocomplete="off" aria-label="Buscar telas, assuntos e questões" placeholder="${buscaComoAluno(u) ? "Ir para uma tela, um assunto, um conjunto de resumo ou achar uma questão…" : "Ir para uma tela ou achar uma questão…"}" oninput="buscaDesenhar()" onkeydown="buscaTeclado(event)"></div>
       <div class="busca-lista" id="buscaGlobalLista" role="listbox" aria-label="Resultados"></div>
       <div class="busca-rodape text-xs muted">↑ ↓ para escolher · Enter para abrir · Esc para fechar</div>
     </div>`);
   buscaDesenhar();
   document.getElementById("buscaGlobalCampo").focus();
   // o começo dos enunciados chega e a busca refaz o que a pessoa já digitou
+  const redesenhar = ok => { if(ok && document.getElementById("buscaGlobalCampo")) buscaDesenhar(); };
+  if(buscaComoAluno(u)){
+    if(!(window.EscResumos && window.EscResumos.conjuntos)) _carregarScriptDeResumo("conjuntos-por-tema").then(redesenhar);
+    if(!catalogoDeResumos()) _carregarScriptDeResumo("catalogo").then(redesenhar);
+  }
   if(!indiceDeBuscaCarregado()) carregarIndiceDeBusca().then(() => { if(document.getElementById("buscaGlobalCampo")) buscaDesenhar(); });
 }
 function htmlBotaoBusca(){

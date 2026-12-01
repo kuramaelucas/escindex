@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 425" font-family="Arial, sans-serif" font-size="14">
+<rect width="760" height="425" fill="#fff"/>
+<text x="380" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Variedade de posição: onde está o ponto de referência na pelve materna</text>
+<text x="190" y="52" text-anchor="middle" fill="#555">Pelve vista de quem faz o toque (períneo)</text>
+<circle cx="190" cy="215" r="120" fill="#f3f6fa" stroke="#4a6fa5" stroke-width="2"/>
+<line x1="70" y1="215" x2="310" y2="215" stroke="#c8d3e2" stroke-dasharray="4 4"/><line x1="190" y1="95" x2="190" y2="335" stroke="#c8d3e2" stroke-dasharray="4 4"/>
+<rect x="162" y="87" width="56" height="10" rx="3" fill="#4a6fa5"/><text x="232" y="83" fill="#555" font-size="12">sínfise (anterior, 12 h)</text>
+<text x="190" y="385" text-anchor="middle" fill="#555" font-size="12">sacro (posterior, 6 h)</text>
+<text x="4" y="250" fill="#555" font-size="12">direita</text><text x="4" y="265" fill="#555" font-size="12">materna (9 h)</text>
+<text x="322" y="250" fill="#555" font-size="12">esquerda</text><text x="322" y="265" fill="#555" font-size="12">materna (3 h)</text>
+<ellipse cx="190" cy="215" rx="62" ry="48" transform="rotate(-45 190 215)" fill="#fbe9d7" stroke="#8a6d4b" stroke-width="1.5"/>
+<line x1="224" y1="181" x2="156" y2="249" stroke="#8a6d4b" stroke-width="2"/>
+<polygon points="224,181 220,197 208,185" fill="#8a6d4b"/>
+<polygon points="156,249 156,236 169,236 169,249" fill="none" stroke="#8a6d4b" stroke-width="1.5"/>
+<circle cx="190" cy="95" r="6" fill="#b5533c"/><text x="190" y="70" text-anchor="middle" font-weight="bold" fill="#222">OP</text><circle cx="275" cy="130" r="6" fill="#b5533c"/><text x="296" y="114" text-anchor="middle" font-weight="bold" fill="#222">OEA</text><circle cx="310" cy="215" r="6" fill="#4a6fa5"/><text x="340" y="220" text-anchor="middle" font-weight="bold" fill="#222">OET</text><circle cx="275" cy="300" r="6" fill="#4a6fa5"/><text x="296" y="326" text-anchor="middle" font-weight="bold" fill="#222">OEP</text><circle cx="190" cy="335" r="6" fill="#4a6fa5"/><text x="190" y="370" text-anchor="middle" font-weight="bold" fill="#222">OS</text><circle cx="105" cy="300" r="6" fill="#4a6fa5"/><text x="84" y="326" text-anchor="middle" font-weight="bold" fill="#222">ODP</text><circle cx="70" cy="215" r="6" fill="#4a6fa5"/><text x="40" y="220" text-anchor="middle" font-weight="bold" fill="#222">ODT</text><circle cx="105" cy="130" r="6" fill="#b5533c"/><text x="84" y="114" text-anchor="middle" font-weight="bold" fill="#222">ODA</text>
+<text x="190" y="405" text-anchor="middle" fill="#8a6d4b" font-size="12">exemplo: OEA (lambda ▲ à esquerda e anterior; bregma ◇ oposto)</text>
+<g fill="#222">
+<text x="420" y="70" font-weight="bold">1. Ponto de referência (1ª letra)</text>
+<text x="420" y="94">Cefálica fletida → <tspan font-weight="bold">O</tspan> occipício (lambda)</text>
+<text x="420" y="114">Defletida 1º grau → <tspan font-weight="bold">B</tspan> bregma</text>
+<text x="420" y="134">Defletida 2º grau → <tspan font-weight="bold">N</tspan> naso (glabela)</text>
+<text x="420" y="154">Defletida 3º grau → <tspan font-weight="bold">M</tspan> mento</text>
+<text x="420" y="174">Pélvica → <tspan font-weight="bold">S</tspan> sacro · Córmica → <tspan font-weight="bold">A</tspan> acrômio</text>
+<text x="420" y="210" font-weight="bold">2. Lado materno: E ou D</text>
+<text x="420" y="246" font-weight="bold">3. Altura na pelve: A, T ou P</text>
+<text x="420" y="268">anterior (perto da sínfise), transversa,</text>
+<text x="420" y="286">posterior (perto do sacro)</text>
+<text x="420" y="322" font-weight="bold">Rotação interna até OP</text>
+<text x="420" y="344">anteriores 45° · transversas 90°</text>
+<text x="420" y="364">posteriores 135° · OS 180°</text>
+</g>
+</svg>

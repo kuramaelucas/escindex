@@ -26,6 +26,11 @@ const CONFIG = {
   nomePlataforma: "Esc",
   subtitulo: "Preparação para Residência Médica",
   bancaFoco: "UNIFESP-EPM",
+  /* Provas que a pessoa pode escolher no cartão "O que mais cai na prova ×
+     onde você erra" (Meu Desempenho). A primeira é a bancaFoco; as outras
+     só trocam a conta daquele cartão (e do botão de praticar dele) — a
+     sessão recomendada continua pesando pela bancaFoco. */
+  bancasDeReferencia: ["UNIFESP-EPM", "USP-SP (FMUSP)"],
   /* "O que mais cai" e "Se a prova fosse hoje" (seção 4, O QUE MAIS CAI NA
      PROVA). Tudo calculado a partir das provas reais da bancaFoco que
      estão no banco. */

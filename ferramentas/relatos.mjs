@@ -3,6 +3,7 @@
    registrado o que foi feito, para uma pessoa conferir depois
    ==========================================================================
      npm run relatos -- relatos-2026-10-16.json              as questões relatadas, da mais citada para a menos
+     npm run relatos -- relatos-2026-10-16.json --meus       só o que VOCÊ (quem baixou) pediu; --outros = o resto
      npm run relatos -- relatos-2026-10-16.json q-adap25-038 os relatos dessa questão + a questão inteira
      npm run relatos -- registrar q-adap25-038 --relatos sin_x,com_y --acao "Explicação: escore nomeado e somado item a item"
                                                               grava a linha em docs/REGISTRO-DE-RELATOS.md
@@ -40,7 +41,8 @@ export function lerRelatos(arquivo){
 }
 export function agruparPorQuestao(relatos){
   const por = new Map();
-  relatos.forEach(r => { if(!por.has(r.questaoId)) por.set(r.questaoId, []); por.get(r.questaoId).push(r); });
+  /* feedback sem questão agrupa pelo resumo (ou em "feedback geral") */
+  relatos.forEach(r => { const k = r.questaoId || (r.resumoId ? "resumo:" + r.resumoId : "feedback geral"); if(!por.has(k)) por.set(k, []); por.get(k).push(r); });
   return [...por.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 }
 
@@ -100,15 +102,21 @@ function imprimirQuestao(q){
   console.log(`gabarito: ${q.gabarito || "(anulada)"}\nexplicação: ${q.explicacaoGeral}`);
   if(q.referencias) console.log("referências: " + q.referencias);
 }
-function listar(arquivo, c){
-  const j = lerRelatos(arquivo), grupos = agruparPorQuestao(j.relatos);
+const quem = r => r.meu ? "VOCÊ" : (r.papelAutor || "?");
+function listar(arquivo, c, filtro){
+  const j = lerRelatos(arquivo);
+  if(filtro === "meus") j.relatos = j.relatos.filter(r => r.meu);
+  if(filtro === "outros") j.relatos = j.relatos.filter(r => !r.meu);
+  const grupos = agruparPorQuestao(j.relatos);
+  const meus = j.relatos.filter(r => r.meu).length;
+  if(!filtro) console.log(`${meus} seu(s) · ${j.relatos.length - meus} de outras pessoas (filtre com --meus ou --outros)`);
   const jaRegistradas = new Set(linhasDoRegistro().map(l => l.split("|")[2].trim()));
   console.log(`${j.relatos.length} relato(s) em ${grupos.length} questão(ões) — gerado em ${j.geradoEm}\n`);
   for(const [id, rs] of grupos){
     const q = c.D.questoes.find(x => x.id === id);
-    const onde = q ? `${q.banca} ${q.ano}${q.numeroNaProva ? " nº " + q.numeroNaProva : ""}` : "(não está em dados/: questão enviada pela plataforma)";
+    const onde = q ? `${q.banca} ${q.ano}${q.numeroNaProva ? " nº " + q.numeroNaProva : ""}` : !/^q-/.test(id) ? "(feedback: resumos/ ou plataforma)" : "(não está em dados/: questão enviada pela plataforma)";
     console.log(`${id}  ${onde}  [${rs.length} relato(s)]${jaRegistradas.has(id) ? "  ✓ já tem registro" : ""}`);
-    rs.forEach(r => console.log(`   - ${r.tipo} ${r.id} (${r.data}): ${String(r.texto || "(sem texto)").replace(/\s+/g, " ").slice(0, 200)}`));
+    rs.forEach(r => console.log(`   - [${quem(r)}] ${r.tipo} ${r.id} (${r.data}): ${String(r.texto || "(sem texto)").replace(/\s+/g, " ").slice(0, 200)}`));
     if(q) console.log(`   ver tudo: npm run relatos -- ${path.basename(arquivo)} ${id}`);
   }
 }
@@ -144,12 +152,12 @@ if(process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.ar
     else if(cmd === "registrar") registrar(args, carregar());
     else if(cmd){
       const c = carregar();
-      if(args[1]){
+      if(args[1] && !args[1].startsWith("--")){
         const j = lerRelatos(cmd), rs = j.relatos.filter(r => r.questaoId === args[1]);
         const q = c.D.questoes.find(x => x.id === args[1]);
-        console.log(`${rs.length} relato(s):`); rs.forEach(r => console.log(`- ${r.tipo} ${r.id} (${r.data}, ${r.papelAutor || "?"}): ${r.texto || "(sem texto)"}`));
+        console.log(`${rs.length} relato(s):`); rs.forEach(r => console.log(`- ${r.tipo} ${r.id} (${r.data}, ${quem(r)}): ${r.texto || "(sem texto)"}`));
         console.log(""); if(q) imprimirQuestao(q); else console.log("(a questão não está em dados/: foi enviada pela plataforma)");
-      } else listar(cmd, c);
+      } else listar(cmd, c, args.includes("--meus") ? "meus" : args.includes("--outros") ? "outros" : "");
     } else console.log("uso: npm run relatos -- <arquivo.json> [id da questão] | registrar | pendentes | conferir (cabeçalho do arquivo ferramentas/relatos.mjs)");
   }catch(e){ console.error("Erro: " + e.message); process.exit(1); }
 }
