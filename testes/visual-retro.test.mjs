@@ -8,10 +8,31 @@ let navegador, semNuvem;
 before(async () => { navegador = await chromium.launch(); semNuvem = await subirServidor({ semNuvem: true }); });
 after(async () => { await navegador?.close(); await semNuvem?.fechar(); });
 
+// controle de mentira: o retrô só existe com um controle conectado
+const COM_CONTROLE = () => { window.__pads = [{ id: "Xbox Controller", index: 0, connected: true, buttons: [], axes: [] }]; navigator.getGamepads = () => window.__pads; };
+
+test("visual retrô: sem controle não aparece no menu nem no Perfil e não liga", async () => {
+  const contexto = await navegador.newContext({ serviceWorkers: "block" });
+  try{
+    const pagina = await contexto.newPage();
+    await pagina.addInitScript(() => { try{ localStorage.setItem("esc_visual_retro", "1"); }catch(e){} });
+    await pagina.goto(semNuvem.url + "index.html");
+    await pagina.waitForFunction(() => typeof db !== "undefined" && db && typeof render === "function");
+    const r = await pagina.evaluate(() => {
+      fazerLoginDemo("aluno"); fecharModal();
+      const menu = Array.from(document.querySelectorAll(".sidebar .nav-item")).some(n => /Visual (retrô|normal)/.test(n.textContent));
+      navigate("perfil");
+      return { menu, perfil: /Usar o visual retrô/.test(document.body.textContent), ligado: document.documentElement.getAttribute("data-retro") };
+    });
+    assert.equal(r.menu, false); assert.equal(r.perfil, false); assert.equal(r.ligado, null);
+  } finally { await contexto.close(); }
+});
+
 test("visual retrô: liga pelo menu, golpe ao responder, questão na fonte normal e desliga pelo menu", async () => {
   const contexto = await navegador.newContext({ serviceWorkers: "block" });
   try{
     const pagina = await contexto.newPage();
+    await pagina.addInitScript(COM_CONTROLE);
     await pagina.goto(semNuvem.url + "index.html");
     await pagina.waitForFunction(() => typeof db !== "undefined" && db && typeof render === "function");
     const r = await pagina.evaluate(() => {
@@ -28,7 +49,9 @@ test("visual retrô: liga pelo menu, golpe ao responder, questão na fonte norma
       const fonteEnunciado = getComputedStyle(document.querySelector(".qcard-enunciado")).fontFamily;
       const fonteTitulo = getComputedStyle(document.querySelector(".topbar-title")).fontFamily;
       itemMenu().click();
-      return { tela, antes, ligado, golpe, fonteEnunciado, fonteTitulo, depois: document.documentElement.getAttribute("data-retro") };
+      definirVisualRetro(true, true); window.__pads = []; retroAoMudarControle();
+      const semControle = document.documentElement.getAttribute("data-retro");
+      return { semControle, tela, antes, ligado, golpe, fonteEnunciado, fonteTitulo, depois: document.documentElement.getAttribute("data-retro") };
     });
     assert.match(r.antes, /Visual retrô/);
     assert.equal(r.ligado, "1");
@@ -36,6 +59,7 @@ test("visual retrô: liga pelo menu, golpe ao responder, questão na fonte norma
     assert.doesNotMatch(r.fonteEnunciado, /Press Start|VT323/);
     assert.match(r.fonteTitulo, /Press Start/);
     assert.equal(r.depois, null);
+    assert.equal(r.semControle, null);
   } finally { await contexto.close(); }
 });
 
@@ -43,6 +67,7 @@ test("Easter egg: o primeiro controle convida para o visual retrô uma vez só",
   const contexto = await navegador.newContext({ serviceWorkers: "block" });
   try{
     const pagina = await contexto.newPage();
+    await pagina.addInitScript(COM_CONTROLE);
     await pagina.goto(semNuvem.url + "index.html");
     await pagina.waitForFunction(() => typeof db !== "undefined" && db && typeof render === "function");
     const r = await pagina.evaluate(() => {

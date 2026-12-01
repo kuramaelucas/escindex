@@ -9,6 +9,10 @@
    dos cartões e dos resumos continua na fonte normal — é o que a pessoa lê
    com atenção, e fonte pixelada cansa e confunde letra (I/l/1).
 
+   Só existe com um controle de videogame conectado: sem controle não aparece
+   no menu nem no Perfil, e quem ligou antes volta ao visual normal ao
+   desconectar (a escolha fica guardada para o próximo controle) — o retrô é
+   o "modo jogo" de quem estuda com controle, não um tema para todo mundo.
    É do aparelho (localStorage), como o tema claro/escuro: quem liga no
    computador de casa não muda o celular. Desliga em um clique no menu
    ("Visual normal") ou no Perfil. Animações curtas (< 0,7 s), nunca seguram a
@@ -22,9 +26,11 @@ const CHAVE_CONVITE_RETRO = "esc_retro_convite_visto";
 const RETRO_FONTE_URL = "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap";
 const retroEstado = { combo: 0, konami: [] };
 
-function retroLigado(){
+function retroPreferido(){
   try{ return localStorage.getItem(CHAVE_RETRO) === "1"; }catch(e){ return false; }
 }
+function retroComControle(){ return controleConectados().length > 0; }
+function retroLigado(){ return retroPreferido() && retroComControle(); }
 /* A fonte só é pedida quando o visual liga: quem nunca usa não baixa nada. */
 function retroAplicar(){
   const ligado = retroLigado();
@@ -41,20 +47,22 @@ function definirVisualRetro(ligar, silencioso){
   retroAplicar();
   retroEstado.combo = 0;
   if(typeof render === "function") render();
-  if(!silencioso) toast(ligar ? "Visual retrô ligado. Para voltar ao normal: menu › Visual normal (ou Perfil)." : "Visual normal de volta. O retrô fica em Perfil e configurações.");
+  if(!silencioso) toast(ligar ? "Visual retrô ligado. Para voltar ao normal: menu › Visual normal (ou Perfil). Sem o controle, volta ao normal sozinho." : "Visual normal de volta. Com o controle conectado, o retrô fica em Perfil e configurações.");
 }
 function alternarVisualRetro(){ definirVisualRetro(!retroLigado()); }
 retroAplicar();
 
 /* Item do rodapé do menu, ao lado do tema: o "desligar fácil". */
 function htmlItemMenuRetro(){
+  if(!retroComControle()) return "";
   return `<div class="nav-item" onclick="alternarVisualRetro()">${iconeSvg("play")}<span>${retroLigado() ? "Visual normal" : "Visual retrô"}</span></div>`;
 }
 function renderCardRetro(){
+  if(!retroComControle()) return "";
   const on = retroLigado();
   return `<div class="card mt-2" style="max-width:460px">
     <div class="card-title">Visual retrô</div>
-    <p class="text-sm muted">Cores de fliperama, letra pixelada nos menus e botões e golpes rápidos de acerto e erro, como num jogo de luta. O texto das questões, das alternativas e dos cartões continua na letra normal. Vale só neste aparelho e desliga no menu, em <strong>Visual normal</strong>.</p>
+    <p class="text-sm muted">Cores de fliperama, letra pixelada nos menus e botões e golpes rápidos de acerto e erro, como num jogo de luta. O texto das questões, das alternativas e dos cartões continua na letra normal. Vale só neste aparelho, só com o controle conectado, e desliga no menu, em <strong>Visual normal</strong>.</p>
     <label class="checkbox-row mt-1"><input type="checkbox" ${on ? "checked" : ""} onchange="definirVisualRetro(this.checked)"><span>Usar o visual retrô</span></label>
   </div>`;
 }
@@ -106,7 +114,7 @@ function retroTransicao(){
    de outra janela nem no meio de um simulado — nesse caso espera a próxima
    conexão. */
 function retroConviteDoControle(){
-  if(retroLigado() || !document.body) return;
+  if(retroLigado() || !retroComControle() || !document.body) return;
   try{ if(localStorage.getItem(CHAVE_CONVITE_RETRO) === "1") return; }catch(e){ return; }
   if(document.getElementById("modalOverlayAtivo") || state.route === "simulado-ativo" || !usuarioAtual()) return;
   try{ localStorage.setItem(CHAVE_CONVITE_RETRO, "1"); }catch(e){}
@@ -122,9 +130,15 @@ function retroConviteDoControle(){
     </div>`);
 }
 // navegador de automação (os testes) não recebe o convite sozinho, para não cobrir as telas que eles clicam; o teste do convite o chama direto
-window.addEventListener("gamepadconnected", function(){ if(!navigator.webdriver) setTimeout(retroConviteDoControle, 400); });
+window.addEventListener("gamepadconnected", function(){ retroAoMudarControle(); if(!navigator.webdriver) setTimeout(retroConviteDoControle, 400); });
+window.addEventListener("gamepaddisconnected", retroAoMudarControle);
+/* Controle entrou ou saiu: liga/desliga a pele e redesenha para o item do menu aparecer ou sumir. */
+function retroAoMudarControle(){
+  retroAplicar(); retroEstado.combo = 0;
+  if(typeof render === "function" && typeof db !== "undefined" && db) render();
+}
 
-/* Código secreto (↑ ↑ ↓ ↓ ← → ← → B A), no teclado: liga e desliga o visual. */
+/* Código secreto (↑ ↑ ↓ ↓ ← → ← → B A), no teclado: liga e desliga o visual (só com controle conectado). */
 const RETRO_CODIGO = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
 window.addEventListener("keydown", function(e){
   const alvo = e.target, digitando = alvo && (alvo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName));
@@ -132,5 +146,5 @@ window.addEventListener("keydown", function(e){
   const tecla = e.key && e.key.length === 1 ? e.key.toLowerCase() : e.key;
   retroEstado.konami.push(tecla);
   if(retroEstado.konami.length > RETRO_CODIGO.length) retroEstado.konami.shift();
-  if(retroEstado.konami.join() === RETRO_CODIGO.join()){ retroEstado.konami = []; alternarVisualRetro(); }
+  if(retroEstado.konami.join() === RETRO_CODIGO.join()){ retroEstado.konami = []; if(retroComControle()) alternarVisualRetro(); }
 });
