@@ -43,7 +43,7 @@ O arquivo traz sinalizações, dúvidas e feedbacks não lidos; cada relato tem
 |---|---|---|---|
 | 2026-12-01 | sinalização "Ajuste a parte de leitura de gráfico" | q-usp2026-071 | explicação lê os dois eixos do gráfico (feito) |
 | 2026-12-01 | sinalização "Dar nome a doença" | q-unesp2025-001 | explicação nomeia TTRN × membrana hialina (feito) |
-| 2026-12-01 | busca do topo encontrar os conjuntos dos resumos (grupo com mais de um assunto) | tela (06b) | **pendente** |
+| 2026-12-01 | busca do topo encontrar os conjuntos dos resumos (grupo com mais de um assunto) | tela (06b) | feito: grupo "Conjuntos dos resumos" na busca, acha pelo título ou por qualquer assunto do grupo e começa o conjunto planejado |
 | 2026-12-01 | resumo: tirar o que a banca considera mas está errado; revisar pelas questões da trilha, não pelas discordantes | resumo:trabalho-de-parto | feito: divergências só no capítulo "armadilhas"; o conjunto de 20 de **todos** os temas deixa de usar as questões desse capítulo (`lib-conjuntos.mjs`) |
 | 2026-12-01 | variedade de posição: desenho, conceito e referências das posições, em vez de pontos-chave soltos | resumo:trabalho-de-parto | feito: figura `variedades.svg` (relógio da pelve, pontos de referência, rotação) e pontos-chave reagrupados em conceito |
 | 2026-12-01 | partograma com fundo de partograma, não só gráfico | resumo:trabalho-de-parto | feito: `partograma.svg` refeito como folha quadriculada com os dois eixos e linhas de registro |

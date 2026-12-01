@@ -59,7 +59,7 @@ const TUTORIAL_RAPIDO = {
     { icone:"users", titulo:"Meu Grupo e envio de questões", rota:"meu-grupo",
       texto:"Em <strong>Meu Grupo</strong> você escolhe a turma do rodízio (é ela que decide o seu bloco) ou cria um grupo com colegas para dividir questões. Tem uma lista ou prova em PDF? Em <strong>Enviar Questões</strong>, copie o pedido pronto, cole numa IA com o PDF, confira e envie para o grupo." },
     { icone:"search", titulo:"Ache qualquer coisa", rota:"inicio",
-      texto:"O botão <strong>Buscar</strong> no alto (ou <kbd>Ctrl</kbd>+<kbd>K</kbd>) vai direto a uma tela, a um assunto — com um conjunto rápido de questões — ou a uma questão pelo trecho do enunciado." },
+      texto:"O botão <strong>Buscar</strong> no alto (ou <kbd>Ctrl</kbd>+<kbd>K</kbd>) vai direto a uma tela, a um assunto — com um conjunto rápido de questões —, ao <strong>conjunto de um resumo</strong> (procure pelo título do resumo ou por qualquer assunto que ele agrupa) ou a uma questão pelo trecho do enunciado." },
     { icone:"settings", titulo:"Do seu jeito", rota:"perfil",
       texto:"Em <strong>Perfil e configurações</strong>: modo <strong>resumido</strong> ou <strong>estatístico</strong>, como começar (do zero ou reparando falhas), lembrete da meta, IA preferida para dúvidas, estudo <strong>sem internet</strong>, instalar como aplicativo, conta na nuvem, <strong>controle de videogame</strong> e o <strong>visual retrô</strong> (liga e desliga com um clique)." },
     ...PASSOS_COMUNS_FIM,

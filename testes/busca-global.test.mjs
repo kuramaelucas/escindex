@@ -90,3 +90,26 @@ test("no meio de um simulado em andamento a busca não abre", async () => {
     assert.equal(r, false);
   } finally { await contexto.close(); }
 });
+
+test("a busca acha o conjunto de um resumo pelo título ou por um assunto do grupo e começa o conjunto", async () => {
+  const { pagina, contexto, erros } = await abrir();
+  try {
+    await pagina.evaluate(() => { fazerLoginDemo("aluno"); fecharModal(); });
+    await pagina.keyboard.press("Control+k");
+    await pagina.waitForFunction(() => window.EscResumos && window.EscResumos.conjuntos && window.EscResumos.catalogo);
+    // um resumo que agrupa mais de um assunto: procurar pelo nome de um assunto que não é o título
+    const alvo = await pagina.evaluate(() => {
+      const c = window.EscResumos.conjuntos;
+      const r = window.EscResumos.catalogo.find(x => c[x.id] && c[x.id].assuntos.length > 1 && c[x.id].ids.length);
+      const outro = c[r.id].assuntos.map(nomeAssunto).find(n => !buscaNormalizar(r.titulo).includes(buscaNormalizar(n)));
+      return { titulo: r.titulo, termo: outro || r.titulo };
+    });
+    await pagina.fill("#buscaGlobalCampo", alvo.termo);
+    const item = pagina.locator(".busca-item", { hasText: alvo.titulo }).filter({ hasText: "Conjunto do resumo" });
+    assert.equal(await item.count(), 1, "o conjunto aparece pelo assunto do grupo");
+    assert.ok(await pagina.locator(".busca-grupo", { hasText: "Conjuntos dos resumos" }).count() >= 1);
+    await item.click();
+    assert.match(await pagina.evaluate(() => state.sessaoAtual && state.sessaoAtual.itens[0].motivo), /Conjunto planejado/);
+    assert.deepEqual(erros, []);
+  } finally { await contexto.close(); }
+});
