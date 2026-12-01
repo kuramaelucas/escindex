@@ -316,16 +316,22 @@ async function baixarAtualizacoesParaDados(){
 }
 
 /* ---------- os relatos para o Claude ----------
-   Sinalizações e dúvidas ainda sem resposta oficial, num arquivo que o
-   ferramentas/relatos.mjs lê para levar direto à questão. Sem nome de aluno:
-   só o papel de quem escreveu. */
+   Sinalizações, dúvidas sem resposta oficial e feedbacks ainda não lidos
+   (gerais e de resumo), num arquivo que o ferramentas/relatos.mjs lê para
+   levar direto à questão ou ao resumo. Sem nome de aluno: só o papel de quem
+   escreveu e `meu` (escrito por quem baixou) — é o que separa a melhoria que
+   o dono da plataforma pediu da que veio de outra pessoa (`relatos -- --meus`). */
 function relatosParaClaude(){
+  const eu = (usuarioAtual() || {}).id;
   const relatos = [];
   db.questoes.forEach(q => (q.sinalizacoes || []).forEach(s => relatos.push({
-    id: s.id, tipo: "sinalizacao", questaoId: q.id, data: s.data || "", texto: s.comentario || "", papelAutor: (getUsuario(s.usuarioId) || {}).papel || "",
+    id: s.id, tipo: "sinalizacao", questaoId: q.id, data: s.data || "", texto: s.comentario || "", papelAutor: (getUsuario(s.usuarioId) || {}).papel || "", meu: !!eu && s.usuarioId === eu,
   })));
-  duvidasPendentes().forEach(c => relatos.push({ id: c.id, tipo: "duvida", questaoId: c.questaoId, data: c.data || "", texto: c.texto || "", papelAutor: c.papelAutor || "" }));
-  return relatos.filter(r => getQuestao(r.questaoId));
+  duvidasPendentes().forEach(c => relatos.push({ id: c.id, tipo: "duvida", questaoId: c.questaoId, data: c.data || "", texto: c.texto || "", papelAutor: c.papelAutor || "", meu: !!eu && c.usuarioId === eu }));
+  (db.feedbacks || []).filter(f => !f.lido).forEach(f => relatos.push({
+    id: f.id, tipo: f.resumoId ? "feedback-resumo" : "feedback", questaoId: "", resumoId: f.resumoId || "", data: f.data || "", texto: f.texto || "", papelAutor: f.papel || "", meu: !!eu && f.usuarioId === eu,
+  }));
+  return relatos.filter(r => !r.questaoId ? r.tipo.startsWith("feedback") : getQuestao(r.questaoId));
 }
 function baixarRelatosParaClaude(){
   if(!podeAtualizarQuestoes()){ toast("Esta ação é da equipe e dos residentes.", "err"); return; }
@@ -333,6 +339,6 @@ function baixarRelatosParaClaude(){
   if(!relatos.length){ toast("Nenhum relato em aberto.", "err"); return; }
   const nome = "relatos-" + hojeISO() + ".json";
   baixarArquivo(nome, JSON.stringify({ formato: "esc-relatos-questoes", versao: 1, geradoEm: new Date().toISOString(),
-    relatos: relatos.map(r => { const q = getQuestao(r.questaoId); return { ...r, banca: q.banca, ano: q.ano, numeroNaProva: q.numeroNaProva || null }; }) }, null, 1), "application/json");
+    relatos: relatos.map(r => { const q = r.questaoId && getQuestao(r.questaoId); return q ? { ...r, banca: q.banca, ano: q.ano, numeroNaProva: q.numeroNaProva || null } : r; }) }, null, 1), "application/json");
   toast(relatos.length+" "+flexionar(relatos.length, "relato(s)")+" no arquivo " + nome + ". Na pasta do projeto: npm run relatos -- " + nome);
 }
