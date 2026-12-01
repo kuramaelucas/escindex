@@ -726,15 +726,25 @@ function htmlCardNotaEstimada(u){
     </div>
   </div>`;
 }
+/* Prova escolhida no cartão "O que mais cai": vale só para a tela (state),
+   porque é uma pergunta do momento ("e na USP?"), não uma preferência. */
+function bancaDoCardOQueMaisCai(){
+  const b = ctxDesempenho().bancaPrioridade;
+  return b && CONFIG.bancasDeReferencia.includes(b) ? b : bancaDeReferencia();
+}
+function escolherBancaOQueMaisCai(b){ ctxDesempenho().bancaPrioridade = b; ctxDesempenho().prioridadesAbertas = false; render(); }
 function htmlCardOQueMaisCai(u, limite){
-  const inc = incidenciaNaBanca();
+  const banca = bancaDoCardOQueMaisCai();
+  const inc = incidenciaNaBanca(banca);
   if(!inc.total) return "";
-  const todas = prioridadesDeEstudo(u.id);
+  const todas = prioridadesDeEstudo(u.id, banca);
+  const opcoes = [...new Set([bancaDeReferencia(), ...CONFIG.bancasDeReferencia])].filter(b=>incidenciaNaBanca(b).total);
   const aberta = !!ctxDesempenho().prioridadesAbertas;
   const lista = aberta ? todas : todas.slice(0, limite);
   const faixaAnos = inc.anos.length ? inc.anos[0]+"–"+inc.anos[inc.anos.length-1] : "";
   return `<div class="card mb-2">
     <div class="card-title">${iconeSvg("star")} O que mais cai na prova × onde você erra</div>
+    ${opcoes.length > 1 ? `<div class="flex gap-1 quebra mb-1" role="group" aria-label="Prova de referência">${opcoes.map(b=>`<button class="btn btn-sm ${b===banca?"btn-primary":"btn-secondary"}" aria-pressed="${b===banca}" onclick="escolherBancaOQueMaisCai(${argJs(b)})">${escapeHtml(b)}</button>`).join("")}</div>` : ""}
     <p class="text-sm muted">Os assuntos que mais caíram nas provas da ${escapeHtml(inc.banca)} (${faixaAnos}), em ordem de <strong>prioridade</strong>: quanto da prova o assunto ocupa, multiplicado pelo quanto você ainda erra nele. Assunto que você nunca respondeu entra com o seu acerto geral. É esta mesma conta que faz a sessão recomendada trazer primeiro esses assuntos, dentro do bloco atual.</p>
     <div class="table-wrap mt-2"><table>
       <thead><tr><th>Assunto</th><th>Caiu na prova <span class="text-xs muted peso-400">(q. = questões)</span></th><th>Seu acerto</th><th>Prioridade</th><th></th></tr></thead>
@@ -747,7 +757,7 @@ function htmlCardOQueMaisCai(u, limite){
       </tr>`).join("")}</tbody>
     </table></div>
     <div class="flex gap-1 mt-2 quebra">
-      <button class="btn btn-primary btn-sm" onclick="praticarPrioridadesDaProva()">${iconeSvg("play")} Praticar as 5 maiores prioridades</button>
+      <button class="btn btn-primary btn-sm" onclick="praticarPrioridadesDaProva(${argJs(banca)})">${iconeSvg("play")} Praticar as 5 maiores prioridades</button>
       ${todas.length > limite ? `<button class="btn btn-secondary btn-sm" onclick="alternarPrioridadesAbertas()" aria-expanded="${aberta}">${aberta ? "Mostrar só as "+limite+" primeiras" : "Ver os demais assuntos ("+(todas.length-limite)+")"}</button>` : ""}
     </div>
   </div>`;
@@ -825,16 +835,16 @@ function baixarEvolucaoPDF(){
 }
 /* Um conjunto com as questões dos 5 assuntos de maior prioridade — primeiro
    as que a pessoa nunca viu ou errou, intercaladas por assunto. */
-function praticarPrioridadesDaProva(){
+function praticarPrioridadesDaProva(banca){
   const u = usuarioAtual();
-  const top = prioridadesDeEstudo(u.id).slice(0,5).map(p=>p.assuntoId);
+  const top = prioridadesDeEstudo(u.id, banca).slice(0,5).map(p=>p.assuntoId);
   if(!top.length){ toast("Ainda não há prova real no banco para calcular as prioridades.", "err"); return; }
   const pool = questoesParaEstudo(u.id).filter(q=>top.includes(q.assuntoId)).filter(q=>{
     const ult = ultimaResposta(u.id, q.id);
     return !ult || !ult.correta || ult.confianca==="chute";
   });
   const itens = selecionarComInterleaving(pool.length ? pool : questoesParaEstudo(u.id).filter(q=>top.includes(q.assuntoId)), 15)
-    .map(q=>({questaoId:q.id, motivo:"Prioridade pela prova — "+nomeAssunto(q.assuntoId)}));
+    .map(q=>({questaoId:q.id, motivo:"Prioridade pela prova"+(banca && banca!==bancaDeReferencia() ? " da "+banca : "")+" — "+nomeAssunto(q.assuntoId)}));
   if(!itens.length){ toast("Não há questões desses assuntos disponíveis para você agora.", "err"); return; }
   iniciarSessaoComLista(itens, "pratica");
 }
