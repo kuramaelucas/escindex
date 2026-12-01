@@ -185,7 +185,7 @@ window.EscDados.registrarQuestoes("reposicoes-epidemiologia-1", [
   "areaId": "area-mps",
   "especialidadeId": "esp-epidemio",
   "assuntoId": "ass-bioestatistica",
-  "enunciado": "Um dos kits de teste rápido (2019-nCOV IgG/IgM) apresenta especificidade relativa para IgG: 287/289 = 99,31% (IC 95%: 97,52% -99,92%). Sobre esses achados, analise as assertivas abaixo: I. A especificidade de 99,31% significa que 99,31% dos resultados positivos do teste correspondem a pessoas com a doença. A alta especificidade pode recomendar o uso do teste nas situações indicadas. III. Foram positivos 2 (falsos-positivos) resultados em comparação ao exame padrão (RT-PCR). Quais estão corretas?",
+  "enunciado": "Um kit de teste rápido para COVID-19 (2019-nCoV IgG/IgM) apresentou, para o IgG, especificidade de 287/289 = 99,31% (IC 95%: 97,52% a 99,92%), em comparação com o exame padrão (RT-PCR). Sobre esses achados, analise as afirmativas abaixo:\nI. A especificidade de 99,31% significa que 99,31% dos resultados positivos do teste correspondem a pessoas com a doença.\nII. A alta especificidade pode recomendar o uso do teste nas situações indicadas.\nIII. Houve 2 resultados falsos-positivos em comparação com o exame padrão (RT-PCR).\nQuais estão corretas?",
   "alternativas": [
    {
     "id": "A",
