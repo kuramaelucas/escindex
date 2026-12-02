@@ -152,7 +152,7 @@
       "termo": "ESGO.{0,60}(endometri)|(endometri).{0,80}ESGO",
       "vigente": 2025,
       "edicao": "ESGO/ESTRO/ESP 2025 (Lancet Oncol 2025;26)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-12-02"
     },
     {
       "id": "wses-apendicite",
@@ -200,7 +200,7 @@
       "termo": "Difficult Airway Society",
       "vigente": 2025,
       "edicao": "DAS 2025 (Br J Anaesth)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-12-02"
     },
     {
       "id": "acg-pancreatite",
@@ -216,7 +216,7 @@
       "termo": "Abdominal Aorto-?iliac|Aneurysm.{0,40}ESVS|ESVS.{0,60}Aneurysm",
       "vigente": 2024,
       "edicao": "ESVS 2024 (Eur J Vasc Endovasc Surg 2024;67)",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-12-02"
     },
     {
       "id": "esmo-pulmao",
@@ -256,7 +256,7 @@
       "termo": "Fibrose Cística.{0,60}(PCDT|Protocolo)|(PCDT|Protocolo).{0,60}Fibrose Cística",
       "vigente": 2024,
       "edicao": "Portaria Conjunta SAES/SECTICS nº 5, de 30/04/2024",
-      "verificadoEm": "2026-11-02"
+      "verificadoEm": "2026-12-02"
     },
     {
       "id": "rastreio-colo",
