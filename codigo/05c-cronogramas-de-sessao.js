@@ -146,7 +146,7 @@ function montarSessaoDeFormado(usuario, tamanho){
   const montarAssuntos = lista => {
     assuntos = {};
     lista.forEach(q=>{
-      if(usados.has(q.id) || jaFoiRespondida(usuarioId, q.id)) return;
+      if(usados.has(q.id) || respondidaNoAnoLetivo(usuarioId, q.id)) return;
       const a = assuntos[q.assuntoId] || (assuntos[q.assuntoId] = { id:q.assuntoId, niveis:[[],[],[]], naSessao:[0,0,0], postas:0 });
       a.niveis[nivelProprioDaQuestao(q)].push(q);
     });
@@ -295,7 +295,7 @@ function montarSessaoSemCalendario(usuario, tamanho){
     origem: v.motivo==="erro" ? "revisao_erro" : "revisao_decaimento",
     motivo: v.motivo==="erro" ? "Revisão espaçada — erro/chute anterior" : "Revisão espaçada — já faz tempo desde o último acerto"}));
   const usados = new Set(itens.map(it=>it.questaoId));
-  const naoVistas = questoesDaSessaoRecomendada(usuarioId).filter(q=>!usados.has(q.id) && !jaFoiRespondida(usuarioId, q.id));
+  const naoVistas = questoesDaSessaoRecomendada(usuarioId).filter(q=>!usados.has(q.id) && !respondidaNoAnoLetivo(usuarioId, q.id));
   selecionarComProgressao(naoVistas, tamanho - itens.length, usuario, (p,k)=>selecionarComInterleaving(p, k, pesos))
     .forEach(q=>{ itens.push({questaoId:q.id, origem:"nao_vista", motivo:"Questão que você ainda não viu"+rotulo(q)}); usados.add(q.id); });
   completarComConjuntosDosResumos(usuario, itens, tamanho, usados, () => true, "nao_vista", "Questão que você ainda não viu", (p,k)=>selecionarComInterleaving(p, k, pesos));
@@ -381,6 +381,8 @@ function explicacaoCronograma(usuario, feitasHoje){
 function montarSessaoRecomendada(usuarioId, tamanho){
   const usuario = getUsuario(usuarioId);
   const grupo = getGrupoDoUsuario(usuario);
+  const ferias = periodoDeFerias(usuario);
+  if(ferias) return montarSessaoDeFerias(usuario, tamanho, ferias);
   const blocoAtual = getBlocoAtual(usuario);
   if(!blocoAtual) return montarSessaoSemCalendario(usuario, tamanho);
   // com o usuário: sem ele, o ano (calendário oficial) e a ordem dos estágios

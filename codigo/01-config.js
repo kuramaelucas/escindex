@@ -60,6 +60,9 @@ const CONFIG = {
   misturaBlocos: { atual: 0.60, revisaoPassados: 0.25, previaFuturos: 0.15 },
   // quem não segue calendário nenhum (formado sem grupo): fatia da sessão que é revisão; o resto é questão ainda não vista
   revisaoSemCalendario: 0.4,
+  // férias (05h): fora de qualquer bloco por pelo menos `minimoDeDias`, a sessão
+  // revisa o ano e dá esta fração ao bloco com que o calendário seguinte começa
+  ferias: { fracaoProximoBloco: 0.1, minimoDeDias: 7 },
 
   // Começo de ano: nos primeiros blocos ainda não há matéria do ano corrente
   // para revisar. Se o aluno tiver conteúdo de anos anteriores (blocos de

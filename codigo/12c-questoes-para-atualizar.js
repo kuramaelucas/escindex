@@ -27,7 +27,11 @@
    pasta dados/, para um ajuste automático de taxonomia num navegador não
    virar "correção" para a turma inteira. */
 const CAMPOS_CORRIGIVEIS = ["enunciado", "alternativas", "gabarito", "explicacaoGeral", "explicacoesAlternativas", "referencias",
-  "imagemUrl", "imagemLegenda", "imagemPendente", "status", "motivoStatus", "justificativaEm"];
+  "imagemUrl", "imagemLegenda", "imagemPendente", "status", "motivoStatus", "justificativaEm",
+  // "mantida (é difícil mesmo)" na fila de Questões Difíceis: sem ir junto, a
+  // marca ficava só no aparelho de quem decidiu e a questão voltava à fila
+  // dos outros professores (e do mesmo, noutro computador)
+  "revisadaProfessor"];
 const MARCA_TEXTO_INCOMPLETO = /\[texto incompleto/i;
 
 function podeAtualizarQuestoes(u){
@@ -225,7 +229,7 @@ function renderAtualizarQuestoes(){
 }
 function rotuloCampoCorrigivel(k, v){
   const nomes = { enunciado: "enunciado", alternativas: "alternativas", gabarito: "gabarito", explicacaoGeral: "explicação", explicacoesAlternativas: "explicações das alternativas",
-    referencias: "referências", imagemUrl: "figura", imagemLegenda: "legenda da figura", imagemPendente: "aviso de figura", status: "status", motivoStatus: "motivo do status" };
+    referencias: "referências", imagemUrl: "figura", imagemLegenda: "legenda da figura", imagemPendente: "aviso de figura", status: "status", motivoStatus: "motivo do status", revisadaProfessor: "mantida na fila de difíceis" };
   if(k === "gabarito" && v) return "gabarito → " + v;
   if(k === "status" && v) return "status → " + v;
   return nomes[k] || k;

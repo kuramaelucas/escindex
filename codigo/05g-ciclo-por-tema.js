@@ -60,7 +60,9 @@ function tituloDoTema(chave){
 /* ---------------------------- estado de um tema ---------------------------- */
 function _primeirasRespostas(usuarioId){
   const m = new Map();
-  for(const r of db.respostas) if(r.usuarioId === usuarioId && !m.has(r.questaoId)) m.set(r.questaoId, r);
+  // depois da passagem de ano o conjunto do tema recomeça (05h): conta só o que veio depois
+  const inicio = inicioDoAnoLetivo(getUsuario(usuarioId));
+  for(const r of db.respostas) if(r.usuarioId === usuarioId && !m.has(r.questaoId) && (!inicio || (r.data || "") >= inicio)) m.set(r.questaoId, r);
   return m;
 }
 /* { chave, titulo, semResumo, ids (só as que servem agora), feitas, acertos, taxa,
@@ -83,7 +85,9 @@ function estadoDoTema(u, chave, primeiras){
     incorporadas: new Set(t.incorporadas || []),
     novasIncorporadas: feitasR.length ? ids.filter(id => !primeiras.has(id) && (t.incorporadas || []).includes(id)).length : 0,
     abaixoDoCorte: concluido && taxa < CICLO_POR_TEMA.corteDeAcerto,
-    lidoEm: t.semResumo ? null : resumoLidoEm(u, chave),
+    // lido antes da passagem de ano: a releitura volta a ser recomendada, e a tela diz quando foi lido
+    lidoEm: t.semResumo || resumoLidoNoAnoAnterior(u, chave) ? null : resumoLidoEm(u, chave),
+    lidoNoAnoAnterior: t.semResumo ? null : resumoLidoNoAnoAnterior(u, chave),
     ultimaData: feitasR.reduce((m, r) => (r.data > m ? r.data : m), ""),
   };
 }
@@ -331,12 +335,12 @@ function htmlCartaoDoCicloPorTema(u){
   else {
     const recomendada = leituraRecomendada(u, e);
     const passo1 = e.semResumo ? `<li class="text-sm muted">Este assunto ainda não tem resumo: o tema vai direto às questões.</li>`
-      : `<li class="text-sm">${e.lidoEm ? `${iconeSvg("check")} Resumo lido em ${formatDataBR(e.lidoEm)}` : recomendada ? "<strong>Ler o resumo</strong> (recomendado antes das questões)" : "Resumo (opcional neste caminho)"}</li>`;
+      : `<li class="text-sm">${e.lidoEm ? `${iconeSvg("check")} Resumo lido em ${formatDataBR(e.lidoEm)}` : e.lidoNoAnoAnterior ? `<strong>Reler o resumo</strong> — você o leu em ${formatDataBR(e.lidoNoAnoAnterior)}, no ano anterior; o tema recomeça neste ano` : recomendada ? "<strong>Ler o resumo</strong> (recomendado antes das questões)" : "Resumo (opcional neste caminho)"}</li>`;
     const passo2 = `<li class="text-sm">${e.feitas ? `Questões: <strong>${e.feitas} de ${e.ids.length}</strong>${e.feitas ? ` · ${Math.round(e.taxa * 100)}% de acerto até aqui` : ""}` : `<strong>${e.ids.length} questões</strong> escolhidas para cobrir cada parte do tema`}</li>`;
     corpo = `<div class="text-sm mt-1">Tema agora: <strong>${escapeHtml(e.titulo)}</strong></div>
       <ol class="mt-1">${passo1}${passo2}</ol>
       <div class="flex gap-1 mt-1 quebra">
-        ${e.semResumo ? "" : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema(${argJs(e.chave)})">${iconeSvg("book")} ${e.lidoEm ? "Reler o resumo" : recomendada ? "Ler o resumo (recomendado)" : "Ler o resumo"}</button>`}
+        ${e.semResumo ? "" : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema(${argJs(e.chave)})">${iconeSvg("book")} ${e.lidoEm || e.lidoNoAnoAnterior ? "Reler o resumo" : recomendada ? "Ler o resumo (recomendado)" : "Ler o resumo"}</button>`}
         ${recomendada
           ? `<button class="link-btn text-sm" onclick="iniciarQuestoesDoTema(${argJs(e.chave)})">Pular para as questões</button>`
           : `<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(e.chave)})">${e.feitas ? "Continuar as questões" : "Fazer as questões"}</button>`}
