@@ -8,7 +8,7 @@
 | Arquivo | O que é | Itens | Observações |
 | --- | --- | ---: | --- |
 | `taxonomia.js` | TAXONOMIA — as 5 grandes áreas, 41 especialidades e 237 assuntos | 283 taxonomia |  |
-| `calendario.js` | CALENDÁRIO DE BLOCOS — a ordem em que a matéria é estudada | 9 calendário |  |
+| `calendario.js` | CALENDÁRIO DE BLOCOS — a ordem em que a matéria é estudada | 14 calendário |  |
 | `trilha-formados.js` | Gerado por `npm run prioridade-formados -- --dados` (não editar à mão): demanda das | 237 trilha |  |
 | `banco-didatico.js` | BANCO DIDÁTICO — 135 questões autorais | 135 questões | 1 anulada(s) |
 | `banco-unifesp-2024-adaptado.js` | BANCO UNIFESP 2024 ADAPTADO — 100 questões autorais | 100 questões |  |

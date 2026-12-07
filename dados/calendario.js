@@ -1,7 +1,7 @@
 /* ==========================================================================
    CALENDÁRIO DE BLOCOS — a ordem em que a matéria é estudada
    ==========================================================================
-   `blocos` é o calendário de referência (o do 6º ano, Grupo E) e `sequenciasAno` é a
+   `blocos` é o calendário de referência (o do 6º ano, quadro de 2027) e `sequenciasAno` é a
    sequência de cada ano da faculdade, do 3º ao 6º. A regra do rodízio entre
    turmas está explicada no index.html, junto de SEED_BLOCOS; aqui ficam só
    as datas, os nomes e a letra da turma que começa em cada bloco
@@ -23,30 +23,54 @@
    da plataforma; pode ignorá-lo ao editar as datas. */
 (function(){
 const BLOCOS_6_ANO = [
-    /* 6º ANO — Cronograma 2026 do Grupo E. Diferente dos outros anos, aqui
-       cada período tem SUBDIVISÕES (`subdivisoes`): os estágios que a turma
-       cumpre dentro dele. A subdivisão não tem data escrita — o tempo do
-       período é repartido igualmente entre elas (subdivisoesComDatas), então
-       mudar as datas do período move as subdivisões junto. As especialidades do período são a soma do que as
-       subdivisões pedem (estágio de livre escolha não puxa matéria nenhuma).
-       Só o Grupo E está transcrito, por isso só o primeiro período traz
-       `grupoRodizio`: a plataforma oferece apenas o "Grupo E" no 6º ano até
-       a coordenação lançar o cronograma dos outros grupos. */
-    { id: "b6-pediatria", ordem: 1, nome: "Pediatria", grupoRodizio: "E", dataInicio: "2026-01-05", dataFim: "2026-03-04",
-      subdivisoes: ["Emergências Pediátricas", "Enfermaria de Pediatria", "Pediatria Neonatal"],
-      especialidadeIds: ["esp-emergped", "esp-crescdesenv", "esp-infectoped", "esp-neonato"] },
-    { id: "b6-obstetricia", ordem: 2, nome: "Obstetrícia", dataInicio: "2026-03-05", dataFim: "2026-05-05",
-      subdivisoes: ["Obstetrícia", "Estágio de Livre Escolha"],
-      especialidadeIds: ["esp-obstetricia"] },
-    { id: "b6-geriatria-emerg-clinicas", ordem: 3, nome: "Geriatria e Emergências Clínicas", dataInicio: "2026-05-06", dataFim: "2026-07-05",
-      subdivisoes: ["Atenção Integral ao Idoso — Geriatria e Cuidados Paliativos", "Emergências Clínicas"],
-      especialidadeIds: ["esp-geriatria", "esp-emergencia", "esp-cardio", "esp-pneumo", "esp-nefro", "esp-endocrino", "esp-infecto"] },
-    { id: "b6-anestesio-emerg-cirurgicas", ordem: 4, nome: "Anestesiologia e Emergências Cirúrgicas", dataInicio: "2026-07-06", dataFim: "2026-08-30",
-      subdivisoes: ["Anestesiologia, Dor e Medicina Intensiva", "Emergências Cirúrgicas e Atendimento Pré-Hospitalar"],
-      especialidadeIds: ["esp-anestesio", "esp-trauma", "esp-abdagudo", "esp-perioperatorio"] },
-    { id: "b6-emergencias", ordem: 5, nome: "Emergências", dataInicio: "2026-08-31", dataFim: "2026-10-30",
-      subdivisoes: ["Emergências Cardiovasculares", "Emergências Ortopédicas", "Neurocirurgia", "PS Neurologia"],
-      especialidadeIds: ["esp-emergencia", "esp-cardio", "esp-ortopedia", "esp-neurocirurgia", "esp-neuro"] },
+    /* 6º ANO — calendário real da faculdade, "CURSO MÉDICO — 6ª SÉRIE — 2027"
+       (UNIFESP, 04/01 a 31/10/2027): dez ciclos, dez unidades curriculares e
+       dez grupos (A a J). Como no 5º ano, o rodízio NÃO é um ciclo simples
+       (A–E fazem o Bloco 1 no 1º semestre e o Bloco 2 no 2º; F–J o inverso),
+       então cada estágio traz a LINHA do quadro impresso em `turmasPorJanela`.
+       As datas de cada estágio são as do ciclo de mesma posição: 04/01,
+       01/02 (ciclo ampliado em uma semana), 08/03, 05/04, 03/05, [férias de
+       31/05 a 06/06], 07/06, 05/07, 02/08, 30/08 (inclui a pausa dos Jogos,
+       04 a 12/09) e 04/10.
+
+       As unidades de 2 semanas vêm em par (Cardiovasculares + PS de
+       Neurologia; Ortopedia + Neurocirurgia): o grupo inteiro passa pelas
+       duas no mesmo ciclo, metade (E1) numa e metade (E2) na outra, trocando
+       no meio. Por isso o par é UM estágio com duas `subdivisoes`; a ordem é
+       a do subgrupo 1, e quem é do subgrupo 2 inverte em Meu Grupo
+       (ordem dos estágios por pessoa). */
+    { id:"b6-anestesio", ordem:1, nome:"Anestesiologia, Dor e Medicina Intensiva", dataInicio:"2027-01-04", dataFim:"2027-01-31",
+      turmasPorJanela:["A","E","D","C","B","F","J","I","H","G"],
+      especialidadeIds:["esp-anestesio","esp-perioperatorio","esp-emergencia"] },
+    { id:"b6-emerg-cirurgicas", ordem:2, nome:"Emergências Cirúrgicas e Atendimento Pré-Hospitalar", dataInicio:"2027-02-01", dataFim:"2027-03-07",
+      turmasPorJanela:["B","A","E","D","C","G","F","J","I","H"],
+      especialidadeIds:["esp-trauma","esp-abdagudo","esp-perioperatorio"] },
+    { id:"b6-geriatria", ordem:3, nome:"Atenção Integral ao Idoso — Geriatria e Cuidados Paliativos", dataInicio:"2027-03-08", dataFim:"2027-04-04",
+      turmasPorJanela:["C","B","A","E","D","H","G","F","J","I"],
+      especialidadeIds:["esp-geriatria"] },
+    { id:"b6-emerg-clinicas", ordem:4, nome:"Emergências Clínicas", dataInicio:"2027-04-05", dataFim:"2027-05-02",
+      turmasPorJanela:["D","C","B","A","E","I","H","G","F","J"],
+      especialidadeIds:["esp-emergencia","esp-cardio","esp-pneumo","esp-nefro","esp-endocrino","esp-infecto"] },
+    { id:"b6-cardio-neuro", ordem:5, nome:"Emergências Cardiovasculares e PS de Neurologia", dataInicio:"2027-05-03", dataFim:"2027-05-30",
+      turmasPorJanela:["E","D","C","B","A","J","I","H","G","F"],
+      subdivisoes:["Emergências Cardiovasculares","Pronto Socorro de Neurologia"],
+      especialidadeIds:["esp-emergencia","esp-cardio","esp-neuro"] },
+    { id:"b6-orto-neurocirurgia", ordem:6, nome:"Emergências Ortopédicas e Traumatológicas e Neurocirurgia", dataInicio:"2027-06-07", dataFim:"2027-07-04",
+      turmasPorJanela:["F","J","I","H","G","A","E","D","C","B"],
+      subdivisoes:["Emergências Ortopédicas e Traumatológicas","Neurocirurgia"],
+      especialidadeIds:["esp-ortopedia","esp-neurocirurgia","esp-trauma"] },
+    { id:"b6-emerg-pediatricas", ordem:7, nome:"Emergências Pediátricas", dataInicio:"2027-07-05", dataFim:"2027-08-01",
+      turmasPorJanela:["G","F","J","I","H","B","A","E","D","C"],
+      especialidadeIds:["esp-emergped","esp-infectoped"] },
+    { id:"b6-enfermaria-pediatria", ordem:8, nome:"Enfermaria de Pediatria", dataInicio:"2027-08-02", dataFim:"2027-08-29",
+      turmasPorJanela:["H","G","F","J","I","C","B","A","E","D"],
+      especialidadeIds:["esp-crescdesenv","esp-infectoped"] },
+    { id:"b6-neonatal", ordem:9, nome:"Pediatria Neonatal", dataInicio:"2027-08-30", dataFim:"2027-10-03",
+      turmasPorJanela:["I","H","G","F","J","D","C","B","A","E"],
+      especialidadeIds:["esp-neonato"] },
+    { id:"b6-obstetricia", ordem:10, nome:"Obstetrícia", dataInicio:"2027-10-04", dataFim:"2027-10-31",
+      turmasPorJanela:["J","I","H","G","F","E","D","C","B","A"],
+      especialidadeIds:["esp-obstetricia"] },
 ];
 
 window.EscDados.registrarCalendario("calendario", {

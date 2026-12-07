@@ -225,34 +225,42 @@ test("cartões em lote: o modelo leva os assuntos e a conferência separa o bom 
   await contexto.close(); await semNuvem.fechar();
 });
 
-test("6º ano (Grupo E): períodos com subdivisões repartem o tempo igualmente e só há o Grupo E", async () => {
+test("6º ano (quadro de 2027): dez grupos A–J, cada um passa uma vez por estágio, pares de 2 semanas divididos ao meio, e o cronograma de 2026 salvo é trocado", async () => {
   const { pagina, contexto } = await abrir();
-  await pagina.clock.setFixedTime(new Date("2026-01-20T15:00:00Z"));
-  await pagina.goto(comNuvem.url + "index.html"); await pronto(pagina);
-  const r = await pagina.evaluate(() => {
-    const seq = sequenciaDoAno("6º ano");
-    const ped = seq[0];
-    const partes = subdivisoesComDatas(ped);
-    const grupo = { deslocamento: 3 };   // turma antiga, de quando o ano tinha outras letras
-    const blocos = blocosDoGrupo(grupo, { anoFaculdade: "6º ano" });
-    return {
-      n: seq.length, opcoes: opcoesRodizio("6º ano").map(o => o.rotulo),
-      partes: partes.map(p => [p.nome, p.dataInicio, p.dataFim]),
-      cobre: partes[0].dataInicio === ped.dataInicio && partes[2].dataFim === ped.dataFim,
-      primeiro: blocos[0].nome, subs: blocos[0].subdivisoes.length,
-      obst: subdivisoesComDatas(seq[1]).map(p => [p.dataInicio, p.dataFim]),
-    };
-  });
-  assert.equal(r.n, 5);
-  assert.deepEqual(r.opcoes, ["E"]);
-  // 05/01 a 04/03 = 59 dias em 3 partes: 20 + 20 + 19
-  assert.deepEqual(r.partes, [["Emergências Pediátricas", "2026-01-05", "2026-01-24"], ["Enfermaria de Pediatria", "2026-01-25", "2026-02-13"], ["Pediatria Neonatal", "2026-02-14", "2026-03-04"]]);
-  assert.ok(r.cobre);
-  assert.equal(r.primeiro, "Pediatria");
-  assert.equal(r.subs, 3);
-  // 05/03 a 05/05 = 62 dias em 2 partes de 31
-  assert.deepEqual(r.obst, [["2026-03-05", "2026-04-04"], ["2026-04-05", "2026-05-05"]]);
-  await contexto.close();
+  try {
+    await pagina.clock.setFixedTime(new Date("2027-01-20T15:00:00Z"));
+    await pagina.goto(comNuvem.url + "index.html"); await pronto(pagina);
+    const r = await pagina.evaluate(() => {
+      const seq = sequenciaDoAno("6º ano");
+      const opcoes = opcoesRodizio("6º ano").map(o => o.rotulo);
+      const caminho = (letra) => blocosDoGrupo({ deslocamento: opcoesRodizio("6º ano").find(o => o.rotulo === letra).deslocamento }, { anoFaculdade: "6º ano" });
+      const deA = caminho("A"), deE = caminho("E"), deF = caminho("F");
+      const todosUmaVez = opcoes.every(l => new Set(caminho(l).map(b => b.id)).size === seq.length);
+      // quem ainda tem salvo o cronograma de 2026 (só Grupo E) recebe o quadro novo
+      const velho = ["b6-pediatria","b6-obstetricia","b6-geriatria-emerg-clinicas","b6-anestesio-emerg-cirurgicas","b6-emergencias"].map((id, i) => ({ id, ordem: i + 1, nome: id, dataInicio: "2026-01-05", dataFim: "2026-03-04", especialidadeIds: [] }));
+      db.sequenciasAno["6º ano"] = velho;
+      const trocou = trocarSequenciaDeExemplo("6º ano");
+      return {
+        n: seq.length, opcoes: opcoes.slice().sort(), todosUmaVez,
+        a: deA.map(b => b.id), e0: deE[0].nome, f0: deF[0].id, f5: deF[5].id,
+        partesE: subdivisoesComDatas(deE[0]).map(p => [p.nome, p.dataInicio, p.dataFim]),
+        datas: [seq[0].dataInicio, seq[4].dataFim, seq[5].dataInicio, seq[9].dataFim],
+        trocou, depois: db.sequenciasAno["6º ano"].length,
+      };
+    });
+    assert.equal(r.n, 10);
+    assert.deepEqual(r.opcoes, ["A","B","C","D","E","F","G","H","I","J"]);
+    assert.ok(r.todosUmaVez, "cada grupo passa por cada estágio uma única vez");
+    assert.deepEqual(r.a, ["b6-anestesio","b6-emerg-cirurgicas","b6-geriatria","b6-emerg-clinicas","b6-cardio-neuro","b6-orto-neurocirurgia","b6-emerg-pediatricas","b6-enfermaria-pediatria","b6-neonatal","b6-obstetricia"]);
+    assert.equal(r.e0, "Emergências Cardiovasculares e PS de Neurologia");
+    assert.equal(r.f0, "b6-orto-neurocirurgia");
+    assert.equal(r.f5, "b6-anestesio", "no 2º semestre F–J vão para o Bloco 1");
+    // 04/01 a 31/01 = 28 dias, metade em cada unidade (E1/E2 trocam em 18/01)
+    assert.deepEqual(r.partesE, [["Emergências Cardiovasculares", "2027-01-04", "2027-01-17"], ["Pronto Socorro de Neurologia", "2027-01-18", "2027-01-31"]]);
+    assert.deepEqual(r.datas, ["2027-01-04", "2027-05-30", "2027-06-07", "2027-10-31"]);
+    assert.equal(r.trocou, true);
+    assert.equal(r.depois, 10);
+  } finally { await contexto.close(); }
 });
 
 test("questão respondida não volta em sessão nova antes do prazo da revisão espaçada", async () => {
