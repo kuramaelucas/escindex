@@ -876,3 +876,7 @@ Com os PDFs: 21 questões de AVC isquêmico (trombólise em até 4,5 h com tenec
 ## 02/12/2026 — Referências: PCDT de fibrose cística 2024, DAS 2025, ESGO-ESTRO-ESP 2025 e ESVS 2024
 
 Com os PDFs: 7 questões de fibrose cística (TIR duas vezes, a segunda até 30 dias; duas dosagens elevadas levam ao teste do suor, cloreto ≥ 60 mmol/L), 5 de via aérea difícil (plano A a D, 3+1 tentativas, videolaringoscópio de primeira linha, acesso cervical de emergência com bisturi), 14 de carcinoma endometrial (classificação molecular, sentinela no lugar da linfadenectomia sistemática, adjuvância por risco molecular) e 5 de aneurisma de aorta abdominal (reparo a partir de 55 mm no homem e 50 mm na mulher; vigilância de 40–49 mm anual na ESVS 2024, enquanto o gabarito brasileiro usa 6 meses para 4,5 cm). Nenhum gabarito mudou.
+
+## 07/12/2026 — referências da USP 2027
+
+Textos oficiais lidos: Baveno VII (q8), PCDT-IST 2022 Quadro 44 (q32), Manual de TB 2019 (q41, q96). A explicação da q96 foi corrigida pela pontuação oficial (PT 5–9 mm = 5 pontos; total 20, "pouco provável") e a questão saiu da lista de contestáveis. ISPAD 2026 (CAD) entrou em `ferramentas/edicoes-vigentes.json`; a q84 fica marcada para leitura. As demais seguem na fila de `referencias-a-conferir`.
