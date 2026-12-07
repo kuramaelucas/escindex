@@ -276,10 +276,16 @@ function tirarTodasDaFila(qual){
   const lista = qual==="suspeitas" ? ((state.filtroRota.suspeitasDados||{}).lista||[]).map(s=>s.q) : questoesDificeis();
   if(!lista.length) return;
   if(!confirm("Tirar "+lista.length+" "+flexionar(lista.length, "questão(ões)")+" da fila? Nenhuma questão é alterada; só deixa de aparecer aqui.")) return;
-  lista.forEach(q=>{ q.revisadaProfessor = true; });
+  lista.forEach(q=>{ q.revisadaProfessor = hojeISO(); registrarCorrecaoDaQuestao(q.id); nuvemMarcarQuestao(q.id); });
   saveState(); toast(lista.length+" "+flexionar(lista.length, "questão(ões) tirada(s)")+" da fila."); render();
 }
-function marcarRevisadaProfessor(qid){ getQuestao(qid).revisadaProfessor = true; saveState(); toast("Marcada como revisada pelo professor."); render(); }
+/* A marca guarda a DATA (antes era só true) e vai para todos: questão da pasta
+   dados/ vira correção (sobe e desce), a enviada pela plataforma sobe inteira. */
+function marcarRevisadaProfessor(qid){
+  getQuestao(qid).revisadaProfessor = hojeISO();
+  registrarCorrecaoDaQuestao(qid); nuvemMarcarQuestao(qid);
+  saveState(); toast("Mantida: a questão sai da fila de difíceis para toda a equipe."); render();
+}
 
 /* ==========================================================================
    23. RESIDENTE — Fila de Dúvidas

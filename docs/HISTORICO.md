@@ -876,3 +876,11 @@ Com os PDFs: 21 questões de AVC isquêmico (trombólise em até 4,5 h com tenec
 ## 02/12/2026 — Referências: PCDT de fibrose cística 2024, DAS 2025, ESGO-ESTRO-ESP 2025 e ESVS 2024
 
 Com os PDFs: 7 questões de fibrose cística (TIR duas vezes, a segunda até 30 dias; duas dosagens elevadas levam ao teste do suor, cloreto ≥ 60 mmol/L), 5 de via aérea difícil (plano A a D, 3+1 tentativas, videolaringoscópio de primeira linha, acesso cervical de emergência com bisturi), 14 de carcinoma endometrial (classificação molecular, sentinela no lugar da linfadenectomia sistemática, adjuvância por risco molecular) e 5 de aneurisma de aorta abdominal (reparo a partir de 55 mm no homem e 50 mm na mulher; vigilância de 40–49 mm anual na ESVS 2024, enquanto o gabarito brasileiro usa 6 meses para 4,5 cm). Nenhum gabarito mudou.
+
+## 07/12/2026 — férias, passagem de ano, flashcard centrado, simulado e difíceis lembrados
+
+- **Férias** (`05h`): fora de qualquer bloco por ≥ 7 dias e com estudo no ano, a sessão é 90% revisão do que a pessoa fez no ano (erros/chutes, vencidas, não vistas dos assuntos estudados) e 10% aquecimento do bloco com que o calendário seguinte começa (o 1º do próximo ano da faculdade, se o calendário ainda não virou). Antes, a sessão repetia o último bloco do ano.
+- **Passagem de ano** (Perfil): o cronograma recomeça (questões do bloco, conjuntos de 20 dos temas, releitura recomendada do resumo, que mostra quando foi lido); respostas, erros e revisão espaçada ficam. `u.anoLetivo`, nuvem `perfis.ano_letivo`.
+- Simulado trazido para o estudo geral sobe no perfil (`perfis.simulados_no_estudo`) e o botão mostra desde quando; "Manter (é difícil mesmo)" e a edição feita da fila viram correção da questão (`revisadaProfessor` com data) e somem da fila de toda a equipe.
+- Sessão de flashcards numa coluna centrada (cabeçalho e barra alinhados ao cartão).
+- Plano `docs/PROJETO-REVISAO-DOS-SIMULADOS.md`.

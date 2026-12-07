@@ -117,11 +117,13 @@ function baixarMeusDados(){
 }
 function salvarAnoFaculdade(){
   const u = usuarioAtual();
-  u.anoFaculdade = document.getElementById("perfilAno").value;
+  const anoAntes = u.anoFaculdade, anoDepois = document.getElementById("perfilAno").value;
+  const passou = registrarPassagemDeAno(u, anoAntes, anoDepois);
+  u.anoFaculdade = anoDepois;
   // a prova-alvo só existe no 6º ano e para Formado(a); do 3º ao 5º a data exata não vale
   if(!temProvaAlvo(u)) delete u.provaAlvoData;
   saveState();
-  toast("Ano da faculdade atualizado.");
+  toast(passou ? "Agora em "+anoDepois+": o cronograma recomeça (questões do bloco, conjuntos dos temas, releitura dos resumos). Suas respostas, seus erros e a revisão espaçada continuam." : "Ano da faculdade atualizado.");
   render();
 }
 /* O campo "Prova-alvo" do Perfil. No 6º ano e para Formado(a) a pessoa pode pôr

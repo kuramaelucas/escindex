@@ -209,6 +209,10 @@ alter table public.perfis add column if not exists modo_plataforma text;
 alter table public.perfis add column if not exists modo_inicio text;
 -- resumos marcados como lidos (Estudar › Resumos): { resumoId: 'AAAA-MM-DD' | false }
 alter table public.perfis add column if not exists resumos_lidos jsonb not null default '{}'::jsonb;
+-- simulados da equipe trazidos para o estudo geral: [{ simuladoId, data }]
+alter table public.perfis add column if not exists simulados_no_estudo jsonb not null default '[]'::jsonb;
+-- passagem de ano (codigo/05h): { inicio: 'AAAA-MM-DD', anteriores: [{ ano, de, ate }] }; nulo = nunca passou de ano na plataforma
+alter table public.perfis add column if not exists ano_letivo jsonb;
 -- meta semanal de questões (nula = meta diária)
 alter table public.perfis add column if not exists meta_questoes_semana integer;
 -- questões por sessão recomendada escolhidas pela pessoa (Ajustar meta); nulo = padrão da plataforma

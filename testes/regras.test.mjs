@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { subirServidor } from "./servidor.mjs";
 
 let navegador, comNuvem;
-before(async () => { navegador = await chromium.launch(); comNuvem = await subirServidor(); });
+before(async () => { navegador = await chromium.launch(process.env.ESC_CHROMIUM ? { executablePath: process.env.ESC_CHROMIUM } : {}); comNuvem = await subirServidor(); });
 after(async () => { await navegador?.close(); await comNuvem?.fechar(); });
 
 async function abrir(opcoes = {}){
@@ -1172,4 +1172,74 @@ test("duplicadas: mesmo caso clínico com pergunta diferente não é cópia; enu
   assert.equal(r.outraPergunta, false);
   assert.equal(r.mesmaComFormatacao, true);
   await contexto.close();
+});
+
+test("férias: fora de bloco, a sessão revisa o ano e dá 10% ao bloco que vem; aluno novo segue como antes", async () => {
+  const { pagina, contexto } = await abrir();
+  try {
+    await pagina.goto(comNuvem.url + "index.html"); await pronto(pagina);
+    const r = await pagina.evaluate(() => {
+      fazerLoginDemo("aluno");
+      const u = usuarioAtual();
+      db.respostas = db.respostas.filter(x => x.usuarioId !== u.id);
+      const blocos = blocosDoGrupo(getGrupoDoUsuario(u), u).sort((a,b)=>a.ordem-b.ordem);
+      const ultimo = blocos[blocos.length-1];
+      const real = CONFIG.hoje;
+      // dez dias depois do fim do último bloco, sem nada respondido: aluno novo, sem férias
+      CONFIG.hoje = () => new Date(somarDias(ultimo.dataFim, 10) + "T12:00:00");
+      const semEstudo = periodoDeFerias(u);
+      // estudou o ano: responde questões dos blocos, errando metade
+      const doAno = new Set(blocos.flatMap(assuntoIdsDoBloco));
+      questoesParaEstudo(u.id).filter(q => doAno.has(q.assuntoId)).slice(0, 120)
+        .forEach((q, i) => registrarResposta(u.id, q.id, i % 2 ? q.gabarito : (q.gabarito === "A" ? "B" : "A"), "certeza", 30, "pratica"));
+      // as respostas ficam com a data de "hoje" (simulado): voltam para dentro do ano
+      db.respostas.forEach(x => { if(x.usuarioId === u.id) x.data = somarDias(ultimo.dataFim, -30); });
+      _geracaoDb++;
+      const f = periodoDeFerias(u);
+      const sessao = f ? montarSessaoRecomendada(u.id, 20) : [];
+      const mistura = misturaEfetiva(u);
+      CONFIG.hoje = real;
+      return { semEstudo, ferias: !!f, proximo: f && f.proximo && f.proximo.nome, total: sessao.length,
+        previa: sessao.filter(it => it.origem === "previa").length,
+        todasDizemFerias: sessao.filter(it => it.origem !== "complemento").every(it => /Férias/.test(it.motivo)),
+        misturaFerias: !!mistura.ferias };
+    });
+    assert.equal(r.semEstudo, null);
+    assert.ok(r.ferias, "deveria estar de férias");
+    assert.equal(r.total, 20);
+    if(r.proximo) assert.ok(r.previa >= 1 && r.previa <= 3, "prévia do próximo bloco ~10%: " + r.previa);
+    assert.ok(r.todasDizemFerias);
+    assert.ok(r.misturaFerias);
+  } finally { await contexto.close(); }
+});
+
+test("passar de ano recomeça o cronograma sem apagar o histórico (respostas, revisão, resumo lido)", async () => {
+  const { pagina, contexto } = await abrir();
+  try {
+    await pagina.goto(comNuvem.url + "index.html"); await pronto(pagina);
+    const r = await pagina.evaluate(() => {
+      fazerLoginDemo("aluno");
+      const u = usuarioAtual();
+      u.anoFaculdade = "3º ano";
+      const q = questoesParaEstudo(u.id)[0];
+      registrarResposta(u.id, q.id, q.gabarito === "A" ? "B" : "A", "certeza", 30, "pratica");
+      db.respostas.forEach(x => { if(x.usuarioId === u.id) x.data = "2025-06-01"; });
+      u.resumosLidos = { "tema-x": "2025-06-02" };
+      _geracaoDb++;
+      const antes = respondidaNoAnoLetivo(u.id, q.id);
+      const voltando = registrarPassagemDeAno(u, "4º ano", "3º ano");   // voltar não recomeça nada
+      const passou = registrarPassagemDeAno(u, "3º ano", "4º ano");
+      return { antes, voltando, passou, depois: respondidaNoAnoLetivo(u.id, q.id), historico: jaFoiRespondida(u.id, q.id),
+        revisao: !!(db.revisoes[u.id] && db.revisoes[u.id][q.id]), lidoAntes: resumoLidoNoAnoAnterior(u, "tema-x"),
+        anteriores: u.anoLetivo.anteriores.map(a => a.ano) };
+    });
+    assert.equal(r.antes, true);
+    assert.equal(r.voltando, false);
+    assert.equal(r.passou, true);
+    assert.equal(r.depois, false);
+    assert.equal(r.historico, true);
+    assert.equal(r.revisao, true);
+    assert.equal(r.lidoAntes, "2025-06-02");
+    assert.deepEqual(r.anteriores, ["3º ano"]);
+  } finally { await contexto.close(); }
 });

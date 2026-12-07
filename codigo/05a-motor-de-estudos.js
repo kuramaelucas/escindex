@@ -394,6 +394,11 @@ function questoesParaEstudo(usuarioId, incluirGrupoId){
 function simuladoLiberadoParaEstudo(usuarioId, simuladoId){
   return (db.simuladosLiberados||[]).some(l=>l.usuarioId===usuarioId && l.simuladoId===simuladoId);
 }
+// quando a pessoa trouxe o simulado para o estudo (o botão lembra a data)
+function dataSimuladoNoEstudo(simuladoId){
+  const u = usuarioAtual(), l = u && (db.simuladosLiberados||[]).find(x=>x.usuarioId===u.id && x.simuladoId===simuladoId);
+  return (l && l.data) || null;
+}
 function idsReservadosParaSimulado(usuarioId){
   if(!_cacheReservadas || _cacheReservadas.geracao !== _geracaoDb) _cacheReservadas = { geracao:_geracaoDb, porUsuario:{} };
   let conj = _cacheReservadas.porUsuario[usuarioId];
@@ -423,7 +428,8 @@ function alternarSimuladoNoEstudo(simuladoId){
    venceu, e `embaralharSemRepetir` (para o complemento e a prática por
    assunto, que não podem ficar vazios) só recorre a elas em último caso. */
 function repeticaoPrematura(usuarioId, questaoId){
-  return jaFoiRespondida(usuarioId, questaoId) && !revisaoVencida(usuarioId, questaoId);
+  // feita antes da passagem de ano não trava o cronograma novo (05h); a revisão dela segue o prazo
+  return respondidaNoAnoLetivo(usuarioId, questaoId) && !revisaoVencida(usuarioId, questaoId);
 }
 function semRepeticaoPrematura(usuarioId, pool){ return pool.filter(q=>!repeticaoPrematura(usuarioId, q.id)); }
 function embaralharSemRepetir(usuarioId, pool){
@@ -969,6 +975,11 @@ function misturaEfetiva(usuario){
   const anteriores = assuntosDeAnosAnteriores(usuario.id);
   const indice = blocoAtual ? Math.max(0, blocoAtual.ordem-1) : 0;
 
+  const ferias = periodoDeFerias(usuario);
+  if(ferias){
+    const previa = ferias.proximo ? CONFIG.ferias.fracaoProximoBloco : 0;
+    return {atual:0, revisaoPassados:1-previa, previaFuturos:previa, ajustada:false, temAnteriores:anteriores.length>0, indiceBloco:indice, ferias:true, explicacao:explicacaoFerias(ferias)};
+  }
   // sem calendário (formado sem grupo, ou grupo só para dividir questões) não
   // há "bloco atual": a sessão é revisão e matéria ainda não vista, ver
   // montarSessaoSemCalendario
@@ -1008,7 +1019,7 @@ function partesDaRevisaoEspacada(usuarioId, assuntos){
   const dosAssuntos = new Set(assuntos || assuntosParaRevisao(usuario));
   const vencidas = questoesRevisaoEspacadaVencidas(usuarioId).filter(v => !assuntos || dosAssuntos.has(v.questao.assuntoId));
   return {
-    novas: questoesParaEstudo(usuarioId).filter(q => dosAssuntos.has(q.assuntoId) && !jaFoiRespondida(usuarioId, q.id)),
+    novas: questoesParaEstudo(usuarioId).filter(q => dosAssuntos.has(q.assuntoId) && !respondidaNoAnoLetivo(usuarioId, q.id)),
     erros: vencidas.filter(v => v.motivo === "erro"),
     decaimentos: vencidas.filter(v => v.motivo === "decaimento"),
   };

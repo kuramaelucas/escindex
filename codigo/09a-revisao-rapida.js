@@ -410,7 +410,10 @@ function renderFlashcardEmSessao(s){
      passar para o próximo) refazia a animação e o cartão "rodava" sozinho. */
   const girar = !!(s.animarVirada && s.virado);
   s.animarVirada = false;
-  return `
+  /* .flash-sessao: o cabeçalho, a barra e o porquê na mesma coluna do cartão.
+     Soltos na largura da página, ficavam colados à esquerda enquanto o
+     cartão ia para o meio, e a tela toda parecia torta para a esquerda. */
+  return `<div class="flash-sessao">
   <div class="flex justify-between items-center mb-2">
     <div class="text-sm muted">Cartão ${s.indice+1} de ${s.cartoes.length}</div>
     <button class="btn btn-ghost btn-sm" onclick="sairDaSessaoFlash()">Sair</button>
@@ -437,7 +440,7 @@ function renderFlashcardEmSessao(s){
   <p class="text-xs muted mt-1" style="text-align:center;max-width:640px;margin-left:auto;margin-right:auto">Responda com honestidade: o intervalo do cartão depende disso, e enganar o algoritmo aqui só faz você revisar na véspera da prova o que devia ter fixado agora.</p>`
   : `<p class="text-xs muted mt-2" style="text-align:center">Tente lembrar antes de virar — é a tentativa, e não a leitura, que fixa.</p>`}
   ${cartao.origem==="questao" ? `<div class="flex justify-center mt-2"><button class="btn btn-ghost btn-sm" onclick="abrirQuestaoCompleta('${cartao.questaoId}')">${iconeSvg("search")} Ver a questão inteira</button></div>` : ""}
-  <div class="dica-arrastar">${iconeSvg("swipe")}<span>arraste para o lado para passar de cartão</span></div>`;
+  <div class="dica-arrastar">${iconeSvg("swipe")}<span>arraste para o lado para passar de cartão</span></div></div>`;
 }
 function renderFlashcardsResumo(s){
   const cont = {naolembrei:0, quase:0, sabia:0};

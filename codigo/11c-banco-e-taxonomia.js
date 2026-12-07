@@ -535,6 +535,10 @@ function salvarQuestaoFormulario(qid, forcar){
     }
     // explicação mudou: a justificativa passa a ser deste mês (ver mesDaJustificativa)
     if((atual.explicacaoGeral||"") !== (dados.explicacaoGeral||"")) dados.justificativaEm = hojeISO().slice(0, 7);
+    // editada enquanto estava na fila de difíceis: a equipe já respondeu a ela,
+    // então sai da fila (lembrada para todos pela correção) em vez de voltar
+    // sempre que alguém abrir a fila de novo
+    if(!atual.revisadaProfessor && questoesDificeis().some(x=>x.id===atual.id)) dados.revisadaProfessor = hojeISO();
     Object.assign(atual, dados);
     // questão da pasta dados/: o conserto vira correção, sobe e desce para
     // todos (Questões para Atualizar, seção 26-D); as outras sobem inteiras

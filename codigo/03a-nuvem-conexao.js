@@ -400,6 +400,12 @@ function nuvemAplicarPerfilLocal(p){
   if(Array.isArray(p.avisos_lidos)) u.avisosLidos = [...new Set([...(u.avisosLidos || []), ...p.avisos_lidos])];
   if(p.resumos_lidos && typeof p.resumos_lidos === "object" && !Array.isArray(p.resumos_lidos)) mesclarResumosLidos(u, p.resumos_lidos);
   mesclarEscolhasDoPerfil(u, p);
+  // coluna ausente (banco sem o esquema.sql novo) não decide; com mudança local por subir, vale a deste aparelho
+  if(Array.isArray(p.simulados_no_estudo) && !grupoLocalPendente){
+    db.simuladosLiberados = (db.simuladosLiberados || []).filter(l => l.usuarioId !== u.id)
+      .concat(p.simulados_no_estudo.filter(l => l && l.simuladoId).map(l => ({ usuarioId: u.id, simuladoId: l.simuladoId, data: l.data || null })));
+  }
+  if("ano_letivo" in p && !grupoLocalPendente){ if(p.ano_letivo && p.ano_letivo.inicio) u.anoLetivo = p.ano_letivo; else delete u.anoLetivo; }
   u.lembreteMetaAtivo = !!p.lembrete_meta_ativo;
   if(p.lembrete_meta_horario) u.lembreteMetaHorario = p.lembrete_meta_horario;
   if(!u.criadoEm) u.criadoEm = (p.criado_em || "").slice(0,10) || hojeISO();
@@ -492,6 +498,10 @@ function linhaDoPerfil(usuario){
     ordem_estagios: usuario.ordemEstagios || {},
     avisos_lidos: usuario.avisosLidos || [],
     resumos_lidos: Object.assign({}, usuario.resumosLidos || {}, usuario.resumosLidosEm ? { "~em": usuario.resumosLidosEm } : {}),
+    // simulados da equipe que a pessoa trouxe para o estudo geral: sem subir,
+    // a escolha ficava só no aparelho e o simulado "voltava" a ficar de fora
+    simulados_no_estudo: (db.simuladosLiberados || []).filter(l => l.usuarioId === usuario.id).map(l => ({ simuladoId: l.simuladoId, data: l.data || null })),
+    ano_letivo: usuario.anoLetivo || null,
   };
 }
 function nuvemConferirPerfil(){
