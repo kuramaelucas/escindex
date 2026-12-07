@@ -3,7 +3,7 @@
 > Gerado por `npm run publicar` a partir do próprio conteúdo — **não edite**. A ordem é a de
 > carga (`dados/manifesto.js`). Para o detalhe de uma prova ou questão sem abrir arquivo: `npm run dados`.
 
-**Total:** 12438 questões (9605 reais, 2833 autorais), 943 cartões, 237 assuntos, 7 simulado(s), 169 arquivos.
+**Total:** 12538 questões (9705 reais, 2833 autorais), 943 cartões, 237 assuntos, 7 simulado(s), 170 arquivos.
 
 | Arquivo | O que é | Itens | Observações |
 | --- | --- | ---: | --- |
@@ -150,6 +150,7 @@
 | `prova-usprp-2027.js` | USP-RP (FMRP) 2027 | 100 questões |  |
 | `prova-unifesp-2027.js` | UNIFESP-EPM 2027 | 100 questões |  |
 | `prova-iamspe-2027.js` | IAMSPE 2027 — Residência Médica, Acesso Direto (Edital 02/2026) | 100 questões |  |
+| `prova-usp-2027.js` | USP-SP (FMUSP) 2027 — Residência Médica, Áreas Básicas e Acesso Direto | 100 questões |  |
 | `banco-simulado-didatico-epm.js` | SIMULADO DIDÁTICO EPM — 100 questões autorais (base: UNIFESP-EPM 2022 a 2026) | 100 questões |  |
 | `banco-didatico-grad-malaria.js` | Esc — Banco Didático 2026 | 27 questões | 3 anulada(s) |
 | `banco-didatico-grad-tuberculose.js` | Esc — Banco Didático 2026 | 182 questões | 9 anulada(s); 6 esperando figura |
