@@ -263,6 +263,40 @@ test("6º ano (quadro de 2027): dez grupos A–J, cada um passa uma vez por est�
   } finally { await contexto.close(); }
 });
 
+test("6º ano: o aluno do calendário da faculdade é perguntado uma vez em que grupo está; quem é de outra escola ou de outro ano não", async () => {
+  const { pagina, contexto } = await abrir();
+  try {
+    await pagina.clock.setFixedTime(new Date("2027-01-20T15:00:00Z"));
+    await pagina.goto(comNuvem.url + "index.html"); await pronto(pagina);
+    const r = await pagina.evaluate(() => {
+      fazerLoginDemo("aluno"); fecharModal();
+      const eu = usuarioAtual();
+      eu.anoFaculdade = "5º ano";
+      const no5 = perguntarGrupoDoCalendario({ mesmoComAutomacao: true });
+      eu.anoFaculdade = "6º ano";
+      const abriu = perguntarGrupoDoCalendario({ mesmoComAutomacao: true });
+      const texto = document.getElementById("modalOverlayAtivo").innerText;
+      const opcoes = [...document.querySelectorAll("#grupoDoCalendario option")].map(o => o.textContent);
+      const g = opcoesRodizio("6º ano").find(o => o.rotulo === "G");
+      confirmarGrupoDoCalendario(String(g.deslocamento)); fecharModal();
+      const grupo = getGrupoDoUsuario(eu);
+      const blocos = blocosDoGrupo(grupo, eu);
+      const deNovo = perguntarGrupoDoCalendario({ mesmoComAutomacao: true });
+      const outra = { id: "u-outra", papel: "aluno", anoFaculdade: "6º ano", faculdade: "Outra" };
+      return { no5, abriu, texto, nOpcoes: opcoes.length, primeira: opcoes[0], rotulo: rotuloDoGrupo(grupo, eu), inicio: blocos[0].id, deNovo, outra: precisaConfirmarGrupoDoCalendario(outra) };
+    });
+    assert.equal(r.no5, false);
+    assert.equal(r.abriu, true);
+    assert.match(r.texto, /04\/01\/2027 a 31\/10\/2027/);
+    assert.equal(r.nOpcoes, 11, "Escolha… + dez grupos");
+    assert.equal(r.primeira, "Escolha…", "nada vem marcado");
+    assert.match(r.rotulo, /Grupo G/);
+    assert.equal(r.inicio, "b6-emerg-pediatricas");
+    assert.equal(r.deNovo, false, "uma vez por edição do calendário");
+    assert.equal(r.outra, false);
+  } finally { await contexto.close(); }
+});
+
 test("questão respondida não volta em sessão nova antes do prazo da revisão espaçada", async () => {
   const { pagina, contexto } = await abrir();
   try {

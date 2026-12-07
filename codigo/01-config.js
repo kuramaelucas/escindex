@@ -247,6 +247,11 @@ const CONFIG = {
      falhas" (06e) e o cartão "Seu tema" do Início (05g) esperam a fase 3, que reparte a meta por
      tema — sem ela o cartão prometeria um cronograma que a sessão recomendada ainda não segue. */
   integracaoResumos: { posLeitura: true, modoDeInicio: false, cicloNoInicio: false },
+  /* Calendário novo, grupo perguntado de novo: quando a faculdade publica o quadro de um ano
+     com outras letras (6º ano de 2027: grupos A–J, antes só o E), a turma guardada pode
+     apontar para o grupo errado sem a pessoa saber. Os anos listados aqui perguntam
+     uma vez por edição do calendário (ver perguntarGrupoDoCalendario, 10b). */
+  confirmarGrupoDoCalendario: { anos: ["6º ano"] },
   cronogramaDoSextoAno: { anos: ["6º ano"], questoesNoSistema: 30, pesoExtras: 10, sessaoMinimaDeProva: 10 },
   /* Com a prova-alvo por perto, a revisão espaçada não pode empurrar uma
      questão ou cartão para depois da prova: o intervalo agendado passa a ser

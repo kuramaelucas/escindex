@@ -1117,3 +1117,62 @@ function praticarMinhaParteDoSubgrupo(id){
   if(!minhas.length){ toast("Você não tem questões nesta divisão.", "err"); return; }
   iniciarSessaoComLista(minhas.map(q=>({questaoId:q.id, motivo:"Minha parte — "+sg.nome})), "pratica");
 }
+
+/* ---------- QUAL É O SEU GRUPO NESTE CALENDÁRIO? -------------------------
+   Quando o quadro de um ano muda de edição (6º ano de 2027: dez grupos, A–J,
+   onde antes só havia o Grupo E), a turma que a pessoa tinha guardada pode
+   cair num grupo que ela não escolheu — a antiga "primeira turma" virou o
+   Grupo A. Por isso quem segue esse calendário responde uma vez, por edição
+   (a data de início do quadro), em que grupo está. Mesmas regras das outras
+   perguntas de primeira vez (06c): só aluno, nunca por cima de outra janela. */
+function edicaoDoCalendario(ano){
+  const seq = sequenciaDoAno(ano);
+  return seq.length ? ano + "@" + seq.map(b => b.dataInicio).sort()[0] : "";
+}
+function precisaConfirmarGrupoDoCalendario(u){
+  if(!u || u.papel !== "aluno" || state.modoAluno) return false;
+  if(!(CONFIG.confirmarGrupoDoCalendario.anos || []).includes(u.anoFaculdade)) return false;
+  if(!segueCalendarioDaFaculdade(u) || !temCalendarioProprio(u.anoFaculdade)) return false;
+  // grupo com calendário próprio não depende do quadro da faculdade
+  if(grupoComCalendarioProprio(getGrupoDoUsuario(u))) return false;
+  if(opcoesRodizio(u.anoFaculdade).length < 2) return false;
+  return u.grupoDoCalendarioConfirmado !== edicaoDoCalendario(u.anoFaculdade);
+}
+function perguntarGrupoDoCalendario(opts){
+  opts = opts || {};
+  const u = usuarioAtual();
+  if(!precisaConfirmarGrupoDoCalendario(u)) return false;
+  if(!opts.mesmoComAutomacao && typeof navigator !== "undefined" && navigator.webdriver) return false;
+  if(document.getElementById("modalOverlayAtivo")) return false;
+  const ano = u.anoFaculdade;
+  const seq = sequenciaDoAno(ano);
+  const inicio = seq.map(b => b.dataInicio).sort()[0], fim = seq.map(b => b.dataFim).sort().pop();
+  /* nada vem marcado: a turma guardada pode ser a de antes do quadro novo (o
+     antigo "Grupo E" virou o primeiro da lista, hoje Grupo A) */
+  abrirModal(`<div class="modal-header"><h3>Em qual grupo você está no ${escapeHtml(ano)}?</h3></div>
+    <p class="text-sm muted">A faculdade publicou o calendário do ${escapeHtml(ano)} (${formatDataBR(inicio)} a ${formatDataBR(fim)}), com os grupos de ${escapeHtml(opcoesRodizioPorLetra(ano).map(o => o.rotulo).join(", "))}. Cada grupo passa pelos estágios numa ordem diferente, e é pelo seu grupo que a plataforma sabe qual estágio você faz agora e que matéria colocar na sessão.</p>
+    <div class="field mt-2"><label class="label" for="grupoDoCalendario">Seu grupo</label>
+      <select class="select" id="grupoDoCalendario"><option value="">Escolha…</option>${opcoesRodizioPorLetra(ano).map(o => `<option value="${o.deslocamento}">${escapeHtml(tituloOpcaoRodizio(o))}</option>`).join("")}</select>
+    </div>
+    <div class="flex gap-1 mt-2 quebra">
+      <button class="btn btn-primary" onclick="confirmarGrupoDoCalendario(document.getElementById('grupoDoCalendario').value)">Confirmar meu grupo</button>
+      <button class="btn btn-secondary" onclick="confirmarGrupoDoCalendario(null)">Ainda não sei</button>
+    </div>
+    <p class="text-xs muted mt-2">Dá para trocar depois em Meu Grupo. Nas unidades de 2 semanas, se você é do subgrupo 2, inverta a ordem dos estágios lá.</p>`);
+  const overlay = document.getElementById("modalOverlayAtivo");
+  if(overlay) overlay.onclick = null;
+  return true;
+}
+/* "Ainda não sei" também encerra a pergunta desta edição: insistir a cada
+   entrada atrapalharia quem não tem a letra ainda; Meu Grupo segue pedindo. */
+function confirmarGrupoDoCalendario(deslocamento){
+  const u = usuarioAtual();
+  if(!u) return;
+  if(deslocamento !== null && deslocamento === ""){ toast("Escolha o seu grupo na lista (ou toque em “Ainda não sei”).", "err"); return; }
+  u.grupoDoCalendarioConfirmado = edicaoDoCalendario(u.anoFaculdade);
+  fecharModal();
+  if(deslocamento !== null) entrarNaTurmaDoRodizio(deslocamento);
+  else { saveState(); render(); }
+  // as perguntas de primeira vez seguintes e o tutorial que elas adiaram
+  if(!perguntarModoDeInicio()) mostrarTutorialAoEntrar();
+}
