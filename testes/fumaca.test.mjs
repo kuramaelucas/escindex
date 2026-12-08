@@ -55,7 +55,7 @@ async function abrir(base, { largura = 1280 } = {}){
 async function visitarTodasAsTelas(pagina, erros){
   const rotas = await pagina.evaluate(() => {
     const u = usuarioAtual();
-    return navItemsParaPapel(u.papel).map(i => i.id).concat(["perfil", "livro-ouro"]);
+    return navItemsParaPapel(u.papel).map(i => i.id).concat(["perfil"]);
   });
   assert.ok(rotas.length > 3, "o menu deveria ter várias telas");
   for(const rota of rotas){

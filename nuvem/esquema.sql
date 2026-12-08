@@ -213,6 +213,7 @@ alter table public.perfis add column if not exists resumos_lidos jsonb not null 
 alter table public.perfis add column if not exists simulados_no_estudo jsonb not null default '[]'::jsonb;
 -- passagem de ano (codigo/05h): { inicio: 'AAAA-MM-DD', anteriores: [{ ano, de, ate }] }; nulo = nunca passou de ano na plataforma
 alter table public.perfis add column if not exists ano_letivo jsonb;
+alter table public.perfis add column if not exists preferencias jsonb;  -- tutorial já visto/oculto e data do último backup, entre aparelhos
 -- meta semanal de questões (nula = meta diária)
 alter table public.perfis add column if not exists meta_questoes_semana integer;
 -- questões por sessão recomendada escolhidas pela pessoa (Ajustar meta); nulo = padrão da plataforma

@@ -64,10 +64,12 @@ function controleSalvarConfig(parcial){
   controleIniciar();
 }
 function renderCardControle(){
+  // Só aparece com controle conectado: sem ele a opção não serve para nada e só ocupava o Perfil.
+  if(!controleConectados().length) return "";
   const c = controleConfig();
   return `<div class="card mt-2" style="max-width:460px">
     <div class="card-title">Controle de videogame</div>
-    <p class="text-sm muted">Com um controle conectado (aperte um botão para o navegador reconhecê-lo), Start abre o menu lateral e as setas andam pelos botões de cada tela; nas questões, as setas rolam e trocam de questão, e os botões da direita escolhem a alternativa e a confiança. ${controleConectados().length ? "<strong>Há um controle conectado agora.</strong>" : "Nenhum controle conectado agora."} Esta opção vale só neste aparelho.</p>
+    <p class="text-sm muted">Com um controle conectado (aperte um botão para o navegador reconhecê-lo), Start abre o menu lateral e as setas andam pelos botões de cada tela; nas questões, as setas rolam e trocam de questão, e os botões da direita escolhem a alternativa e a confiança. <strong>Há um controle conectado agora.</strong> Esta opção vale só neste aparelho.</p>
     <label class="checkbox-row mt-1"><input type="checkbox" ${c.ativo?"checked":""} onchange="controleSalvarConfig({ativo:this.checked})"><span>Usar o controle quando conectado</span></label>
     <div class="field mt-1"><label class="label" for="controleVelocidade">Velocidade da rolagem</label>
       <select class="input" id="controleVelocidade" style="max-width:200px" onchange="controleSalvarConfig({velocidade:this.value})">
@@ -124,9 +126,12 @@ function controleIniciar(){
 }
 window.addEventListener("gamepadconnected", function(){
   controleIniciar();
+  controleRedesenharPerfil();
   if(!controleEstado.avisou && controleConfig().ativo){ controleEstado.avisou = true; toast("Controle conectado: os botões aparecem nas alternativas."); }
 });
-window.addEventListener("gamepaddisconnected", function(){ controleAtualizarClasse(); });
+window.addEventListener("gamepaddisconnected", function(){ controleAtualizarClasse(); controleRedesenharPerfil(); });
+// O cartão do Perfil depende de haver controle: aparece e some junto com ele.
+function controleRedesenharPerfil(){ if(typeof db !== "undefined" && db && state.route === "perfil") render(); }
 
 /* Um laço só, e só enquanto há controle: sem ele nada roda. A leitura é por
    quadro porque a Gamepad API não avisa quando um botão muda, só entrega o

@@ -157,6 +157,9 @@ function mostrarTodasAsEscondidasConfirmado(){
 /* "Praticar" vem de telas de revisão (assunto vencido, pior desempenho): aqui
    o que está para revisar vem antes das inéditas. */
 function praticarAssunto(assuntoId){
+  perguntarLerResumoAntes([assuntoId], () => praticarAssuntoSemPerguntar(assuntoId));
+}
+function praticarAssuntoSemPerguntar(assuntoId){
   const itens = montarConjuntoEmCamadas(usuarioAtual().id, questoesDoConjuntoRapido(assuntoId, [], []), CONJUNTO_RAPIDO_SUGESTAO, "Revisão do assunto", true);
   iniciarSessaoComLista(itens, "pratica");
 }

@@ -1,8 +1,8 @@
-/* codigo/09e-resumos.js — Resumos (Beta) (seção 14-B): o caderno de estudo adaptativo de resumos/, dentro de Estudar.
+/* codigo/09e-resumos.js — Resumos (seção 14-B): o caderno de estudo adaptativo de resumos/, dentro de Estudar.
    Scripts comuns carregados em ordem pelo index.html (ESC_ARQUIVOS): o que se declara aqui vale nos outros arquivos. Guia: CLAUDE.md. */
 
 /* ==========================================================================
-   14-B. RESUMOS (BETA) — o livro-texto que se marca pelo erro de quem lê
+   14-B. RESUMOS — o livro-texto que se marca pelo erro de quem lê
    ==========================================================================
    O conteúdo mora em resumos/ (regras em resumos/LEIA-ME.md), fora de dados/:
    o catálogo (resumos/catalogo.js) só chega quando a pessoa abre a tela, e
@@ -333,6 +333,26 @@ function htmlResumosDosPontosFracos(u){
     ${fracos.map(x => `<div class="flex justify-between items-center gap-1 card-flat mb-1"><span class="text-sm">${escapeHtml(x.r.titulo)} <span class="text-xs muted">(erro em ${Math.round(x.e.e / x.e.n * 100)}% de ${x.e.n})${resumoLidoEm(u, x.r.id) ? " · lido em " + formatDataBR(resumoLidoEm(u, x.r.id)) : ""}</span></span>
       <button class="btn btn-secondary btn-sm" onclick="lerResumoDoAssunto(${argJs(x.r.id)})">${iconeSvg("book")} Ler resumo</button></div>`).join("")}</div>`;
 }
+/* O cronograma no topo da lista: o tema de agora, os próximos e os que já passaram
+   (cronogramaDosResumos, 05g). Clique leva ao resumo. */
+const ETAPAS_DO_CRONOGRAMA = { agora: ["badge-accent", "Agora no cronograma"], proximo: ["badge-amber", "Próximo"], passou: ["badge-muted", "Já passou"] };
+function _seloDoCronograma(etapa){
+  const e = ETAPAS_DO_CRONOGRAMA[etapa];
+  return e ? `<span class="badge ${e[0]}">${e[1]}</span>` : "";
+}
+function _htmlCronogramaDosResumos(crono, cat){
+  if(!crono || !(crono.atual.length || crono.proximos.length || crono.passados.length)) return "";
+  const nome = id => { const r = cat.find(x => x.id === id); return r ? r.titulo : id; };
+  const links = ids => ids.map(id => `<button class="link-btn" onclick="abrirResumo(${argJs(id)})">${escapeHtml(nome(id))}</button>`).join(" · ");
+  const linha = (rotulo, ids) => ids.length ? `<div class="text-sm mt-1"><strong>${rotulo}</strong> ${links(ids)}</div>` : "";
+  const cal = crono.como === "calendario";
+  return `<div class="card mb-2 resumos-cronograma"><div class="card-title">${iconeSvg("calendar")} Resumos no seu cronograma</div>
+    <p class="text-xs muted">${cal ? "Pelo seu calendário de blocos: os temas do bloco de agora, os do próximo bloco e os dos blocos que já passaram." : "Pela sua trilha: tema com as questões planejadas já feitas conta como passado; o primeiro em aberto é o de agora."}</p>
+    ${linha(cal ? "Agora (" + escapeHtml(crono.nomeAtual || "bloco atual") + "):" : "Agora:", crono.atual)}
+    ${linha(cal ? "Próximo bloco" + (crono.nomeProximo ? " (" + escapeHtml(crono.nomeProximo) + ")" : "") + ":" : "Próximos:", crono.proximos)}
+    ${crono.passados.length ? `<details class="mt-1"><summary class="text-sm"><strong>Já passaram</strong> (${crono.passados.length})</summary><div class="text-sm mt-1">${links(crono.passados)}</div></details>` : ""}
+  </div>`;
+}
 function lerResumoDoAssunto(id){
   navigate("resumos");
   abrirResumo(id);
@@ -342,7 +362,7 @@ function renderResumos(){
   const cat = catalogoDeResumos();
   if(!cat){
     _carregarScriptDeResumo("catalogo").then(() => { if(state.route === "resumos") render(); });
-    return `<div class="page-header"><h2>Resumos <span class="badge badge-accent">Beta</span></h2></div><div class="empty-state">Carregando os resumos…</div>`;
+    return `<div class="page-header"><h2>Resumos</h2></div><div class="empty-state">Carregando os resumos…</div>`;
   }
   const id = state.filtroRota.resumoAberto;
   if(!id || !cat.find(x => x.id === id)) return _renderListaDeResumos(cat);
@@ -430,16 +450,17 @@ function _renderListaDeResumos(cat){
   itens.forEach(it => { const k = it.area ? it.area.id : ""; (grupos[k] = grupos[k] || []).push(it); });
   const chaves = Object.keys(grupos).sort((a, b) => (a === "") - (b === "") || ordemDasAreas.indexOf(a) - ordemDasAreas.indexOf(b));
   const lidos = itens.filter(it => it.lido).length;
+  const crono = cronogramaDosResumos(u);
   const cartao = it => `<div class="card mb-1">
       <div class="flex justify-between items-center gap-2 quebra">
         <div class="cresce-220"><div class="text-xs muted">${escapeHtml(it.r.area || "")}</div>
-          <div class="card-title">${escapeHtml(it.r.titulo)} ${_marcaDoResumo(it.t)}</div>
+          <div class="card-title">${escapeHtml(it.r.titulo)} ${_marcaDoResumo(it.t)} ${_seloDoCronograma(etapaDoResumoNoCronograma(crono, it.r.id))}</div>
           <div class="text-xs muted">${it.t === null ? "Você ainda não respondeu questões deste assunto" : RESUMO_NOMES[_nivelDoResumo(it.t)] + " — " + it.e + " " + plural(it.e, "erro", "erros") + " em " + it.n + " " + plural(it.n, "questão", "questões") + " (" + Math.round(it.t * 100) + "%)"}${it.lido ? " · <strong>lido em " + formatDataBR(it.lido) + "</strong>" : " · nunca lido"}</div></div>
         <button class="btn ${it.lido ? "btn-secondary" : "btn-primary"} btn-sm" onclick="abrirResumo(${argJs(it.r.id)})">${it.lido ? "Reler" : "Ler"}</button>
       </div></div>`;
-  return `<div class="page-header"><h2>Resumos <span class="badge badge-accent">Beta</span></h2>
+  return `<div class="page-header"><h2>Resumos</h2>
     <p>Textos de estudo escritos a partir das questões de prova. Cada parte do texto é ligada às questões que ela responde, e a cor mostra onde você mais erra.</p></div>
-    <div class="card-flat mb-2 text-sm">${iconeSvg("alert")} Em teste: o texto ainda está sendo conferido nas fontes primárias. Achou erro ou tem sugestão? Dentro do resumo há um botão de feedback.</div>
+    ${_htmlCronogramaDosResumos(crono, cat)}
     <div class="flex justify-between items-center gap-1 quebra mb-2">
       <span class="text-sm muted">${lidos} de ${itens.length} ${plural(itens.length, "resumo lido", "resumos lidos")}</span>
       <label class="text-sm flex items-center gap-1">Ordem
@@ -563,6 +584,7 @@ function _renderCaderno(r){
         <button class="btn btn-ghost btn-sm" onclick="mudarFonteDoResumo(-1)" aria-label="Diminuir a letra">A−</button>
         <button class="btn btn-ghost btn-sm" onclick="mudarFonteDoResumo(1)" aria-label="Aumentar a letra">A+</button>
         <button class="btn btn-ghost btn-sm" onclick="abrirModalFeedback(${argJs(r.id)})">${iconeSvg("message")} Feedback</button>
+        <button class="btn btn-secondary btn-sm" onclick="pularParaAsQuestoesDoResumo(${argJs(r.id)})" title="Começar as questões do tema sem ler o resumo">${iconeSvg("play")} Ir para as questões</button>
       </div>
     </div>
     <div class="resumo-layout${_sumarioDoResumoFechado() ? " lateral-fechada" : ""}">
@@ -572,7 +594,7 @@ function _renderCaderno(r){
       <ol>${sumario}</ol>
     </aside>
     <article class="resumo-caderno" style="--resumo-escala:${RESUMO_ESCALAS[_indiceDaFonteDoResumo()]}">
-      <div class="resumo-rotulo">Resumo <span class="badge badge-accent">Beta</span></div>
+      <div class="resumo-rotulo">Resumo</div>
       <h1 class="resumo-titulo">${escapeHtml(r.titulo)}</h1>
       <div class="resumo-aluno">
         ${_resumoUltimas
@@ -636,4 +658,108 @@ function _htmlSecaoDoResumo(r, cap, numero, { f, t }){
     ${_htmlDiretrizesDaSecao(r, f)}
     ${f.conferir ? `<div class="resumo-conferir">Texto ainda a conferir na fonte primária.</div>` : ""}
   </section>`;
+}
+
+/* ---------------------------- ler o resumo antes? ----------------------------
+   Na Revisão (Praticar um assunto) e na trilha que corrige as fraquezas, escolher
+   o assunto pergunta se a pessoa quer ler o resumo antes. Nada trava: "Ir direto
+   para as questões" segue como antes. O catálogo chega sob demanda; sem resumo
+   para nenhum dos assuntos, a pergunta não aparece. */
+let _depoisDoResumoAntes = null;   // a ação guardada enquanto a janela pergunta (os botões são onclick inline)
+function perguntarLerResumoAntes(assuntoIds, continuar){
+  if(!catalogoDeResumos()){
+    _carregarScriptDeResumo("catalogo").then(ok => { if(ok && catalogoDeResumos()) perguntarLerResumoAntes(assuntoIds, continuar); else continuar(); });
+    return;
+  }
+  const vistos = new Set(), resumos = [];
+  (assuntoIds || []).forEach(a => { const r = resumoDoAssunto(a); if(r && !vistos.has(r.id)){ vistos.add(r.id); resumos.push(r); } });
+  if(!resumos.length){ continuar(); return; }
+  _depoisDoResumoAntes = continuar;
+  const u = usuarioAtual();
+  abrirModalTitulado("Ler o resumo antes?", `
+    <p class="text-sm muted">${resumos.length === 1 ? "Este assunto tem resumo" : "Estes assuntos têm resumo"}: ler antes ajuda a acertar pelo motivo certo. Depois de ler, volte e comece as questões — ou vá direto, se preferir.</p>
+    ${resumos.slice(0, 6).map(r => `<div class="flex justify-between items-center gap-1 card-flat mb-1"><span class="text-sm">${escapeHtml(r.titulo)}${resumoLidoEm(u, r.id) ? ` <span class="text-xs muted">· lido em ${formatDataBR(resumoLidoEm(u, r.id))}</span>` : ""}</span>
+      <button class="btn btn-secondary btn-sm" onclick="fecharModal();lerResumoDoAssunto(${argJs(r.id)})">${iconeSvg("book")} Ler o resumo</button></div>`).join("")}
+    <div class="flex gap-1 mt-2"><button class="btn btn-primary" onclick="seguirSemLerResumo()">${iconeSvg("play")} Ir direto para as questões</button></div>`);
+}
+function seguirSemLerResumo(){
+  const f = _depoisDoResumoAntes; _depoisDoResumoAntes = null;
+  fecharModal();
+  if(f) f();
+}
+
+/* ---------------------------- a seção do resumo, ao lado da questão ----------------------------
+   Respondida a questão (trilha, revisão, sessão), "Ver no resumo" abre uma janela pequena
+   só com a seção do resumo ligada àquela questão e o parágrafo que a explica em destaque.
+   A seção vem da ligação do autor ([[frase|q-id]] ou a lista `questoes` da seção); sem
+   ligação, o palpite pelo texto da questão (_localizarErros), e a janela diz que é palpite. */
+function botaoVerNoResumo(q){
+  if(!q || !q.assuntoId) return "";   // resumoDoAssunto pede o catálogo na 1ª vez e redesenha
+  const r = resumoDoAssunto(q.assuntoId);
+  return r ? `<button class="btn btn-secondary btn-sm" onclick="abrirSecaoDoResumoDaQuestao(${argJs(q.id)})" title="A parte do resumo «${escapeHtml(r.titulo)}» que explica esta questão">${iconeSvg("book")} Ver no resumo</button>` : "";
+}
+function _secaoDaQuestaoNoResumo(r, qid){
+  for(const d of r.doencas) for(const f of d.fragmentos){
+    const brutos = [f.prosa || "", f.texto || ""].join("\n");
+    if((f.questoes || []).includes(qid) || (f.casos || []).includes(qid) || _partesDoTrechoDeResumo(brutos).frases.some(fr => fr.ids.includes(qid))) return { d, f, palpite: false };
+  }
+  const achado = _localizarErros(r, [qid])[qid];
+  if(achado){ const d = r.doencas.find(x => x.fragmentos.includes(achado)); return { d, f: achado, palpite: true }; }
+  return null;
+}
+// um parágrafo em texto simples (negrito e itálico), com a frase ligada à questão marcada
+function _htmlParagrafoDoPainel(bruto, qid){
+  const { plano, negritos, italicos, frases } = _partesDoTrechoDeResumo(bruto);
+  const minhas = frases.filter(f => f.ids.includes(qid));
+  const cortes = new Set([0, plano.length]);
+  [negritos, italicos, minhas].forEach(l => l.forEach(f => { cortes.add(f.inicio); cortes.add(f.fim); }));
+  const pontos = [...cortes].sort((a, b) => a - b);
+  const dentro = (lista, de, ate) => lista.find(f => f.inicio <= de && f.fim >= ate);
+  let html = "";
+  for(let i = 0; i < pontos.length - 1; i++){
+    const de = pontos[i], ate = pontos[i + 1];
+    if(de === ate) continue;
+    let t = escapeHtml(plano.slice(de, ate));
+    if(dentro(italicos, de, ate)) t = "<em>" + t + "</em>";
+    if(dentro(negritos, de, ate)) t = "<strong>" + t + "</strong>";
+    if(dentro(minhas, de, ate)) t = `<mark class="resumo-painel-frase">${t}</mark>`;
+    html += t;
+  }
+  return { html, liga: minhas.length > 0 };
+}
+function abrirSecaoDoResumoDaQuestao(qid){
+  const q = getQuestao(qid), cat = q && resumoDoAssunto(q.assuntoId);
+  if(!cat){ toast("Este assunto ainda não tem resumo.", "err"); return; }
+  const r = resumoCarregado(cat.id);
+  if(!r){
+    _carregarScriptDeResumo(cat.id + "/resumo").then(ok => { if(ok && resumoCarregado(cat.id)) abrirSecaoDoResumoDaQuestao(qid); else toast("Não foi possível abrir o resumo agora. Confira a internet e tente de novo.", "err"); });
+    return;
+  }
+  const achado = _secaoDaQuestaoNoResumo(r, qid);
+  if(!achado){
+    abrirModalTitulado(escapeHtml(r.titulo), `<p class="text-sm">Nenhuma seção deste resumo está ligada a esta questão, e o texto dela não aponta uma seção com segurança.</p>
+      <button class="btn btn-secondary btn-sm mt-2" onclick="fecharModal();lerResumoDoAssunto(${argJs(r.id)})">${iconeSvg("book")} Abrir o resumo inteiro</button>`);
+    return;
+  }
+  const { d, f, palpite } = achado;
+  // a prosa (sem as tabelas comparativas, largas demais para a janela) e os pontos-chave,
+  // que trazem as questões ligadas no fim da linha: "texto {q-a, q-b}"
+  const prosa = (f.prosa || "").split(/\n\s*\n/).filter(p => p.trim() && !_ehTabelaDoResumo(p)).map(p => _htmlParagrafoDoPainel(p.trim(), qid));
+  const topicos = (f.texto || "").split("\n").filter(l => l.trim()).map(l => {
+    const m = l.match(/\s*\{([^}]+)\}\s*$/);
+    const p = _htmlParagrafoDoPainel(l.replace(/^\s*-\s*/, "").replace(/\s*\{[^}]+\}\s*$/, ""), qid);
+    if(m && m[1].split(",").map(x => x.trim()).includes(qid)) p.liga = true;
+    p.html = "• " + p.html;
+    return p;
+  });
+  const partes = prosa.concat(topicos);
+  // sem a frase marcada pelo autor, o parágrafo de destaque é o primeiro (palpite = a seção toda)
+  const algumLiga = partes.some(p => p.liga);
+  abrirModalTitulado(escapeHtml(r.titulo), `
+    <div class="text-xs muted">${escapeHtml(d.titulo)} › <strong>${escapeHtml(f.titulo || "")}</strong>${palpite ? " · seção provável, pelo texto da questão (palpite)" : ""}</div>
+    <div class="resumo-painel mt-1">${partes.map(p => `<p class="${p.liga ? "resumo-painel-alvo" : ""}">${p.html}</p>`).join("")}</div>
+    ${algumLiga ? `<p class="text-xs muted mt-1">Em destaque, o parágrafo ligado a esta questão.</p>` : ""}
+    <div class="flex gap-1 mt-2 quebra"><button class="btn btn-ghost btn-sm" onclick="fecharModal();lerResumoDoAssunto(${argJs(r.id)})">${iconeSvg("book")} Abrir o resumo inteiro</button>
+      <button class="btn btn-primary btn-sm" onclick="fecharModal()">Voltar à questão</button></div>`);
+  setTimeout(() => { const alvo = document.querySelector(".resumo-painel-alvo"); if(alvo && alvo.scrollIntoView) alvo.scrollIntoView({ block: "center" }); }, 50);
 }

@@ -103,14 +103,6 @@ const SEED_QUESTOES = (window.EscDados && window.EscDados.questoes) || [];
 const SEED_TRILHA_FORMADOS = (window.EscDados && window.EscDados.trilhaFormados) || null;   // fila de assuntos do cronograma de Formado(a) (ver 05e)
 const SEED_PROVAS_INATIVAS = (window.EscDados && window.EscDados.provasInativas) || [];   // provas que já chegam inativas (ver provaInativa, 05a)
 
-/* ---------------------------- SEED_LIVRO_OURO -----------------------------
-   O "Livro de Ouro" registra quem sustenta e quem ajuda a construir a
-   plataforma: doações (financeiras ou materiais) e colaborações (questões,
-   revisões, dúvidas respondidas, organização). Os registros de exemplo estão
-   em dados/demonstracao.js — apague-os de lá e cadastre os reais pela própria
-   tela (Livro de Ouro > Registrar agradecimento), com um administrador de
-   nível máster ou coordenação. */
-const SEED_LIVRO_OURO = (window.EscDados && window.EscDados.livroOuro) || [];
 
 /* ---------------------------- SEED_COMENTARIOS -----------------------------
    Exemplos de dúvidas/comentários em questões, em dados/demonstracao.js. Os
@@ -223,7 +215,6 @@ function dbPadrao(){
     logCartoes: [],      // uma linha por cartão avaliado: {id, usuarioId, cartaoId, assuntoId, nota, intervaloAntes, intervaloDepois, diasDesdeUltima, vistas, data, em} — só as mais recentes (CONFIG.limiteLogCartoesLocal); o histórico inteiro mora na nuvem
     diasCartoes: {},     // diasCartoes[usuarioId] = [AAAA-MM-DD] — os dias em que houve cartão (sustenta a sequência)
     cartoesPorDia: {},   // cartoesPorDia[usuarioId][AAAA-MM-DD] = quantos cartões naquele dia
-    livroOuro: copiaProfunda(SEED_LIVRO_OURO), // doações e agradecimentos
     respostas: [],       // log de respostas dos usuários (retrieval practice)
     favoritos: [],        // {usuarioId, questaoId, data, nota} — nota é a anotação pessoal da questão salva
     favoritosCartoes: [], // {usuarioId, cartaoId, data} — os flashcards salvos, do mesmo jeito
@@ -288,7 +279,7 @@ function garantirEstruturaDb(alvo){
   lista("resultadosSimulados"); lista("simuladosLiberados"); lista("provasInativas"); lista("feedbacks"); lista("comentarios"); lista("avisos");
   lista("cargasProvas"); lista("filaNuvem"); lista("logCartoes"); lista("grupos"); lista("subgrupos");
   // conteúdo: se vier estragado, volta vazio e é repovoado pela pasta "dados/"
-  lista("questoes"); lista("flashcards"); lista("simulados"); lista("livroOuro");
+  lista("questoes"); lista("flashcards"); lista("simulados");
   objeto("revisoes"); objeto("revisoesFlashcards"); objeto("diasCartoes"); objeto("cartoesPorDia");
   objeto("sessoesEmAndamento"); objeto("simuladosEmAndamento"); objeto("sequenciasAno"); objeto("configGeral");
   if(!alvo.taxonomia || typeof alvo.taxonomia !== "object"){ reparos.push("taxonomia"); alvo.taxonomia = {areas:[],especialidades:[],assuntos:[]}; }
@@ -562,7 +553,7 @@ function loadState(){
     if(!db.nuvem.marcas) db.nuvem.marcas = {};
     if(!Array.isArray(db.nuvem.recusados)) db.nuvem.recusados = [];
     if(!Array.isArray(db.nuvem.calendarioPendente)) db.nuvem.calendarioPendente = [];
-    // Livro de Ouro e formatação aprovada passaram a subir (seção 2-C)
+    // formatação aprovada passou a subir (seção 2-C)
     if(!Array.isArray(db.nuvem.globaisPendentes)) db.nuvem.globaisPendentes = [];
     if(!db.formatacaoAprovada || typeof db.formatacaoAprovada !== "object") db.formatacaoAprovada = {};
   }catch(e){
@@ -743,7 +734,6 @@ function sincronizarConteudoNovo(){
   if(!db.flashcards) db.flashcards = [];
   const idsDosCartoes = new Set(db.flashcards.map(x=>x.id));
   SEED_FLASHCARDS.forEach(c=>{ if(!idsDosCartoes.has(c.id)){ db.flashcards.push(copiaProfunda(c)); idsDosCartoes.add(c.id); novos++; } });
-  if(!db.livroOuro) { db.livroOuro = copiaProfunda(SEED_LIVRO_OURO); novos++; }
   // um ano da faculdade que ganhou calendário no código e ainda não existe no
   // banco salvo entra aqui — sem tocar nos anos que a coordenação já editou
   if(db.sequenciasAno){

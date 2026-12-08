@@ -254,7 +254,8 @@ function iniciarTrilhaDeEstudos(){
   const t = montarTrilhaPorErro(usuarioAtual().id, { ..._trilha, foco: 0 });
   if(!t.itens.length){ toast("Não há questões disponíveis para esta trilha.", "err"); return; }
   fecharModal();
-  iniciarSessaoComLista(t.itens, "pratica");
+  // os assuntos escolhidos que têm resumo: pergunta se quer ler antes (09e)
+  perguntarLerResumoAntes([...new Set(t.itens.map(i => (getQuestao(i.questaoId) || {}).assuntoId).filter(Boolean))], () => iniciarSessaoComLista(t.itens, "pratica"));
 }
 
 /* O cartão que sugere a trilha, nas telas Estudar e Revisão. Só aparece

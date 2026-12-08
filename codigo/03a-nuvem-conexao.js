@@ -392,6 +392,7 @@ function nuvemAplicarPerfilLocal(p){
   // nula = meta diária (a pessoa voltou para o dia noutro aparelho); ausente = banco sem a coluna, não decide
   if("meta_questoes_semana" in p){ if(p.meta_questoes_semana) u.metaQuestoesSemana = p.meta_questoes_semana; else delete u.metaQuestoesSemana; }
   if(p.boas_vindas_em) u.boasVindasEm = p.boas_vindas_em;
+  if(p.preferencias && typeof p.preferencias === "object") mesclarPreferenciasDoPerfil(u, p.preferencias);
   // a coluna pode nem existir neste banco (esquema.sql ainda não rodado de novo): só quem a traz decide
   if("prova_alvo_data" in p){ if(p.prova_alvo_data) u.provaAlvoData = p.prova_alvo_data; else delete u.provaAlvoData; }
   // {} (reordenei de volta ao padrão) vale: é assim que "voltar à ordem da turma" chega ao outro aparelho
@@ -465,6 +466,31 @@ function mesclarResumosLidos(u, daNuvem){
   if(Object.keys(em).length) u.resumosLidosEm = em;
 }
 
+/* Preferências pequenas que seguem a pessoa entre aparelhos (coluna jsonb
+   `perfis.preferencias`): sem isso, abrir a plataforma noutro aparelho
+   mostrava o tutorial de novo e o administrador não sabia, fora do
+   computador onde exportou, quando tinha feito o último backup.
+   - tutorial: { visto, oculto, em } — vale o mais recente (`em`), para que
+     religar "mostrar ao entrar" num aparelho também volte a valer;
+   - ultimoBackupEm: a data mais recente entre a nuvem e este navegador. */
+function preferenciasDoPerfil(usuario){
+  const pref = {};
+  if(usuario.tutorialVistoEm || usuario.tutorialOcultoAoEntrar || usuario.tutorialEscolhaEm)
+    pref.tutorial = { visto: usuario.tutorialVistoEm || null, oculto: !!usuario.tutorialOcultoAoEntrar, em: usuario.tutorialEscolhaEm || usuario.tutorialVistoEm || null };
+  if(db.ultimoBackupEm && podeAdmin("backup", usuario)) pref.ultimoBackupEm = db.ultimoBackupEm;
+  return Object.keys(pref).length ? pref : null;
+}
+function mesclarPreferenciasDoPerfil(u, pref){
+  const t = pref.tutorial;
+  if(t && typeof t === "object" && String(t.em || "") > String(u.tutorialEscolhaEm || u.tutorialVistoEm || "")){
+    if(t.visto) u.tutorialVistoEm = t.visto; else delete u.tutorialVistoEm;
+    if(t.oculto) u.tutorialOcultoAoEntrar = true; else delete u.tutorialOcultoAoEntrar;
+    if(t.em) u.tutorialEscolhaEm = t.em;
+  }
+  if(typeof pref.ultimoBackupEm === "string" && /^\d{4}-\d{2}-\d{2}/.test(pref.ultimoBackupEm) && pref.ultimoBackupEm > String(db.ultimoBackupEm || ""))
+    db.ultimoBackupEm = pref.ultimoBackupEm;
+}
+
 /* Manda para a nuvem o que mudou no perfil (metas, ano, turma, lembrete).
    Em vez de chamar isto em cada tela que mexe no cadastro — e esquecer uma —,
    a sincronização compara o perfil de agora com o último que subiu e só
@@ -502,6 +528,7 @@ function linhaDoPerfil(usuario){
     // a escolha ficava só no aparelho e o simulado "voltava" a ficar de fora
     simulados_no_estudo: (db.simuladosLiberados || []).filter(l => l.usuarioId === usuario.id).map(l => ({ simuladoId: l.simuladoId, data: l.data || null })),
     ano_letivo: usuario.anoLetivo || null,
+    preferencias: preferenciasDoPerfil(usuario),
   };
 }
 function nuvemConferirPerfil(){

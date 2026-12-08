@@ -246,7 +246,7 @@ const CONFIG = {
      fim do resumo marcado como lido, o conjunto planejado do tema). A pergunta "do zero × reparar
      falhas" (06e) e o cartão "Seu tema" do Início (05g) esperam a fase 3, que reparte a meta por
      tema — sem ela o cartão prometeria um cronograma que a sessão recomendada ainda não segue. */
-  integracaoResumos: { posLeitura: true, modoDeInicio: false, cicloNoInicio: false },
+  integracaoResumos: { posLeitura: true, modoDeInicio: false, cicloNoInicio: true },   // cicloNoInicio ligado em 08/12/2026: os resumos saíram do Beta e entraram no cronograma
   /* Calendário novo, grupo perguntado de novo: quando a faculdade publica o quadro de um ano
      com outras letras (6º ano de 2027: grupos A–J, antes só o E), a turma guardada pode
      apontar para o grupo errado sem a pessoa saber. Os anos listados aqui perguntam
@@ -278,8 +278,8 @@ const CONFIG = {
   // o que permite dar acesso à coordenação e a moderadores de conteúdo sem
   // entregar o controle total da plataforma.
   niveisAdmin: [
-    { id:"master",      nome:"Administrador máster",     descricao:"Acesso total: usuários, papéis, configurações, calendário, conteúdo e livro de ouro." },
-    { id:"coordenacao", nome:"Coordenação",              descricao:"Conteúdo, aprovação de cadastros, Painel da Turma, calendário de blocos e livro de ouro. Não altera papéis nem configurações do algoritmo." },
+    { id:"master",      nome:"Administrador máster",     descricao:"Acesso total: usuários, papéis, configurações, calendário, e conteúdo." },
+    { id:"coordenacao", nome:"Coordenação",              descricao:"Conteúdo, aprovação de cadastros, Painel da Turma, calendário de blocos. Não altera papéis nem configurações do algoritmo." },
     { id:"moderador",   nome:"Moderador de conteúdo",    descricao:"Somente banco de questões, importação, controle de qualidade e simulados." },
   ],
 

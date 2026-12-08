@@ -464,17 +464,6 @@ function renderConfigGeral(){
   <button class="btn btn-primary" onclick="salvarConfigGeral()">Salvar configurações</button>
 
   <div class="cartoes-colunas mt-3">
-  <div class="card">
-    <div class="card-title">${iconeSvg("star")} Livro de Ouro</div>
-    <p class="text-sm muted">Doações, colaborações e apoios que sustentam a plataforma. Saiu do menu lateral — agora aparece no rodapé da tela inicial, que é onde é lido de fato, e é administrado aqui.</p>
-    <div class="flex gap-1 mt-2 quebra">
-      <button class="btn btn-secondary btn-sm" onclick="navigate('livro-ouro')">Abrir o Livro de Ouro</button>
-      ${podeAdmin("livro-ouro") ? `<button class="btn btn-primary btn-sm" onclick="abrirFormularioLivroOuro(null)">${iconeSvg("plus")} Registrar agradecimento</button>` : ""}
-      ${podeAdmin("livro-ouro") && nuvemConectado() ? `<button class="btn btn-ghost btn-sm" onclick="enviarLivroOuroParaNuvem()">${iconeSvg("upload")} Enviar todos para a nuvem</button>` : ""}
-    </div>
-    ${nuvemLigada() ? `<p class="text-xs muted mt-1">Com a nuvem ligada, cada registro salvo ou removido sobe sozinho e aparece para toda a turma. "Enviar todos" serve para os registros feitos antes disso, que ficaram só neste navegador.</p>` : ""}
-  </div>
-
   ${renderCardArquivosConteudo()}
 
   ${podeAdmin("backup") ? renderCardBackup() : ""}

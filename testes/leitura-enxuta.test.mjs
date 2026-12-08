@@ -41,10 +41,10 @@ for(const modo of ["resumido", "estatistico"]){
           indicadores: pg.querySelectorAll(".indicadores .indicador").length, caixinhas: pg.querySelectorAll(".stat-mini").length,
           revisaoRapida: !!pg.querySelector("button[onclick^='iniciarSessaoFlashcards']") };
       }, modo);
-      assert.equal(r.rodapes, 1, "Livro de Ouro e feedback dividem uma faixa");
+      assert.equal(r.rodapes, 1, "feedback e contribuição dividem uma faixa");
       assert.equal(r.cinzas, 0, "sem os dois cartões cinza de antes");
       assert.ok(r.indicadores >= 3 && r.caixinhas === 0);
-      for(const t of [/Livro de Ouro/, /Quero contribuir/, /Enviar feedback/, /dias? seguidos? estudando/, /acerto geral/, /assuntos? para revisar hoje/]) assert.match(r.texto, t);
+      for(const t of [/Quero contribuir/, /Enviar feedback/, /dias? seguidos? estudando/, /acerto geral/, /assuntos? para revisar hoje/]) assert.match(r.texto, t);
       assert.equal(r.revisaoRapida, false, "revisar cartões fica só na aba Flashcards (24/11/2026)");
       assert.doesNotMatch(r.texto, /cartões? vencidos?/, "nem o número de cartões vencidos no Início");
       assert.deepEqual(erros, []);

@@ -1,4 +1,4 @@
-/* codigo/10a-favoritos-historico-desempenho.js — Favoritos (16), Livro de Ouro (16-A), Histórico de Atividade (16-B) e Meu Desempenho (17).
+/* codigo/10a-favoritos-historico-desempenho.js — Favoritos (16), "Quero contribuir" (16-A), Histórico de Atividade (16-B) e Meu Desempenho (17).
    Scripts comuns carregados em ordem pelo index.html (ESC_ARQUIVOS): o que se declara aqui vale nos outros arquivos. Guia: CLAUDE.md. */
 
 /* ==========================================================================
@@ -154,96 +154,11 @@ function praticarFavoritas(){
   iniciarSessaoComLista(favs.map(q=>({questaoId:q.id, motivo:"Questão favoritada"})), "pratica");
 }
 
-/* ==========================================================================
-   16-A. LIVRO DE OURO — doações, apoios e agradecimentos
-   ==========================================================================
-   Página aberta a todos os usuários. Além dos registros cadastrados à mão
-   pela coordenação, a plataforma calcula sozinha um reconhecimento com base
-   no que cada pessoa realmente fez aqui dentro (questões enviadas, dúvidas
-   respondidas, problemas sinalizados). */
-function tiposLivroOuro(){
-  return {
-    doacao:      {nome:"Doação",       badge:"badge-accent",  icone:"star"},
-    colaboracao: {nome:"Colaboração",  badge:"badge-muted", icone:"users"},
-    apoio:       {nome:"Apoio",        badge:"badge-muted",  icone:"check"},
-  };
-}
-function contribuicoesAutomaticas(){
-  const porUsuario = {};
-  const garantir = (id)=>{ if(!id || id==="seed") return null; if(!porUsuario[id]) porUsuario[id] = {usuarioId:id, questoes:0, respostas:0, sinalizacoes:0}; return porUsuario[id]; };
-  db.questoes.forEach(q=>{
-    if(q.criadoPor==="seed") return;
-    const reg = garantir(q.criadoPor); if(reg && q.status!=="pendente") reg.questoes++;
-  });
-  comentariosAtivos().filter(c=>c.respostaOficial).forEach(c=>{ const reg = garantir(c.usuarioId); if(reg) reg.respostas++; });
-  db.questoes.forEach(q=>(q.sinalizacoes||[]).forEach(sig=>{ const reg = garantir(sig.usuarioId); if(reg) reg.sinalizacoes++; }));
-  return Object.values(porUsuario)
-    .map(r=>({...r, total: r.questoes + r.respostas + r.sinalizacoes, usuario: getUsuario(r.usuarioId)}))
-    .filter(r=>r.usuario && r.total>0)
-    .sort((a,b)=>b.total-a.total);
-}
-function renderLivroOuro(){
-  const podeEditar = podeAdmin("livro-ouro");
-  const registros = (db.livroOuro||[]).slice().sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0) || (b.data||"").localeCompare(a.data||""));
-  const tipos = tiposLivroOuro();
-  const automaticas = contribuicoesAutomaticas().slice(0,10);
-  const porTipo = (t)=>registros.filter(r=>r.tipo===t);
-  const secao = (t, titulo, subtitulo)=>{
-    const lista = porTipo(t);
-    if(!lista.length) return "";
-    return `<div class="card mb-2">
-      <div class="card-title">${titulo}</div>
-      <p class="text-sm muted mb-2">${subtitulo}</p>
-      ${lista.map(r=>`<div class="card-flat mb-1">
-        <div class="flex justify-between items-center gap-2 quebra">
-          <div>
-            <div class="peso-700">${escapeHtml(r.nome)} ${r.destaque?'<span class="badge badge-accent">destaque</span>':""}</div>
-            <div class="text-sm muted mt-1">${escapeHtml(r.descricao||"")}</div>
-            ${r.mensagem?`<div class="text-sm mt-1" style="font-family:var(--font-display);font-style:italic">“${escapeHtml(r.mensagem)}”</div>`:""}
-            <div class="text-xs muted mt-1">${r.data?formatDataBR(r.data):""}${r.valor?" · "+escapeHtml(r.valor):""}</div>
-          </div>
-          ${podeEditar?`<div class="flex gap-1">
-            <button class="icon-btn" title="Editar" onclick="abrirFormularioLivroOuro('${r.id}')">${iconeSvg("edit")}</button>
-            <button class="icon-btn" title="Remover" onclick="removerRegistroLivroOuro('${r.id}')">${iconeSvg("trash")}</button>
-          </div>`:""}
-        </div>
-      </div>`).join("")}
-    </div>`;
-  };
-  return `
-  <div class="page-header"><h2>Livro de Ouro</h2><p>Esta plataforma é mantida por gente que doou dinheiro, tempo ou conhecimento. Aqui ficam registrados, com nome, quem tornou isso possível.</p></div>
-  <div class="card mb-2 borda-alerta">
-    <div class="flex justify-between items-center gap-2 quebra">
-      <div>
-        <div class="card-title">Obrigado</div>
-        <p class="text-sm muted">${registros.length} ${flexionar(registros.length, "registro(s)")} de doação, colaboração e apoio. Se você contribuiu e não está aqui, avise a coordenação — a lista é mantida à mão, e esquecer alguém é o único erro que não queremos cometer.</p>
-      </div>
-      <div class="flex gap-1 quebra">
-        <button class="btn btn-secondary btn-sm" onclick="abrirModalContribuir()">${iconeSvg("message")} Quero contribuir</button>
-        ${podeEditar?`<button class="btn btn-primary btn-sm" onclick="abrirFormularioLivroOuro(null)">${iconeSvg("plus")} Registrar agradecimento</button>`:""}
-      </div>
-    </div>
-  </div>
-  ${registros.length ? "" : '<div class="empty-state">Nenhum registro ainda. A coordenação pode cadastrar o primeiro agradecimento pelo botão acima.</div>'}
-  ${secao("doacao","Doações","Quem ajudou a pagar as contas: hospedagem, materiais, impressão, premiação de simulados.")}
-  ${secao("colaboracao","Colaborações","Quem doou tempo e conhecimento: escrita e revisão de questões, respostas a dúvidas, organização do calendário.")}
-  ${secao("apoio","Apoios e parcerias","Instituições, empresas e grupos que apoiaram a plataforma de alguma forma.")}
-  <div class="card">
-    <div class="card-title">Reconhecimento automático da plataforma</div>
-    <p class="text-sm muted mb-2">Calculado pelo próprio sistema, a partir do que cada pessoa fez aqui dentro: questões enviadas ao banco, dúvidas respondidas oficialmente e problemas sinalizados em questões.</p>
-    ${automaticas.length ? `<div class="table-wrap"><table><thead><tr><th>Pessoa</th><th>Questões enviadas</th><th>Dúvidas respondidas</th><th>Sinalizações</th><th>Total</th></tr></thead><tbody>
-      ${automaticas.map(r=>`<tr>
-        <td class="text-sm">${escapeHtml(r.usuario.nome)} ${badgePapel(r.usuario.papel, r.usuario)}</td>
-        <td class="text-sm">${r.questoes}</td><td class="text-sm">${r.respostas}</td><td class="text-sm">${r.sinalizacoes}</td>
-        <td><span class="badge badge-accent">${r.total}</span></td>
-      </tr>`).join("")}
-    </tbody></table></div>` : '<p class="text-sm muted">Ainda não há contribuições registradas pelo sistema. Envie questões, responda dúvidas ou sinalize problemas e seu nome aparece aqui.</p>'}
-  </div>`;
-}
+/* ---------- Quero contribuir: a mensagem vai para a coordenação como feedback ---------- */
 function abrirModalContribuir(){
   abrirModal(`
     ${cabecalhoJanela("Quero contribuir")}
-    <p class="text-sm muted">Conte como você pode ajudar — doação, revisão de questões, respostas a dúvidas, aulas, organização. A mensagem vai direto para a coordenação, que entra em contato e registra o agradecimento no Livro de Ouro.</p>
+    <p class="text-sm muted">Conte como você pode ajudar — doação, revisão de questões, respostas a dúvidas, aulas, organização. A mensagem vai direto para a coordenação, que entra em contato.</p>
     <div class="field mt-2"><label class="label">Como você quer ajudar</label>
       <select class="select" id="contribTipo">
         <option value="doacao">Doação (dinheiro ou material)</option>
@@ -264,67 +179,6 @@ function enviarContribuicao(){
   saveState(); fecharModal();
   toast("Recebido! A coordenação vai entrar em contato. Obrigado de verdade.");
 }
-function abrirFormularioLivroOuro(id){
-  if(!podeAdmin("livro-ouro")){ toast("Seu nível de acesso não permite editar o Livro de Ouro.", "err"); return; }
-  const r = id ? (db.livroOuro||[]).find(x=>x.id===id) : null;
-  const tipos = tiposLivroOuro();
-  abrirModal(`
-    ${cabecalhoJanela(r?"Editar registro":"Registrar agradecimento")}
-    <div class="field"><label class="label">Nome (pessoa, turma, instituição)</label><input class="input" id="loNome" value="${escapeHtml(r?r.nome:"")}"></div>
-    <div class="grid grid-2">
-      <div class="field"><label class="label">Tipo</label><select class="select" id="loTipo">
-        ${Object.entries(tipos).map(([k,v])=>`<option value="${k}" ${r&&r.tipo===k?"selected":""}>${escapeHtml(v.nome)}</option>`).join("")}
-      </select></div>
-      <div class="field"><label class="label">Valor ou quantidade (opcional)</label><input class="input" id="loValor" placeholder="Ex.: R$ 500 · 20 questões" value="${escapeHtml(r?(r.valor||""):"")}"></div>
-    </div>
-    <div class="field"><label class="label">O que foi feito</label><textarea class="textarea" id="loDescricao" style="min-height:80px">${escapeHtml(r?(r.descricao||""):"")}</textarea></div>
-    <div class="field"><label class="label">Mensagem da pessoa (opcional)</label><textarea class="textarea" id="loMensagem" style="min-height:60px">${escapeHtml(r?(r.mensagem||""):"")}</textarea></div>
-    <div class="grid grid-2">
-      <div class="field"><label class="label">Data</label><input class="input" type="date" id="loData" value="${escapeHtml(r?(r.data||hojeISO()):hojeISO())}"></div>
-      <div class="field"><label class="label">Destaque</label><label class="checkbox-row"><input type="checkbox" id="loDestaque" ${r&&r.destaque?"checked":""}> Mostrar no topo da lista</label></div>
-    </div>
-    <div class="flex gap-1 mt-1"><button class="btn btn-primary" onclick="salvarRegistroLivroOuro('${id||""}')">Salvar</button><button class="btn btn-secondary" onclick="fecharModalComConfirmacao()">Cancelar</button></div>`);
-}
-function salvarRegistroLivroOuro(id){
-  const dados = {
-    nome: (document.getElementById("loNome").value||"").trim(),
-    tipo: document.getElementById("loTipo").value,
-    valor: (document.getElementById("loValor").value||"").trim(),
-    descricao: (document.getElementById("loDescricao").value||"").trim(),
-    mensagem: (document.getElementById("loMensagem").value||"").trim(),
-    data: document.getElementById("loData").value || hojeISO(),
-    destaque: document.getElementById("loDestaque").checked,
-  };
-  if(!dados.nome){ toast("Informe ao menos o nome de quem está sendo agradecido.", "err"); return; }
-  if(!db.livroOuro) db.livroOuro = [];
-  let idSalvo = id;
-  if(id){ Object.assign(db.livroOuro.find(x=>x.id===id), dados); }
-  else { idSalvo = uid("lo"); db.livroOuro.push({id:idSalvo, ...dados, registradoPor:usuarioAtual().id}); }
-  nuvemMarcarGlobalPendente("livro_ouro", idSalvo);
-  saveState(); fecharModal(); toast("Registro salvo no Livro de Ouro."+(nuvemConectado()?" Subindo para a nuvem.":"")); render();
-}
-function removerRegistroLivroOuro(id){
-  if(!podeAdmin("livro-ouro")){ toast("Seu nível de acesso não permite editar o Livro de Ouro.", "err"); return; }
-  abrirModal(`${cabecalhoJanela("Remover registro")}
-    <p>Tem certeza? O agradecimento deixará de aparecer para todos.</p>
-    <div class="flex gap-1 mt-2"><button class="btn btn-danger" onclick="removerRegistroLivroOuroConfirmado('${id}')">Remover</button><button class="btn btn-secondary" onclick="fecharModalComConfirmacao()">Cancelar</button></div>`);
-}
-function removerRegistroLivroOuroConfirmado(id){
-  db.livroOuro = (db.livroOuro||[]).filter(x=>x.id!==id);
-  nuvemMarcarGlobalPendente("livro_ouro", id);   // a remoção também sobe
-  saveState(); fecharModal(); toast("Registro removido."); render();
-}
-/* Registros feitos antes de o Livro de Ouro subir para a nuvem ficaram só
-   no navegador de quem os fez: este botão manda todos de uma vez. */
-function enviarLivroOuroParaNuvem(){
-  if(!podeAdmin("livro-ouro")) return;
-  if(!nuvemConectado()){ toast("Entre na sua conta da nuvem para enviar.", "err"); return; }
-  (db.livroOuro||[]).forEach(r => nuvemMarcarGlobalPendente("livro_ouro", r.id));
-  saveState();
-  nuvemSincronizarAgora({forcarRedesenho:true});
-  toast((db.livroOuro||[]).length+" "+flexionar((db.livroOuro||[]).length, "registro(s)")+" do Livro de Ouro a caminho da nuvem.");
-}
-
 /* ==========================================================================
    16-B. HISTÓRICO DE ATIVIDADE — conjuntos de questões já feitos, com a
    taxa de acerto de cada um e atalho para reabrir a página de feedback

@@ -1270,6 +1270,7 @@ function renderAcoesQuestao(q){
     ${podeEsconderQuestao(uidAtual, q.id) ? `<button class="btn btn-secondary btn-sm" onclick="alternarQuestaoOcultaUI('${q.id}')">${iconeSvg(questaoOculta(uidAtual, q.id)?"eye":"eye-off")} ${questaoOculta(uidAtual, q.id)?"Voltar a mostrar":"Não mostrar mais"}</button>` : ""}
     <button class="btn btn-secondary btn-sm" onclick="abrirSinalizarDesatualizada('${q.id}')">${iconeSvg("flag")} Sinalizar desatualizada</button>
     <button class="btn btn-secondary btn-sm" onclick="abrirPromptDuvida('${q.id}')">${iconeSvg("message")} Tirar dúvida com IA</button>
+    ${botaoVerNoResumo(q)}
   </div>
   ${nota ? `<div class="nota-pessoal mt-2"><div class="nota-pessoal-titulo">${iconeSvg("message")} Minha anotação</div><div class="text-sm">${escapeHtml(nota)}</div></div>` : ""}
   ${cartoesDaQuestao(uidAtual, q.id).length ? `<div class="text-xs muted mt-1">${iconeSvg("cards")} Você já tem ${cartoesDaQuestao(uidAtual, q.id).length} ${plural(cartoesDaQuestao(uidAtual, q.id).length,"cartão","cartões")} ${flexionar(cartoesDaQuestao(uidAtual, q.id).length, "escrito(s)")} a partir desta questão.</div>` : ""}`;

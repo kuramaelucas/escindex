@@ -378,3 +378,74 @@ function htmlPosLeituraDoResumo(u, resumoId){
     ? `<button class="btn btn-primary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(resumoId)})">${botao}</button>`
     : extra ? `<button class="btn btn-secondary btn-sm" title="Questões do tema fora do conjunto, na proporção de origem do seu perfil" onclick="iniciarPraticaExtra(${argJs(resumoId)})">Prática extra</button>` : ""}</div>`;
 }
+
+/* ---------------------------- o cronograma na tela de Resumos ----------------------------
+   Os resumos entraram no cronograma (08/12/2026, saíram do Beta): a lista diz quais temas
+   já passaram, qual é o de agora e quais vêm a seguir. Quem segue o calendário da
+   faculdade vê pelos blocos (passados · atual · próximo); quem segue a trilha de Formados
+   (ou estuda sem calendário), pela ordem da trilha: tema com o conjunto fechado = passou,
+   o primeiro aberto = agora, os seguintes = próximos. Só lê; nada novo é guardado. */
+const CRONOGRAMA_DOS_RESUMOS = { proximosDaTrilha: 4 };
+function _resumosDosAssuntos(assuntoIds, cat){
+  const set = new Set(assuntoIds), vistos = new Set(), out = [];
+  for(const r of cat){
+    const dele = [r.assunto].concat(r.assuntos || []);
+    if(dele.some(a => set.has(a)) && !vistos.has(r.id)){ vistos.add(r.id); out.push(r.id); }
+  }
+  return out;
+}
+/* { como: "calendario"|"trilha", passados:[ids], atual:[ids], proximos:[ids], nomeAtual, nomeProximo } ou null */
+function cronogramaDosResumos(u){
+  u = u || usuarioAtual();
+  const cat = catalogoDeResumos();
+  if(!u || !cat) return null;
+  const bloco = getBlocoAtual(u);
+  const blocos = bloco ? blocosDoGrupo(getGrupoDoUsuario(u), u) : [];
+  if(bloco && blocos.length){
+    const atual = _resumosDosAssuntos(assuntoIdsDoBloco(bloco), cat);
+    const prox = getProximoBloco(bloco, blocos);
+    const proximos = prox ? _resumosDosAssuntos(assuntoIdsDoBloco(prox), cat).filter(id => !atual.includes(id)) : [];
+    const ja = new Set(atual.concat(proximos));
+    const passados = _resumosDosAssuntos(getBlocosPassados(bloco, blocos).flatMap(assuntoIdsDoBloco), cat).filter(id => !ja.has(id));
+    return { como: "calendario", passados, atual, proximos, nomeAtual: bloco.nome, nomeProximo: prox ? prox.nome : null };
+  }
+  const ordem = (typeof SEED_TRILHA_FORMADOS !== "undefined" && SEED_TRILHA_FORMADOS && SEED_TRILHA_FORMADOS.ordem) || [];
+  if(!ordem.length || !conjuntosPorTema()) return null;
+  const primeiras = _primeirasRespostas(u.id), vistos = new Set(), passados = [], atual = [], proximos = [];
+  const temResumo = new Set(cat.map(r => r.id));
+  for(const a of ordem){
+    const chave = temaDoAssunto(a);
+    if(!chave || vistos.has(chave) || !temResumo.has(chave)) continue;
+    vistos.add(chave);
+    const e = estadoDoTema(u, chave, primeiras);
+    if(!e || !e.ids.length) continue;
+    if(e.concluido) passados.push(chave);
+    else if(!atual.length) atual.push(chave);
+    else if(proximos.length < CRONOGRAMA_DOS_RESUMOS.proximosDaTrilha) proximos.push(chave);
+  }
+  return { como: "trilha", passados, atual, proximos, nomeAtual: null, nomeProximo: null };
+}
+// a etiqueta de um resumo na lista: "já passou" · "agora" · "próximo" (ou "")
+function etapaDoResumoNoCronograma(crono, id){
+  if(!crono) return "";
+  if(crono.atual.includes(id)) return "agora";
+  if(crono.proximos.includes(id)) return "proximo";
+  if(crono.passados.includes(id)) return "passou";
+  return "";
+}
+
+/* Pular direto para as questões, sem ler: o conjunto planejado do tema (continua de onde
+   parou); fechado ou sem conjunto, as questões ainda não feitas dos assuntos do resumo. */
+function pularParaAsQuestoesDoResumo(id){
+  const u = usuarioAtual(); if(!u) return;
+  const e = conjuntosPorTema() ? estadoDoTema(u, id) : null;
+  if(e && e.proximas.length){ iniciarQuestoesDoTema(id); return; }
+  const r = (catalogoDeResumos() || []).find(x => x.id === id);
+  const assuntos = new Set(r ? [r.assunto].concat(r.assuntos || []) : []);
+  const feitas = new Set(db.respostas.filter(x => x.usuarioId === u.id).map(x => x.questaoId));
+  const lista = questoesParaEstudo(u.id).filter(q => assuntos.has(q.assuntoId) && !ehDissertativa(q));
+  const novas = lista.filter(q => !feitas.has(q.id));
+  const escolha = (novas.length ? novas : lista).slice(0, 20);
+  if(!escolha.length){ toast("Não há questões disponíveis deste tema agora.", "err"); return; }
+  iniciarSessaoComLista(escolha.map(q => ({ questaoId: q.id, motivo: "Questões do tema " + (r ? r.titulo : "") + (novas.length ? " que você ainda não fez" : " (você já fez todas: revisão)") })), "pratica");
+}

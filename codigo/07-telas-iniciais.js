@@ -85,7 +85,7 @@ function renderLanding(n){
         <div>${iconeSvg("upload")} <strong>Envie questões</strong> — de prova, de aula, de lista. Dentro da plataforma, em "Enviar Questões".</div>
         <div>${iconeSvg("flag")} <strong>Sinalize o que está errado</strong> — um gabarito desatualizado ou um erro de digitação, na própria questão.</div>
         <div>${iconeSvg("message")} <strong>Responda dúvidas</strong> — residentes e alunos dos anos acima respondem a fila de dúvidas dos mais novos.</div>
-        <div>${iconeSvg("star")} <strong>Apoie os custos</strong> — quem contribui entra no Livro de Ouro, na tela inicial de todo mundo.</div>
+        <div>${iconeSvg("star")} <strong>Apoie os custos</strong> — pelo botão "Quero contribuir", no fim da tela inicial.</div>
       </div>
     </div>
     <div class="card-flat mt-3">
@@ -436,28 +436,17 @@ function renderInicio(){
   else conteudo = renderInicioStaff(u);
   return conteudo + renderRodapeInicio();
 }
-/* Rodapé do Início: o Livro de Ouro e o canal de feedback numa faixa só, sem
-   fundo. O Livro de Ouro saiu do menu lateral e mora aqui porque não é
-   ferramenta de estudo, é reconhecimento — ninguém abre um menu para ler
-   agradecimentos, mas todo mundo passa pelo Início todo dia. Eram dois
-   cartões cinza, um deles com o texto longo de apresentação; o texto e o
-   destaque ficam na tela do Livro de Ouro, a um clique de "Abrir". Quem
-   mantém a lista chega nele também por Configurações. */
+/* Rodapé do Início: o canal de feedback e o "Quero contribuir" numa faixa
+   só, sem fundo. (O Livro de Ouro, que dividia esta faixa, saiu da
+   plataforma em 08/12/2026: sem uso no momento.) */
 function renderRodapeInicio(){
-  const n = (db.livroOuro||[]).length;
-  const podeEditar = podeAdmin("livro-ouro");
   return `<div class="rodape-inicio">
     <div class="rodape-inicio-item">
-      <span>${iconeSvg("star")} <strong>Livro de Ouro</strong> · <span class="muted">${n} ${n===1?"apoio":"apoios"} à plataforma</span></span>
-      <span class="flex gap-1 quebra">
-        <button class="btn btn-ghost btn-sm" onclick="navigate('livro-ouro')">Abrir</button>
-        <button class="btn btn-ghost btn-sm" onclick="abrirModalContribuir()">Quero contribuir</button>
-        ${podeEditar ? `<button class="btn btn-secondary btn-sm" onclick="abrirFormularioLivroOuro(null)">${iconeSvg("plus")} Registrar</button>` : ""}
-      </span>
-    </div>
-    <div class="rodape-inicio-item">
       <span class="muted">Tem um comentário, sugestão ou reclamação sobre a plataforma?</span>
-      <button class="btn btn-ghost btn-sm" onclick="abrirModalFeedback()">${iconeSvg("message")} Enviar feedback</button>
+      <span class="flex gap-1 quebra">
+        <button class="btn btn-ghost btn-sm" onclick="abrirModalFeedback()">${iconeSvg("message")} Enviar feedback</button>
+        <button class="btn btn-ghost btn-sm" onclick="abrirModalContribuir()">${iconeSvg("star")} Quero contribuir</button>
+      </span>
     </div>
   </div>`;
 }

@@ -17,7 +17,7 @@
 const ROTAS_DE_AVISO = [
   ["", "Nenhuma — só o texto"], ["estudar", "Estudar"], ["revisao", "Revisão"], ["flashcards", "Flashcards"],
   ["simulados", "Provas e Simulados"], ["favoritos", "Favoritos"], ["meu-grupo", "Meu Grupo"],
-  ["livro-ouro", "Livro de Ouro"], ["perfil", "Perfil e configurações"],
+  ["perfil", "Perfil e configurações"],
 ];
 const PAPEIS_DE_AVISO = [["aluno", "Alunos"], ["residente", "Residentes"], ["professor", "Professores"], ["admin", "Administradores"]];
 

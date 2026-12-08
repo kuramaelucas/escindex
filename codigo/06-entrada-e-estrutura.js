@@ -187,9 +187,9 @@ function alterarPapelUsuario(id, papel){
 /* ==========================================================================
    6. ROTEADOR
    ========================================================================== */
-const ROUTE_TITLES = { inicio:"Início", estudar:"Estudar", resumos:"Resumos (Beta)", sessao:"Sessão de estudo", revisao:"Revisão", flashcards:"Flashcards", historico:"Histórico de Atividade",
+const ROUTE_TITLES = { inicio:"Início", estudar:"Estudar", resumos:"Resumos", sessao:"Sessão de estudo", revisao:"Revisão", flashcards:"Flashcards", historico:"Histórico de Atividade",
   simulados:"Provas e Simulados", "simulado-ativo":"Simulado", "provas-antigas":"Provas e Simulados",
-  favoritos:"Favoritos", "livro-ouro":"Livro de Ouro", desempenho:"Meu Desempenho", metas:"Estudar", perfil:"Perfil e configurações", "meu-grupo":"Meu Grupo",
+  favoritos:"Favoritos", desempenho:"Meu Desempenho", metas:"Estudar", perfil:"Perfil e configurações", "meu-grupo":"Meu Grupo",
   "criar-simulado":"Criar Simulado", "material-pdf":"Material em PDF", "revisao-dificeis":"Questões Difíceis", "fila-duvidas":"Fila de Dúvidas", "revisao-formatacao":"Revisar Formatação", 
   taxonomia:"Especialidades e Assuntos", "banco-questoes":"Banco de Questões", "importar-questoes":"Enviar Questões",
   "central-provas":"Central de Provas", "atualizar-questoes":"Questões para Atualizar", "pendencias-conteudo":"Pendências de Conteúdo",
@@ -350,7 +350,7 @@ function render(){
     case "estudar": conteudo = renderEstudar(); break;
     case "resumos": conteudo = renderResumos(); break;
     case "historico": conteudo = renderHistorico(); break;
-    case "livro-ouro": conteudo = renderLivroOuro(); break;
+    case "livro-ouro": state.route = "inicio"; conteudo = renderInicio(); break;   // o Livro de Ouro saiu (08/12/2026); link salvo volta ao Início
     // abrir /sessao sem sessão na memória (link salvo, F5, voltar do celular)
     // retoma a fila guardada em vez de mostrar tela vazia
     case "sessao":
@@ -611,11 +611,7 @@ function voltarPorGesto(){
    Desempenho e Meu Grupo) são os que ele abre quase todo dia, e no celular
    são os únicos que aparecem sem rolar o menu. O que se usa uma vez por
    semana (simulados, histórico, favoritos) desce; o que se usa uma vez por
-   semestre (enviar questões) fica no fim.
-
-   O Livro de Ouro saiu do menu de propósito: ele é uma página de leitura,
-   não uma ferramenta de estudo. Agora fica no rodapé da tela inicial, que é
-   onde ele é de fato lido, e em Configurações, para quem o mantém. */
+   semestre (enviar questões) fica no fim.*/
 function navItemsParaPapel(papel){
   const itens = itensDoMenuDoPapel(papel);
   return contaTesteAtiva() ? itens.filter(i => !ROTAS_DE_SIMULADO.includes(i.id)) : itens;
@@ -628,7 +624,7 @@ function itensDoMenuDoPapel(papel){
     {id:"meu-grupo", label:"Meu Grupo", icon:"users"},
     {id:"revisao", label:"Revisão", icon:"target"},
     {id:"flashcards", label:"Flashcards", icon:"cards"},
-    {id:"resumos", label:"Resumos (Beta)", icon:"book-open"},
+    {id:"resumos", label:"Resumos", icon:"book-open"},
     {id:"simulados", label:"Provas e Simulados", icon:"clipboard"},
     {id:"historico", label:"Histórico de Atividade", icon:"clock"},
     {id:"favoritos", label:"Favoritos", icon:"star"},

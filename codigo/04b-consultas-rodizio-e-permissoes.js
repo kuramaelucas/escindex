@@ -404,8 +404,8 @@ function nomeArea(id){ const a=getArea(id); return a ? a.nome : "—"; }
    Cada nível de administrador enxerga e altera apenas o que lhe cabe. Para
    mudar o que um nível pode fazer, basta acrescentar ou remover chaves aqui. */
 const PERMISSOES_ADMIN = {
-  master:      ["conteudo","cadastros","usuarios","blocos","config","livro-ouro","backup","taxonomia","turma","avisos"],
-  coordenacao: ["conteudo","cadastros","blocos","livro-ouro","taxonomia","turma","avisos"],
+  master:      ["conteudo","cadastros","usuarios","blocos","config","backup","taxonomia","turma","avisos"],
+  coordenacao: ["conteudo","cadastros","blocos","taxonomia","turma","avisos"],
   moderador:   ["conteudo","taxonomia"],
 };
 // rotas que exigem uma permissão específica de administrador

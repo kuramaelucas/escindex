@@ -864,7 +864,7 @@ button.cal-dia.cal-clicavel:hover{filter:brightness(.95)}
 .card-compacto{padding:.65rem var(--esp-2)}
 /* ações de apoio dentro do cartão principal, sem competir com "Começar agora" */
 .acoes-apoio{display:flex;flex-wrap:wrap;align-items:center;gap:var(--esp-1);margin-top:var(--esp-2);padding-top:var(--esp-2);border-top:1px solid var(--border)}
-/* Rodapé do Início: Livro de Ouro e feedback numa faixa só, sem fundo — são
+/* Rodapé do Início: feedback e "Quero contribuir" numa faixa só, sem fundo — são
    reconhecimento e canal de contato, não tarefas, e o cinza cheio dos dois
    cartões antigos puxava o olhar para longe do botão de estudar. */
 .rodape-inicio{margin-top:var(--esp-3);padding-top:var(--esp-2);border-top:1px solid var(--border);display:flex;flex-direction:column;gap:var(--esp-1);font-size:var(--fs-sm);color:var(--ink-2)}
@@ -1104,3 +1104,9 @@ body.retro-tremor #conteudoPagina{animation:retroTremor .35s steps(6)}
 .zoom-img{overflow:hidden;touch-action:none;border-radius:var(--radius-sm);cursor:zoom-in;user-select:none}
 .zoom-img.ampliada{cursor:grab}
 .zoom-img img{display:block;width:100%;transform-origin:0 0;will-change:transform}
+
+/* Janela "Ver no resumo" (09e): só a seção ligada à questão, o parágrafo dela em destaque. */
+.resumo-painel { max-height: 55vh; overflow-y: auto; line-height: 1.6; font-size: .95rem; }
+.resumo-painel p { margin: 0 0 .6rem; padding: .25rem .5rem; border-left: 3px solid transparent; border-radius: 4px; }
+.resumo-painel p.resumo-painel-alvo { background: var(--accent-soft, rgba(80,120,200,.12)); border-left-color: var(--accent); }
+.resumo-painel-frase { background: rgba(255, 210, 80, .45); color: inherit; padding: 0 .1rem; border-radius: 2px; }

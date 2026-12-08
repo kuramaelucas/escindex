@@ -430,6 +430,9 @@ function praticarFilaDeConfianca(tipo){
   iniciarSessaoComLista(embaralhar(mapa.lista).slice(0,20).map(q=>({questaoId:q.id, motivo:mapa.motivo})), "pratica");
 }
 function praticarAssuntoFalsaSeguranca(assuntoId){
+  perguntarLerResumoAntes([assuntoId], () => _praticarFalsaSeguranca(assuntoId));   // ler o resumo antes? (09e)
+}
+function _praticarFalsaSeguranca(assuntoId){
   const pool = questoesParaEstudo(usuarioAtual().id).filter(q=>q.assuntoId===assuntoId);
   if(!pool.length){ toast("Não há questões ativas deste assunto.", "err"); return; }
   iniciarSessaoComLista(embaralharSemRepetir(usuarioAtual().id, pool).slice(0,15).map(q=>({questaoId:q.id, motivo:"Assunto em que sua confiança não bate com o acerto: "+nomeAssunto(assuntoId)})), "pratica");

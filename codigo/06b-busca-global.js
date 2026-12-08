@@ -71,7 +71,6 @@ function buscaTrecho(q, palavras){
 function buscaItensDeTelas(u, palavras){
   const telas = navItemsParaPapel(u.papel).slice();
   if(!telas.some(t => t.id==="perfil")) telas.push({id:"perfil", label:"Perfil e configurações", icon:"user"});
-  if(!telas.some(t => t.id==="livro-ouro")) telas.push({id:"livro-ouro", label:"Livro de Ouro", icon:"star"});
   return telas
     .filter(t => { const n = buscaNormalizar(t.label); return palavras.every(p => n.includes(p)); })
     .map(t => ({ tipo:"Tela", icone:t.icon, titulo:t.label, acao:() => navigate(t.id) }));
