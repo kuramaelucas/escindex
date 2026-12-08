@@ -163,6 +163,69 @@ function gerarPromptImportacao(){
   "Separe cada questão com uma linha contendo apenas: ===\n\n"+
   "Aqui está(ão) a(s) questão(ões) para transcrever:\n[COLE AQUI O TEXTO OU DESCREVA O ARQUIVO ANEXADO]";
 }
+/* ---------- "Qual o assunto?" (Passo 1) ----------
+   A IA sugere especialidade e assunto de cada questão e a pré-visualização
+   deixa trocar uma a uma. Quem sobe uma prova inteira de uma matéria só (ex.:
+   todas de Cardiologia) escolhe aqui uma vez, e vale para o lote. Pode parar
+   na especialidade: o assunto fica "Assunto geral" dela, sem inventar um. */
+function mudarModoAssuntoImportacao(modo){
+  const ctx = contextoImportacao();
+  ctx.assuntoModo = modo === "escolher" ? "escolher" : "ia";
+  const caixa = document.getElementById("impAssuntoEscolha");
+  if(caixa) caixa.hidden = ctx.assuntoModo !== "escolher";
+  if(ctx.assuntoModo === "escolher" && !ctx.areaId) mudarAreaDoAssuntoImportacao(db.taxonomia.areas[0].id);
+}
+function mudarAreaDoAssuntoImportacao(areaId){
+  const ctx = contextoImportacao();
+  ctx.areaId = areaId; ctx.especialidadeId = ""; ctx.assuntoId = "";
+  const sel = document.getElementById("impAssArea"); if(sel) sel.value = areaId;
+  const esp = document.getElementById("impAssEsp");
+  if(esp) esp.innerHTML = '<option value="">Escolha a especialidade…</option>' + db.taxonomia.especialidades.filter(e=>e.areaId===areaId).map(e=>`<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join("");
+  mudarEspecialidadeDoAssuntoImportacao("");
+}
+function mudarEspecialidadeDoAssuntoImportacao(espId){
+  const ctx = contextoImportacao();
+  ctx.especialidadeId = espId; ctx.assuntoId = "";
+  const ass = document.getElementById("impAssAss");
+  if(ass) ass.innerHTML = '<option value="">Só a especialidade (assunto geral)</option>' + db.taxonomia.assuntos.filter(a=>a.especialidadeId===espId).map(a=>`<option value="${a.id}">${escapeHtml(a.nome)}</option>`).join("");
+}
+function mudarAssuntoDoAssuntoImportacao(assId){ contextoImportacao().assuntoId = assId; }
+/* Aplica a escolha do lote às questões lidas; a pré-visualização mostra o
+   resultado nos selects de cada questão, que continuam editáveis. */
+function aplicarAssuntoEscolhidoNaImportacao(resultado){
+  const ctx = contextoImportacao();
+  if(ctx.assuntoModo !== "escolher" || !ctx.especialidadeId) return;
+  resultado.forEach(r=>{
+    if(!r.valido) return;
+    r.areaId = ctx.areaId; r.especialidadeId = ctx.especialidadeId; r.assuntoId = ctx.assuntoId || "";
+  });
+}
+function htmlPerguntaDeAssuntoImportacao(ctx){
+  const modo = ctx.assuntoModo === "escolher" ? "escolher" : "ia";
+  const areaId = ctx.areaId || db.taxonomia.areas[0].id;
+  return `<div class="field mt-2"><label class="label">Qual o assunto destas questões?</label>
+    <div class="grid grid-2">
+      <label class="opcao-caixa"><input type="radio" name="impAssuntoModo" ${modo==="ia"?"checked":""} onchange="mudarModoAssuntoImportacao('ia')"><i class="bolinha" aria-hidden="true"></i>
+        <span><strong>Usar o que a IA sugerir</strong><span class="text-xs muted" style="display:block">Cada questão vem com a especialidade e o assunto que a IA indicou; você confere e troca uma a uma na pré-visualização.</span></span></label>
+      <label class="opcao-caixa"><input type="radio" name="impAssuntoModo" ${modo==="escolher"?"checked":""} onchange="mudarModoAssuntoImportacao('escolher')"><i class="bolinha" aria-hidden="true"></i>
+        <span><strong>Escolher eu mesmo(a)</strong><span class="text-xs muted" style="display:block">Vale para todas as questões deste envio (ex.: tudo de Cardiologia). Pode parar na especialidade.</span></span></label>
+    </div>
+    <div class="grid grid-3 mt-1" id="impAssuntoEscolha" ${modo==="escolher"?"":"hidden"}>
+      <select class="select" id="impAssArea" aria-label="Área" onchange="mudarAreaDoAssuntoImportacao(this.value)">${db.taxonomia.areas.map(a=>`<option value="${a.id}" ${a.id===areaId?"selected":""}>${escapeHtml(a.nome)}</option>`).join("")}</select>
+      <select class="select" id="impAssEsp" aria-label="Especialidade" onchange="mudarEspecialidadeDoAssuntoImportacao(this.value)"><option value="">Escolha a especialidade…</option>${db.taxonomia.especialidades.filter(e=>e.areaId===areaId).map(e=>`<option value="${e.id}" ${e.id===ctx.especialidadeId?"selected":""}>${escapeHtml(e.nome)}</option>`).join("")}</select>
+      <select class="select" id="impAssAss" aria-label="Assunto" onchange="mudarAssuntoDoAssuntoImportacao(this.value)"><option value="">Só a especialidade (assunto geral)</option>${db.taxonomia.assuntos.filter(a=>a.especialidadeId===ctx.especialidadeId).map(a=>`<option value="${a.id}" ${a.id===ctx.assuntoId?"selected":""}>${escapeHtml(a.nome)}</option>`).join("")}</select>
+    </div>
+  </div>`;
+}
+/* Quem enviou para o grupo ou a faculdade escolhe, de forma explícita, quem verá. */
+function htmlPerguntaDeDivisaoImportacao(destinos, escolhido){
+  if(!destinos.length || !destinos.every(([v])=>destinoEhGrupo(v))) return "";
+  const textos = { faculdade: "Toda a faculdade: os colegas que passarem pelo bloco daquele assunto podem explorar estas questões e pesquisá-las.", grupo: "Só o grupo: apenas as pessoas do grupo veem estas questões.", grupo2: "Só o grupo: apenas as pessoas do grupo veem estas questões." };
+  return `<div class="field mt-2"><label class="label">Quem poderá ver estas questões?</label>
+    <div class="grid grid-2">${destinos.map(([v])=>`<label class="opcao-caixa"><input type="radio" name="impDivisao" value="${v}" ${v===escolhido?"checked":""} onchange="mudarDestinoImportacao('${v}')"><i class="bolinha" aria-hidden="true"></i>
+      <span><strong>${escapeHtml(v==="faculdade" ? "Toda a faculdade" : "Só o grupo " + ((grupoDoDestino(usuarioAtual(), v) || {}).nome || ""))}</strong><span class="text-xs muted" style="display:block">${escapeHtml(textos[v] || "")}</span></span></label>`).join("")}</div>
+    <div class="hint mt-1">Estas questões não entram no estudo automático da plataforma (trilhas, revisão, sessões): ficam numa aba própria em Provas e Simulados e, se quiser, na montagem da sua lista.</div></div>`;
+}
 function opcoesDestinoImportacao(){
   const u = usuarioAtual();
   const doGrupo = opcoesDeDestinoDeGrupo(u, "Questões do meu grupo (ficam disponíveis na hora, só para o grupo)", g=>"Questões do grupo "+g.nome+" (ficam disponíveis na hora, só para ele)");
@@ -200,6 +263,7 @@ function renderImportarQuestoes(){
   const meusGrupos = u.papel==="aluno"||u.papel==="residente" ? gruposDoUsuario(u) : [];
   const semDestinoDeGrupo = (u.papel==="aluno"||u.papel==="residente") && !destinos.some(([v])=>destinoEhGrupo(v) && v!=="faculdade");
   const destinoEscolhido = destinos.some(([v])=>v===ctx.destino) ? ctx.destino : destinos[0][0];
+  const pergDivisao = htmlPerguntaDeDivisaoImportacao(destinos, destinoEscolhido);
   return `
   <div class="page-header"><h2>Enviar Questões</h2>
   <p>Cole uma prova inteira ou questões avulsas — por exemplo, já formatadas por uma IA a partir do PDF da prova — para adicionar ao banco em lote.</p></div>
@@ -228,7 +292,7 @@ ${podeUsarCentralProvas(u) ? `<div class="card-flat mb-2 text-sm">
       <div class="field sem-mb"><label class="label">Ano da prova</label>
         <input class="input" type="number" id="impAno" value="${escapeHtml(String(ctx.ano||new Date().getFullYear()))}" onchange="atualizarPromptImportacao()">
       </div>
-      <div class="field sem-mb"><label class="label">Destino das questões</label>
+      <div class="field sem-mb"${pergDivisao ? " hidden" : ""}><label class="label">Destino das questões</label>
         <select class="select" id="impDestino" onchange="mudarDestinoImportacao(this.value)">${destinos.map(([v,l])=>`<option value="${v}" ${v===destinoEscolhido?"selected":""}>${escapeHtml(l)}</option>`).join("")}</select>
         ${meusGrupos.length && !semDestinoDeGrupo ? `<div class="hint mt-1">${meusGrupos.length>1?"Seus grupos":"Seu grupo atual"}: ${meusGrupos.map(g=>escapeHtml(g.nome)).join(" e ")}</div>` : ""}
         ${semDestinoDeGrupo ? `<div class="hint mt-1">${meusGrupos.length
@@ -236,6 +300,8 @@ ${podeUsarCentralProvas(u) ? `<div class="card-flat mb-2 text-sm">
           : "Você ainda não está em um grupo — entre em um ou crie o seu em <button class=\"link-btn\" onclick=\"navigate('meu-grupo')\">Meu Grupo</button> para enviar questões só aos colegas."}</div>` : ""}
       </div>
     </div>
+    ${pergDivisao}
+    ${htmlPerguntaDeAssuntoImportacao(ctx)}
   </div>
 
   <div class="card mb-2">
@@ -567,6 +633,7 @@ function previsualizarImportacao(){
   const texto = document.getElementById("textoImportacao").value;
   if(!texto.trim()){ toast("Cole o texto das questões primeiro.", "err"); return; }
   const resultado = parseImportText(texto);
+  aplicarAssuntoEscolhidoNaImportacao(resultado);
   state.filtroRota.previewImportacao = resultado;
   state.filtroRota.destinoImportacao = document.getElementById("impDestino").value;
   document.getElementById("previewImportacao").innerHTML = renderPreviewImportacaoHtml(resultado);

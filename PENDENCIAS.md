@@ -8,6 +8,8 @@ O painel da seção 0 resume tudo; as seções 1 a 5 trazem o detalhe, do mais u
 A lista de figuras se atualiza sozinha com `npm run conferir`.
 Este arquivo é a foto do dia; ao resolver um item, apague-o daqui.
 
+> **Termo de responsabilidade (a fazer, decidido em 08/12/2026):** ainda não existe termo de uso/aceite no cadastro. Quando for escrito, deve dizer que as questões enviadas à faculdade ou ao grupo são de responsabilidade de quem as enviou e que moderadores não as acessam. O que falta decidir antes: hoje o RLS de `questoes_enviadas` deixa a equipe (`e_equipe()`) ler e alterar qualquer linha, inclusive as de grupo/faculdade; para o termo ser verdadeiro, ou muda a política (e a equipe perde como retirar conteúdo indevido) ou o texto avisa o contrário.
+
 > **Resumos a conferir (revisão de 24/11/2026):** em `resumos/tuberculose`, o momento da TARV na TB com HIV (texto atual: até 2 semanas se CD4 < 50, cerca de 8 semanas nos demais) precisa ser conferido contra o PCDT de HIV vigente, que pode ter passado a recomendar até 2 semanas para todos, exceto na forma meníngea.
 
 > **Relatório externo de revisão conceitual dos resumos (24/11/2026, gerado por outra IA, 70 itens).** Conferido item a item contra o texto dos resumos; 55 apontamentos atendidos no texto, alguns em parte (com a nuance da diretriz e sem mudar gabarito). **Ficaram pendentes** (não alterados, conferir a fonte primária antes):

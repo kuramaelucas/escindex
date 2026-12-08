@@ -124,8 +124,8 @@ function renderCardModoDeInicio(u){
   return `<div class="card mt-2" style="max-width:460px">
     <div class="card-title">Como você estuda</div>
     <p class="text-sm muted">Muda o que o cronograma sugere daqui para a frente. Suas respostas, revisões e meta continuam como estão.</p>
-    ${modosDeInicioDoGrupo(grupo).map(id => `<label class="checkbox-row mt-1" style="align-items:flex-start">
-      <input type="radio" name="modoDeInicio" value="${id}" ${atual===id?"checked":""} onchange="trocarModoDeInicio('${id}')">
+    ${modosDeInicioDoGrupo(grupo).map(id => `<label class="opcao-caixa mt-1">
+      <input type="radio" name="modoDeInicio" value="${id}" ${atual===id?"checked":""} onchange="trocarModoDeInicio('${id}')"><i class="bolinha" aria-hidden="true"></i>
       <span><strong>${escapeHtml(MODOS_DE_INICIO[id].nome)}</strong><span class="text-xs muted" style="display:block">${escapeHtml(MODOS_DE_INICIO[id].descricao[grupo])}</span></span>
     </label>`).join("")}
   </div>`;

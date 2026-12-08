@@ -119,6 +119,7 @@ Instalar: `npm ci`. Antes de abrir um arquivo de `codigo/` ou `dados/`, use `npm
 | `09b-simulados-e-provas.js` | 13 | simulados: lista, execução cronometrada, resultado |
 | `09c-cartoes-em-lote.js` | 12-C a 12-F | cartões em lote; Adicionar baralho (trazer baralho inteiro de uma IA) |
 | `09d-provas-antigas.js` | 14 | aba Provas Antigas: provas reais por instituição e ano, filtros, as duas versões da prova |
+| `09f-provas-da-faculdade.js` | 14-C | aba da faculdade em Provas e Simulados: provas que colegas enviaram para "toda a faculdade" (`grupoId` = faculdade), uma por envio (`loteId`), com quem enviou (nome completo) e mês/ano; fora do estudo automático (`provasDaFaculdade`, `htmlAbaDaFaculdade`, `fazerProvaDaFaculdade`) |
 | `09e-resumos.js` | 14-B | Resumos, em Estudar: caderno de `resumos/` carregado sob demanda, marcado pelo erro da pessoa (frase ligada acende no clique), destaque azul (08b, alvo `r:`), flashcard do trecho, letra por aparelho, feedback com `resumoId`, casos ilustrados e figuras com crédito (`renderResumos`, `abrirResumo`); pergunta "ler o resumo antes?" e janela da seção ligada à questão |
 | `10a-favoritos-historico-desempenho.js` | 16–17 | Favoritos, "Quero contribuir", Histórico, Meu Desempenho |
 | `10b-meta-grupo-perfil.js` | 18 (+18-B, 18-C) | Meta, Meu Grupo, integrantes e grupos de estudo |

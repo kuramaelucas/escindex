@@ -50,7 +50,7 @@ function resumoCarregado(id){ return ((window.EscResumos && window.EscResumos.li
 // Título para o feedback dos usuários; sem o catálogo ainda, pede e mostra o id enquanto isso.
 function tituloDoResumo(id){
   const cat = catalogoDeResumos();
-  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok) redesenharQuandoLivre(); }); return id; }
+  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok && catalogoDeResumos()) redesenharQuandoLivre(); }); return id; }
   const r = cat.find(x => x.id === id);
   return r ? r.titulo : id;
 }
@@ -277,6 +277,7 @@ function responderCasoDoResumo(id, letra){
 function abrirResumo(id){
   if(!id && history.state && history.state.resumoAberto){ history.back(); return; }  // o popstate abaixo fecha
   if(id && state.route === "resumos"){ try { history.pushState({ resumoAberto: id }, "", "#/resumos"); } catch(e){ /* abrir por arquivo pode recusar: só não empilha */ } }
+  _rolagemDoResumo = null;
   state.filtroRota.resumoAberto = id || null; render(); window.scrollTo(0, 0);
 }
 window.addEventListener("popstate", function(ev){
@@ -321,7 +322,7 @@ function rolarAteAsQuestoesPosLeitura(tentativasRestantes){
    pedido e a tela se redesenha com ele. */
 function resumoDoAssunto(assuntoId){
   const cat = catalogoDeResumos();
-  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok && state.route !== "resumos") redesenharQuandoLivre(); }); return null; }
+  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok && catalogoDeResumos() && state.route !== "resumos") redesenharQuandoLivre(); }); return null; }
   return cat.find(r => r.assunto === assuntoId || (Array.isArray(r.assuntos) && r.assuntos.includes(assuntoId))) || null;
 }
 function botaoLerResumo(assuntoId){
@@ -370,7 +371,7 @@ function _htmlCronogramaDosResumos(crono, cat){
       comResumo ? (e.lidoEm ? "lido" : "") : "sem resumo"].filter(Boolean).join(" · ");
     return `<li class="crono-item crono-${it.estado}" style="--i:${k}"${it.estado === "agora" && !itens.slice(0, k).some(x => x.estado === "agora") ? ' id="cronoAgora"' : ""}>
       <span class="crono-ponto" aria-hidden="true">${it.estado === "feito" ? "✓" : it.estado === "atrasado" ? "!" : ""}</span>
-      <div class="crono-texto"><button class="link-btn" onclick="${acao}">${escapeHtml(e.titulo)}</button> <span class="text-xs muted">${ROTULO_DO_ESTADO[it.estado]}</span>
+      <div class="crono-texto"><button class="chip-tema" onclick="${acao}">${escapeHtml(e.titulo)}</button> <span class="text-xs muted">${ROTULO_DO_ESTADO[it.estado]}</span>
         <div class="text-xs muted">${detalhe}</div></div></li>`;
   };
   return `<div class="card mb-2 resumos-cronograma"><div class="card-title">${iconeSvg("calendar")} Resumos no seu cronograma</div>
@@ -413,17 +414,33 @@ function lerResumoDoAssunto(id){
   abrirResumo(id);
 }
 
+/* A nuvem (ou uma questão que chegou) refaz a tela enquanto a pessoa lê. Se o
+   render cair nos "Abrindo o resumo…" (texto de um caso ainda por baixar), a
+   página encolhe, o navegador joga a rolagem para o topo e a leitura se perde.
+   Guarda a posição do caderno que já estava na tela e devolve quando o texto
+   chega; só abrir outro resumo começa do alto (abrirResumo zera). */
+let _rolagemDoResumo = null;
+function _guardarRolagemDoResumo(){
+  if(_rolagemDoResumo === null && document.querySelector(".resumo-caderno")) _rolagemDoResumo = window.scrollY;
+}
+function _redesenharResumoQuandoChegar(){
+  if(state.route !== "resumos") return;
+  const y = _rolagemDoResumo; _rolagemDoResumo = null;
+  render();
+  if(y) window.scrollTo(0, y);
+}
 function renderResumos(){
   const cat = catalogoDeResumos();
   if(!cat){
-    _carregarScriptDeResumo("catalogo").then(() => { if(state.route === "resumos") render(); });
+    _carregarScriptDeResumo("catalogo").then(() => { if(state.route === "resumos" && catalogoDeResumos()) render(); });   // sem o catálogo definido, não redesenha (laço)
     return `<div class="page-header"><h2>Resumos</h2></div><div class="empty-state">Carregando os resumos…</div>`;
   }
   const id = state.filtroRota.resumoAberto;
   if(!id || !cat.find(x => x.id === id)) return _renderListaDeResumos(cat);
   const r = resumoCarregado(id);
   if(!r){
-    _carregarScriptDeResumo(id + "/resumo").then(ok => { if(state.route === "resumos") render(); if(!ok) toast("Não foi possível abrir este resumo agora. Confira a internet e tente de novo.", "err"); });
+    _guardarRolagemDoResumo();
+    _carregarScriptDeResumo(id + "/resumo").then(ok => { if(ok && resumoCarregado(id)) _redesenharResumoQuandoChegar(); if(!ok) toast("Não foi possível abrir este resumo agora. Confira a internet e tente de novo.", "err"); });
     return `<div class="empty-state">Abrindo o resumo…</div>`;
   }
   // o texto dos casos ilustrados vem do arquivo da prova (02b): pede antes de desenhar
@@ -431,7 +448,8 @@ function renderResumos(){
   const casos = r.doencas.flatMap(d => d.fragmentos.flatMap(f => f.casos || []))
     .concat(_errosForaDoResumo(r, _ultimasRespostasDe(usuarioAtual().id)));
   if(arquivosQueFaltamParaAsQuestoes(casos).length){
-    garantirCorpos(casos).then(() => { if(state.route === "resumos") render(); });
+    _guardarRolagemDoResumo();
+    garantirCorpos(casos).then(() => { if(!arquivosQueFaltamParaAsQuestoes(casos).length) _redesenharResumoQuandoChegar(); else toast("Não foi possível abrir este resumo agora. Confira a internet e tente de novo.", "err"); });   // sem isto, texto que não chega gera render → pedir → render sem parar
     return `<div class="empty-state">Abrindo o resumo…</div>`;
   }
   return _renderCaderno(r);
@@ -467,7 +485,7 @@ function _htmlAreaDeResumos(k, lista, cartao){
   const nome = k ? lista[0].area.nome : "Outros";
   const resto = lista.length - vistos.length;
   return `<details class="resumo-area mt-2" id="resumo-area-${escapeHtml(k || "outros")}"${aberta ? " open" : ""} ontoggle="alternarAreaDeResumos(${argJs(k)}, this.open)">
-    <summary><h3 class="mb-1" style="display:inline">${escapeHtml(nome)} <span class="text-xs muted peso-400">(${lista.length})</span></h3></summary>
+    <summary class="opcao-caixa"><i class="bolinha" aria-hidden="true"></i><h3 style="display:inline;margin:0">${escapeHtml(nome)} <span class="text-xs muted peso-400">(${lista.length})</span></h3></summary>
     ${vistos.map(cartao).join("")}
     ${resto > 0 ? `<p class="text-xs muted mb-1">Mostrando os ${vistos.length} de pior desempenho. <button class="link-btn" onclick="mostrarTodosOsResumosDaArea(${argJs(k)}, true)">Mostrar todos (${lista.length})</button></p>` : (todos && lista.length > RESUMO_POR_AREA ? `<p class="text-xs muted mb-1"><button class="link-btn" onclick="mostrarTodosOsResumosDaArea(${argJs(k)}, false)">Mostrar só os ${RESUMO_POR_AREA} de pior desempenho</button></p>` : "")}
   </details>`;
