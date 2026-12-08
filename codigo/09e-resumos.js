@@ -50,7 +50,7 @@ function resumoCarregado(id){ return ((window.EscResumos && window.EscResumos.li
 // Título para o feedback dos usuários; sem o catálogo ainda, pede e mostra o id enquanto isso.
 function tituloDoResumo(id){
   const cat = catalogoDeResumos();
-  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok) render(); }); return id; }
+  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok) redesenharQuandoLivre(); }); return id; }
   const r = cat.find(x => x.id === id);
   return r ? r.titulo : id;
 }
@@ -312,7 +312,7 @@ function marcarResumoComoLido(id, lido){
    pedido e a tela se redesenha com ele. */
 function resumoDoAssunto(assuntoId){
   const cat = catalogoDeResumos();
-  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok && state.route !== "resumos") render(); }); return null; }
+  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok && state.route !== "resumos") redesenharQuandoLivre(); }); return null; }
   return cat.find(r => r.assunto === assuntoId || (Array.isArray(r.assuntos) && r.assuntos.includes(assuntoId))) || null;
 }
 function botaoLerResumo(assuntoId){

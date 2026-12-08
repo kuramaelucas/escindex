@@ -41,8 +41,24 @@ const CICLO_POR_TEMA = { corteDeAcerto: 0.75, questoesDeManutencao: 10 };
 function conjuntosPorTema(){
   const c = window.EscResumos && window.EscResumos.conjuntos;
   if(c) return c;
-  _carregarScriptDeResumo("conjuntos-por-tema").then(ok => { if(ok) render(); });
+  _carregarScriptDeResumo("conjuntos-por-tema").then(ok => { if(ok) redesenharQuandoLivre(); });
   return null;
+}
+/* Redesenho pedido por uma carga em segundo plano (conjuntos, catálogo de resumos): espera a
+   pessoa terminar de selecionar texto. Redesenhar no meio apagava a seleção e a barra de
+   destaque sumia (o Início pede os conjuntos e eles chegavam já com a pessoa na questão). */
+let _redesenhoEsperando = false;
+function redesenharQuandoLivre(){
+  const sel = typeof getSelection === "function" ? getSelection() : null;
+  if(sel && !sel.isCollapsed && String(sel).trim()){
+    if(_redesenhoEsperando) return;
+    _redesenhoEsperando = true;
+    const tentar = () => { const s2 = getSelection(); if(s2 && !s2.isCollapsed && String(s2).trim()) return;
+      document.removeEventListener("selectionchange", tentar); _redesenhoEsperando = false; render(); };
+    document.addEventListener("selectionchange", tentar);
+    return;
+  }
+  render();
 }
 // a chave (pasta do resumo, ou id do assunto sem resumo) cujo conjunto atende o assunto
 function temaDoAssunto(assuntoId){

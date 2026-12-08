@@ -132,3 +132,24 @@ test("último backup: sobe nas preferências do administrador máster e a data m
     assert.equal(r.manteve, "2026-12-05", "data mais antiga não volta");
   } finally { await contexto.close(); }
 });
+
+test("carga em segundo plano não redesenha no meio de uma seleção de texto (a barra de destaque sumia)", async () => {
+  const { pagina, contexto, erros } = await abrir();
+  try{
+    const r = await pagina.evaluate(async () => {
+      navigate("inicio");
+      let redesenhos = 0; const original = window.render; window.render = function(){ redesenhos++; return original.apply(this, arguments); };
+      const el = document.querySelector("#app p, #app .card-title");
+      const rg = document.createRange(); rg.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(rg);
+      redesenharQuandoLivre();
+      const comSelecao = redesenhos;
+      getSelection().removeAllRanges();
+      await new Promise(ok => setTimeout(ok, 50));
+      window.render = original;
+      return { comSelecao, depois: redesenhos };
+    });
+    assert.equal(r.comSelecao, 0, "com texto selecionado, espera");
+    assert.equal(r.depois, 1, "seleção desfeita: redesenha uma vez");
+    assert.deepEqual(erros, []);
+  } finally { await contexto.close(); }
+});
