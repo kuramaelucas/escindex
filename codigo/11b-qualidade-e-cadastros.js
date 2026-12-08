@@ -539,6 +539,7 @@ function renderTurmaPessoas(u){
   const souMaster = podeAdmin("usuarios", u);
   return `
   ${podeAprovarCadastros(u) ? renderPedidosDeAcesso() : ""}
+  ${renderCardConvites()}
   ${souMaster ? `<details class="secao-expansivel" ${secaoRecolhivelAberta("cadastros-master", false) ? "open" : ""} ontoggle="lembrarSecaoRecolhivel('cadastros-master', this.open)">
     <summary><span class="card-title sem-m">Níveis de administrador</span><span class="text-xs muted">o que cada nível enxerga</span></summary>
     <div class="secao-corpo">

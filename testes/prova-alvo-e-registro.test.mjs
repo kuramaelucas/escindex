@@ -77,7 +77,7 @@ test("Perfil: 6º ano e Formado(a) marcam e desfazem a data exata; 3º a 5º nã
       fazerLoginDemo("aluno"); fecharModal();
       const u = usuarioAtual();
       CONFIG.hoje = () => new Date("2026-10-04T12:00:00");
-      const tela = () => { navigate("perfil"); return document.getElementById("app").innerText; };
+      const tela = () => { lembrarSecaoRecolhivel("perfil-dados", true); navigate("perfil"); return document.getElementById("app").innerText; };
       const campo = () => !!document.getElementById("perfilProvaAlvo");
       u.anoFaculdade = "6º ano"; const sexto = { texto: tela(), campo: campo() };
       document.getElementById("perfilProvaAlvo").value = "2026-11-10"; salvarProvaAlvo();

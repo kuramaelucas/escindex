@@ -115,17 +115,12 @@ function alternarModoAluno(){
   navigate("inicio");
 }
 
-function atualizarCamposTipoAcesso(){
-  const tipo = document.getElementById("cadTipoAcesso").value;
-  document.getElementById("camposAluno").style.display = tipo==="aluno" ? "block" : "none";
-  document.getElementById("camposEquipe").style.display = tipo==="aluno" ? "none" : "block";
-}
 function solicitarCadastro(){
   const nome = document.getElementById("cadNome").value.trim();
   const email = document.getElementById("cadEmail").value.trim();
   const matricula = document.getElementById("cadMatricula").value.trim();
   const senha = document.getElementById("cadSenha").value;
-  const tipoAcesso = document.getElementById("cadTipoAcesso").value;
+  let tipoAcesso = document.getElementById("cadTipoAcesso").value;
   if(!nome || !email || !matricula || !senha){ toast("Preencha todos os campos.", "err"); return; }
   if(senha.length<4){ toast("Use uma senha com pelo menos 4 caracteres.", "err"); return; }
   // Com a nuvem ligada, a conta nasce no servidor (senha com hash, e-mail
@@ -140,6 +135,8 @@ function solicitarCadastro(){
     });
     return;
   }
+  // na nuvem o papel só vale na aprovação do máster; o link não concede nada sozinho: aqui, só com convite dele (11g)
+  if(tipoAcesso !== "aluno"){ const cv = conviteDoEmail(email); tipoAcesso = cv && cv.papel === tipoAcesso ? tipoAcesso : "aluno"; }
   if(db.usuarios.some(u=>u.email.toLowerCase()===email.toLowerCase())){ toast("Já existe um cadastro com este e-mail.", "err"); return; }
   if(db.usuarios.some(u=>u.matricula===matricula)){ toast("Já existe um cadastro com esta matrícula.", "err"); return; }
   const novoUsuarioId = uid("u");
@@ -625,7 +622,7 @@ function itensDoMenuDoPapel(papel){
     {id:"meu-grupo", label:"Meu Grupo", icon:"users"},
     {id:"revisao", label:"Revisão", icon:"target"},
     {id:"flashcards", label:"Flashcards", icon:"cards"},
-    {id:"resumos", label:"Resumos", icon:"book-open"},
+    {id:"resumos", label:"Resumos", icon:"file-text"},
     {id:"simulados", label:"Provas e Simulados", icon:"clipboard"},
     {id:"historico", label:"Histórico de Atividade", icon:"clock"},
     {id:"favoritos", label:"Favoritos", icon:"star"},

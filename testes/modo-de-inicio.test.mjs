@@ -45,7 +45,7 @@ test("modo de início: Formado escolhe entre três, 6º ano entre dois, antes do
       // o 6º ano não consegue gravar o que não é dele
       u.anoFaculdade = "6º ano"; trocarModoDeInicio("reparar-manter"); const recusou = u.modoDeInicio === "reparar-manter";
       trocarModoDeInicio("reparar-tema");
-      navigate("perfil"); const perfil = document.body.innerText.includes("Como você estuda");
+      lembrarSecaoRecolhivel("perfil-personalizacao", true); navigate("perfil"); const perfil = document.body.innerText.includes("Como você estuda");
       u.anoFaculdade = "3º ano"; render(); const perfilAntes = document.body.innerText.includes("A escolha entre construir do zero e reparar falhas abre no 6º ano");
       return { formado, sexto, quarto, escolhido, noSexto, volta, recusou, guardado: u.modoDeInicio, perfil, perfilAntes };
     });

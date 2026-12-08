@@ -1105,6 +1105,34 @@ $$;
 revoke all on function public.excluir_conta(uuid) from public, anon;
 grant execute on function public.excluir_conta(uuid) to authenticated;
 
+-- APAGAR O PRÓPRIO HISTÓRICO DE QUESTÕES (Perfil › Dados pessoais): o aluno que
+-- quer recomeçar do zero apaga respostas, repetição espaçada e sessões de
+-- questões. As políticas das tabelas de estudo não deixam ninguém apagar
+-- (o app marca "removido" em vez de apagar), então a limpeza passa por esta
+-- função: SECURITY DEFINER, mas só mexe nas linhas de auth.uid(). Cartões,
+-- favoritos, destaques e simulados ficam. Devolve quantas respostas saíram.
+create or replace function public.apagar_meu_historico()
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare n integer;
+begin
+  if auth.uid() is null then
+    return 0;
+  end if;
+  delete from public.respostas where usuario_id = auth.uid();
+  get diagnostics n = row_count;
+  delete from public.revisoes where usuario_id = auth.uid();
+  delete from public.sessoes where usuario_id = auth.uid();
+  delete from public.sessao_em_andamento where usuario_id = auth.uid();
+  return n;
+end;
+$$;
+revoke all on function public.apagar_meu_historico() from public, anon;
+grant execute on function public.apagar_meu_historico() to authenticated;
+
 -- QUEM AINDA NÃO ENTROU: contas que nunca fizeram login (last_sign_in_at nulo).
 -- O site usa a lista para reenviar o e-mail de acesso. confirmado = a pessoa já
 -- confirmou o e-mail mas nunca entrou. Só equipe; para os outros, zero linhas.
