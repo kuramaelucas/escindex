@@ -141,3 +141,29 @@ function montarSessaoDeFerias(usuario, tamanho, f){
   }
   return embaralhar(itens);
 }
+
+/* ---------------------------- o topo do Início fora de bloco ----------------------------
+   Antes, fora de bloco, o Início dizia "Bloco atual: …" com o bloco já encerrado (férias) ou
+   com um que só começa no ano seguinte (6º ano em outubro, diante do calendário da próxima
+   turma). Devolve o texto do topo, ou null quando há bloco em curso (fica o "Bloco atual").
+   Quem está no 6º ano antes do fim do 6º ano corrente (o último bloco do calendário menos um
+   ano) está TERMINANDO o 6º: o calendário cadastrado é o da próxima turma, e o caminho dele é
+   passar a Formado(a) — o 6º ano não recomeça. */
+function terminandoOSextoAno(u, blocos){
+  if(!u || u.anoFaculdade !== "6º ano" || !blocos.length) return false;
+  const fim = blocos[blocos.length - 1].dataFim;
+  const fimDoAnoCorrente = (Number(fim.slice(0, 4)) - 1) + fim.slice(4);
+  return hojeISO() <= fimDoAnoCorrente;
+}
+function textoDoPeriodoNoInicio(u, bloco){
+  if(!bloco) return null;
+  const hoje = hojeISO();
+  if(hoje >= bloco.dataInicio && hoje <= bloco.dataFim) return null;
+  const blocos = blocosDoGrupo(getGrupoDoUsuario(u), u).slice().sort((a, b) => a.ordem - b.ordem);
+  if(hoje < bloco.dataInicio && terminandoOSextoAno(u, blocos))
+    return `Você está terminando o 6º ano: o calendário que começa em ${formatDataBR(blocos[0].dataInicio)} é o da próxima turma. Quando terminar, mude para Formado(a) em <button class="link-btn" onclick="navigate('perfil')">Perfil e configurações</button> — o histórico continua e o cronograma de Formados segue dali.`;
+  const f = periodoDeFerias(u);
+  if(f) return escapeHtml(explicacaoFerias(f));
+  if(hoje < bloco.dataInicio) return `Seu calendário começa em ${formatDataBR(bloco.dataInicio)}, com ${escapeHtml(bloco.nome)}. Até lá, a sessão recomendada já adianta esse bloco.`;
+  return `Fora de bloco: ${escapeHtml(bloco.nome)} terminou em ${formatDataBR(bloco.dataFim)}. A sessão recomendada segue com o que ainda é dele e com revisão até o próximo calendário.`;
+}

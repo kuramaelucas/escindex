@@ -78,7 +78,9 @@ function cronogramaDeTemas(u){
   u = u || usuarioAtual();
   const cam = caminhoDoCiclo(u);
   if(!cam || !conjuntosPorTema()) return null;
-  const chaveCache = u.id + "|" + _geracaoDb + "|" + db.respostas.length + "|" + hojeISO() + "|" + (u.dataAlvoCronograma || "");
+  // o título de cada tema vem do catálogo de resumos, que chega depois: sem ele na chave, o "Pôr em dia" ficava com o id cru
+  const comCatalogo = window.EscResumos && window.EscResumos.catalogo ? 1 : 0;
+  const chaveCache = u.id + "|" + _geracaoDb + "|" + db.respostas.length + "|" + hojeISO() + "|" + (u.dataAlvoCronograma || "") + "|" + comCatalogo;
   if(_cacheCronogramaDeTemas && _cacheCronogramaDeTemas.chave === chaveCache) return _cacheCronogramaDeTemas.valor;
   const valor = _montarCronogramaDeTemas(u, cam);
   _cacheCronogramaDeTemas = { chave: chaveCache, valor };
