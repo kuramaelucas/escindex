@@ -134,8 +134,17 @@ function _assuntosNaOrdemDoCiclo(u){
   if(peloCalendario){ const b = getBlocoAtual(u); if(b) return assuntoIdsDoBloco(b); }
   return (typeof SEED_TRILHA_FORMADOS !== "undefined" && SEED_TRILHA_FORMADOS && SEED_TRILHA_FORMADOS.ordem) || [];
 }
-/* { atual, ultimoConcluido, caminho, peloCalendario } — atual = primeiro tema da ordem
-   ainda não concluído; ultimoConcluido = o fechado mais recente (para o resultado). */
+/* Quando não há "tema da vez": na reta final da trilha (passou a data-alvo, 05i: só revisão,
+   erros e simulados) e nas férias de quem segue o calendário (05h). Antes o Início dizia "Reta
+   final, sem tema novo" e, no mesmo cartão vizinho, "Tema agora: …". */
+function pausaDoTemaDaVez(u, peloCalendario){
+  if(!peloCalendario){ const a = dataAlvoDoCronograma(u); return a && a.retaFinal ? "reta-final" : null; }
+  const b = getBlocoAtual(u);
+  if(b && hojeISO() < b.dataInicio && terminandoOSextoAno(u, blocosDoGrupo(getGrupoDoUsuario(u), u).slice().sort((x, y) => x.ordem - y.ordem))) return "fim-do-sexto";
+  return periodoDeFerias(u) ? "ferias" : null;
+}
+/* { atual, ultimoConcluido, caminho, peloCalendario, pausa } — atual = primeiro tema da ordem
+   ainda não concluído (null na pausa); ultimoConcluido = o fechado mais recente (para o resultado). */
 function cicloDoAluno(u){
   u = u || usuarioAtual();
   const caminho = caminhoDoCiclo(u);
@@ -152,7 +161,9 @@ function cicloDoAluno(u){
     if(e.concluido){ if(!ultimoConcluido || e.ultimaData > ultimoConcluido.ultimaData) ultimoConcluido = e; }
     else if(!atual) atual = e;
   }
-  return { atual, ultimoConcluido, caminho, peloCalendario };
+  const pausa = pausaDoTemaDaVez(u, peloCalendario);
+  if(pausa) atual = null;
+  return { atual, ultimoConcluido, caminho, peloCalendario, pausa };
 }
 
 /* ---------------------------- questões reservadas ao pós-resumo ----------------------------
@@ -268,7 +279,8 @@ function situacaoResumoEQuestoes(u){
     if(e && e.ids.length && e.lidoEm && !e.concluido) lidosAbertos.push(e);
   }
   const atual = ciclo.atual;
-  const resumoAtrasado = !!(atual && !atual.semResumo && !atual.lidoEm);
+  // só no caminho em que a leitura é recomendada: no "reparar" o resumo é opcional e o selo contradizia o cartão
+  const resumoAtrasado = leituraRecomendada(u, atual);
   return { atual, resumoAtrasado, lidosAbertos, faltamQuestoes: lidosAbertos.reduce((n, e) => n + e.proximas.length, 0) };
 }
 function htmlResumoAoLadoDaMeta(u){
@@ -285,7 +297,7 @@ function htmlResumoAoLadoDaMeta(u){
     const n = s.lidosAbertos.length;
     texto = `Resumo indicado: <strong>${escapeHtml(e.titulo)}</strong>${e.lidoEm ? " (lido)" : ""} · <span class="badge badge-amber">questões atrasadas</span> ${n} ${plural(n, "tema lido espera", "temas lidos esperam")} ${s.faltamQuestoes} ${plural(s.faltamQuestoes, "questão", "questões")} do conjunto.`;
     const alvo = s.lidosAbertos[0];
-    botao = `<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(alvo.chave)})">Fazer as questões de ${escapeHtml(alvo.titulo)}</button>`;
+    botao = `<button class="btn btn-secondary btn-sm btn-quebra" onclick="iniciarQuestoesDoTema(${argJs(alvo.chave)})">Fazer as questões de ${escapeHtml(alvo.titulo)}</button>`;
   }else{
     texto = `Resumo indicado: <strong>${escapeHtml(e.titulo)}</strong>${e.semResumo ? " (sem resumo: direto às questões)" : ""} · resumos e questões em dia.`;
     botao = "";
@@ -347,7 +359,10 @@ function htmlCartaoDoCicloPorTema(u){
     : cam === "reparar-manter" ? "Você escolheu reparar e manter: 20 questões por tema como diagnóstico (abaixo de 75%, o resumo é recomendado); tema com 75% ou mais entra em \"Não esquecer\", com poucas questões por dia."
     : "Você escolheu reparar falhas por tema: direto às questões; abaixo de 75% no tema, o resumo é sugerido.";
   let corpo;
-  if(!e) corpo = `<p class="text-sm mt-1">Todos os temas ${ciclo.peloCalendario ? "deste bloco" : "da sua trilha"} com conjunto planejado estão fechados. A sessão recomendada segue com revisão e questões novas.</p>`;
+  if(!e && ciclo.pausa === "reta-final") corpo = `<p class="text-sm mt-1">Reta final: passou a data até a qual os temas eram distribuídos, então não há tema da vez — agora é revisão, erros e simulados. Os temas que ficaram abertos estão em <strong>Pôr em dia</strong>, para fazer quando quiser; para voltar a ter um tema por vez, mude a data no cartão do prazo.</p>`;
+  else if(!e && ciclo.pausa === "fim-do-sexto") corpo = `<p class="text-sm mt-1">O calendário cadastrado é o da próxima turma do 6º ano, então ele não dá tema da vez para você. Ao mudar para Formado(a) no Perfil, os temas passam a vir da trilha de Formados.</p>`;
+  else if(!e && ciclo.pausa === "ferias") corpo = `<p class="text-sm mt-1">Férias: fora de bloco não há tema da vez. A sessão recomendada revisa o que você estudou no ano; o próximo tema aparece quando o próximo bloco começar.</p>`;
+  else if(!e) corpo = `<p class="text-sm mt-1">Todos os temas ${ciclo.peloCalendario ? "deste bloco" : "da sua trilha"} com conjunto planejado estão fechados. A sessão recomendada segue com revisão e questões novas.</p>`;
   else {
     const recomendada = leituraRecomendada(u, e);
     const passo1 = e.semResumo ? `<li class="text-sm muted">Este assunto ainda não tem resumo: o tema vai direto às questões.</li>`

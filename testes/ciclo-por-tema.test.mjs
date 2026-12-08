@@ -11,12 +11,15 @@ let navegador, servidor;
 before(async () => { navegador = await chromium.launch(process.env.ESC_CHROMIUM ? { executablePath: process.env.ESC_CHROMIUM } : {}); servidor = await subirServidor({ semNuvem: true }); });
 after(async () => { await navegador?.close(); await servidor?.fechar(); });
 
-async function abrir(){
+async function abrir(data = "2026-10-15"){
   const contexto = await navegador.newContext({ serviceWorkers: "block", viewport: { width: 1280, height: 900 } });
   await contexto.route(/supabase\.co/, r => r.abort());
   const pagina = await contexto.newPage();
   const erros = [];
   pagina.on("pageerror", e => erros.push(e.message));
+  // meio do ano letivo: nas férias (dezembro) não há tema da vez nem "Bloco atual" (05g pausaDoTemaDaVez, 05h).
+  // Formado(a) usa dezembro: em outubro já passou a data-alvo da prova de 01/12 (reta final, sem tema da vez)
+  await pagina.clock.setFixedTime(new Date(data + "T12:00:00"));
   await pagina.goto(servidor.url + "index.html");
   await pagina.waitForFunction(() => typeof db !== "undefined" && db && typeof render === "function");
   // partes ainda desligadas no ar (CONFIG.integracaoResumos): o teste as liga para conferir o código que espera a fase 3
@@ -75,7 +78,7 @@ test("ciclo: graduando tem a leitura recomendada mas pode pular, continua de ond
 });
 
 test("ciclo: reparar e manter (Formado) vai direto às questões, tema ≥ 75% entra em \"Não esquecer\"; tema sem resumo diz por quê", async () => {
-  const { pagina, contexto, erros } = await abrir();
+  const { pagina, contexto, erros } = await abrir("2026-12-08");
   try{
     const r = await pagina.evaluate(() => {
       const u = usuarioAtual(); u.anoFaculdade = "Formado(a)"; db.respostas = db.respostas.filter(x => x.usuarioId !== u.id);

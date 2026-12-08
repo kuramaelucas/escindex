@@ -109,6 +109,8 @@ svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;s
 /* ---------- botões ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--esp-1);padding:.65rem 1.15rem;border-radius:var(--radius-sm);border:1px solid transparent;font-size:var(--fs-sm);font-weight:600;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .05s ease;white-space:nowrap;background:none}
 .btn:active{transform:scale(.98)}
+/* botão com nome de tema (texto longo): quebra a linha em vez de sair do cartão no celular */
+.btn-quebra{white-space:normal;text-align:left;max-width:100%}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover{background:var(--accent-dark)}
 .btn-secondary{background:var(--surface);border-color:var(--border-strong);color:var(--ink)}

@@ -15,6 +15,9 @@ test("Início do aluno mantém meta, sequência, acerto, revisão, subdivisões 
   await contexto.route(/supabase\.co/, r => r.abort());
   try {
     const pagina = await contexto.newPage();
+    // dentro do calendário de referência (o do 6º ano, 2027): fora de bloco o topo diz férias ou
+    // "começa em…" em vez de "Bloco atual" (05h, textoDoPeriodoNoInicio)
+    await pagina.clock.setFixedTime(new Date("2027-03-15T12:00:00"));
     await pagina.goto(semNuvem.url + "index.html");
     await pagina.waitForFunction(() => typeof db !== "undefined" && db && typeof render === "function");
     const r = await pagina.evaluate(() => {
