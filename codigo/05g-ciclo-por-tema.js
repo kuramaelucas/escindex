@@ -43,7 +43,9 @@ const CICLO_POR_TEMA = { corteDeAcerto: 0.75, questoesDeManutencao: 10, loteDaSe
 function conjuntosPorTema(){
   const c = window.EscResumos && window.EscResumos.conjuntos;
   if(c) return c;
-  _carregarScriptDeResumo("conjuntos-por-tema").then(ok => { if(ok) redesenharQuandoLivre(); });
+  // só redesenha se o arquivo de fato definiu os conjuntos: um arquivo que carrega sem defini-los
+  // (resposta errada do servidor, cópia velha no cache) faria render → pedir → render sem parar e congelaria a aba
+  _carregarScriptDeResumo("conjuntos-por-tema").then(ok => { if(ok && window.EscResumos && window.EscResumos.conjuntos) redesenharQuandoLivre(); });
   return null;
 }
 /* Redesenho pedido por uma carga em segundo plano (conjuntos, catálogo de resumos): espera a

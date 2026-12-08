@@ -50,7 +50,7 @@ function resumoCarregado(id){ return ((window.EscResumos && window.EscResumos.li
 // Título para o feedback dos usuários; sem o catálogo ainda, pede e mostra o id enquanto isso.
 function tituloDoResumo(id){
   const cat = catalogoDeResumos();
-  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok) redesenharQuandoLivre(); }); return id; }
+  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok && catalogoDeResumos()) redesenharQuandoLivre(); }); return id; }
   const r = cat.find(x => x.id === id);
   return r ? r.titulo : id;
 }
@@ -322,7 +322,7 @@ function rolarAteAsQuestoesPosLeitura(tentativasRestantes){
    pedido e a tela se redesenha com ele. */
 function resumoDoAssunto(assuntoId){
   const cat = catalogoDeResumos();
-  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok && state.route !== "resumos") redesenharQuandoLivre(); }); return null; }
+  if(!cat){ _carregarScriptDeResumo("catalogo").then(ok => { if(ok && catalogoDeResumos() && state.route !== "resumos") redesenharQuandoLivre(); }); return null; }
   return cat.find(r => r.assunto === assuntoId || (Array.isArray(r.assuntos) && r.assuntos.includes(assuntoId))) || null;
 }
 function botaoLerResumo(assuntoId){
@@ -432,7 +432,7 @@ function _redesenharResumoQuandoChegar(){
 function renderResumos(){
   const cat = catalogoDeResumos();
   if(!cat){
-    _carregarScriptDeResumo("catalogo").then(() => { if(state.route === "resumos") render(); });
+    _carregarScriptDeResumo("catalogo").then(() => { if(state.route === "resumos" && catalogoDeResumos()) render(); });   // sem o catálogo definido, não redesenha (laço)
     return `<div class="page-header"><h2>Resumos</h2></div><div class="empty-state">Carregando os resumos…</div>`;
   }
   const id = state.filtroRota.resumoAberto;
@@ -440,7 +440,7 @@ function renderResumos(){
   const r = resumoCarregado(id);
   if(!r){
     _guardarRolagemDoResumo();
-    _carregarScriptDeResumo(id + "/resumo").then(ok => { _redesenharResumoQuandoChegar(); if(!ok) toast("Não foi possível abrir este resumo agora. Confira a internet e tente de novo.", "err"); });
+    _carregarScriptDeResumo(id + "/resumo").then(ok => { if(ok && resumoCarregado(id)) _redesenharResumoQuandoChegar(); if(!ok) toast("Não foi possível abrir este resumo agora. Confira a internet e tente de novo.", "err"); });
     return `<div class="empty-state">Abrindo o resumo…</div>`;
   }
   // o texto dos casos ilustrados vem do arquivo da prova (02b): pede antes de desenhar
@@ -449,7 +449,7 @@ function renderResumos(){
     .concat(_errosForaDoResumo(r, _ultimasRespostasDe(usuarioAtual().id)));
   if(arquivosQueFaltamParaAsQuestoes(casos).length){
     _guardarRolagemDoResumo();
-    garantirCorpos(casos).then(_redesenharResumoQuandoChegar);
+    garantirCorpos(casos).then(() => { if(!arquivosQueFaltamParaAsQuestoes(casos).length) _redesenharResumoQuandoChegar(); else toast("Não foi possível abrir este resumo agora. Confira a internet e tente de novo.", "err"); });   // sem isto, texto que não chega gera render → pedir → render sem parar
     return `<div class="empty-state">Abrindo o resumo…</div>`;
   }
   return _renderCaderno(r);
