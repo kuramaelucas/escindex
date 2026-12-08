@@ -472,12 +472,15 @@ function mesclarResumosLidos(u, daNuvem){
    computador onde exportou, quando tinha feito o último backup.
    - tutorial: { visto, oculto, em } — vale o mais recente (`em`), para que
      religar "mostrar ao entrar" num aparelho também volte a valer;
-   - ultimoBackupEm: a data mais recente entre a nuvem e este navegador. */
+   - ultimoBackupEm: a data mais recente entre a nuvem e este navegador;
+   - dataAlvo: { data, em } a data-alvo do cronograma (05i) — vale a escolha mais recente. */
 function preferenciasDoPerfil(usuario){
   const pref = {};
   if(usuario.tutorialVistoEm || usuario.tutorialOcultoAoEntrar || usuario.tutorialEscolhaEm)
     pref.tutorial = { visto: usuario.tutorialVistoEm || null, oculto: !!usuario.tutorialOcultoAoEntrar, em: usuario.tutorialEscolhaEm || usuario.tutorialVistoEm || null };
   if(db.ultimoBackupEm && podeAdmin("backup", usuario)) pref.ultimoBackupEm = db.ultimoBackupEm;
+  // data-alvo do cronograma (05i): "" = voltou ao recomendado, e isso também precisa viajar
+  if(usuario.dataAlvoCronograma || usuario.dataAlvoCronogramaEm) pref.dataAlvo = { data: usuario.dataAlvoCronograma || "", em: usuario.dataAlvoCronogramaEm || null };
   return Object.keys(pref).length ? pref : null;
 }
 function mesclarPreferenciasDoPerfil(u, pref){
@@ -486,6 +489,11 @@ function mesclarPreferenciasDoPerfil(u, pref){
     if(t.visto) u.tutorialVistoEm = t.visto; else delete u.tutorialVistoEm;
     if(t.oculto) u.tutorialOcultoAoEntrar = true; else delete u.tutorialOcultoAoEntrar;
     if(t.em) u.tutorialEscolhaEm = t.em;
+  }
+  const da = pref.dataAlvo;
+  if(da && typeof da === "object" && String(da.em || "") > String(u.dataAlvoCronogramaEm || "")){
+    if(da.data && /^\d{4}-\d{2}-\d{2}$/.test(da.data)) u.dataAlvoCronograma = da.data; else delete u.dataAlvoCronograma;
+    u.dataAlvoCronogramaEm = da.em;
   }
   if(typeof pref.ultimoBackupEm === "string" && /^\d{4}-\d{2}-\d{2}/.test(pref.ultimoBackupEm) && pref.ultimoBackupEm > String(db.ultimoBackupEm || ""))
     db.ultimoBackupEm = pref.ultimoBackupEm;

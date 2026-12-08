@@ -557,6 +557,7 @@ function renderInicioAluno(u){
     ${htmlCardProvaAlvo(u)}
   </div>
   ${htmlCartaoDoCicloPorTema(u)}
+  ${htmlCartaoDoPrazo(u)}
   ${renderAvisosCard(u)}
   ${renderNotificacoesCard(u)}
   ${resumido ? htmlAlertaConfiancaResumido(calibracao) : `<div class="grid grid-2 mt-2">

@@ -31,7 +31,7 @@ test("resumos: sem Beta, cronograma na lista, pular para as questões e 'ler o r
     const r = await pagina.evaluate(async () => {
       navigate("resumos");
       const lista = document.body.innerText;
-      const crono = cronogramaDosResumos(usuarioAtual());
+      const crono = cronogramaDeTemas(usuarioAtual());
       const cat = catalogoDeResumos(), alvo = cat[0];
       // ler o resumo antes? — com resumo pergunta; "Ir direto" segue
       let seguiu = false;

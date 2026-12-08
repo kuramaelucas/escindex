@@ -333,25 +333,69 @@ function htmlResumosDosPontosFracos(u){
     ${fracos.map(x => `<div class="flex justify-between items-center gap-1 card-flat mb-1"><span class="text-sm">${escapeHtml(x.r.titulo)} <span class="text-xs muted">(erro em ${Math.round(x.e.e / x.e.n * 100)}% de ${x.e.n})${resumoLidoEm(u, x.r.id) ? " · lido em " + formatDataBR(resumoLidoEm(u, x.r.id)) : ""}</span></span>
       <button class="btn btn-secondary btn-sm" onclick="lerResumoDoAssunto(${argJs(x.r.id)})">${iconeSvg("book")} Ler resumo</button></div>`).join("")}</div>`;
 }
-/* O cronograma no topo da lista: o tema de agora, os próximos e os que já passaram
-   (cronogramaDosResumos, 05g). Clique leva ao resumo. */
-const ETAPAS_DO_CRONOGRAMA = { agora: ["badge-accent", "Agora no cronograma"], proximo: ["badge-amber", "Próximo"], passou: ["badge-muted", "Já passou"] };
+/* O cronograma no topo da lista: uma linha do tempo vertical com todos os temas na ordem —
+   os já feitos, os atrasados, o de agora e os próximos (cronogramaDeTemas, 05i). Ao chegar à
+   lista, a linha começa do primeiro tema e DESCE até onde a pessoa está, acendendo os feitos
+   no caminho: a ideia é ela ver o quanto já andou antes de ver o que falta. Uma vez por visita
+   à tela (redesenho não repete) e, com "reduzir movimento" no aparelho, vai direto ao ponto. */
+const ETAPAS_DO_CRONOGRAMA = { agora: ["badge-accent", "Agora no cronograma"], proximo: ["badge-muted", "Próximo"], passou: ["badge-muted", "Já passou"], atrasado: ["badge-amber", "Pôr em dia"] };
+const ROTULO_DO_ESTADO = { feito: "feito", anterior: "passou no calendário", atrasado: "atrasado", agora: "agora", proximo: "próximo" };
+const CRONO_PROXIMOS_VISIVEIS = 6;
+let _cronoDescidaFeita = null;   // a visita (state.route + contador de navegação) que já animou
 function _seloDoCronograma(etapa){
   const e = ETAPAS_DO_CRONOGRAMA[etapa];
   return e ? `<span class="badge ${e[0]}">${e[1]}</span>` : "";
 }
 function _htmlCronogramaDosResumos(crono, cat){
-  if(!crono || !(crono.atual.length || crono.proximos.length || crono.passados.length)) return "";
-  const nome = id => { const r = cat.find(x => x.id === id); return r ? r.titulo : id; };
-  const links = ids => ids.map(id => `<button class="link-btn" onclick="abrirResumo(${argJs(id)})">${escapeHtml(nome(id))}</button>`).join(" · ");
-  const linha = (rotulo, ids) => ids.length ? `<div class="text-sm mt-1"><strong>${rotulo}</strong> ${links(ids)}</div>` : "";
-  const cal = crono.como === "calendario";
+  if(!crono || !crono.itens.length) return "";
+  const temResumo = new Set(cat.map(r => r.id));
+  // os próximos param em CRONO_PROXIMOS_VISIVEIS: o futuro distante não ajuda a decidir hoje
+  let proximos = 0;
+  const itens = crono.itens.filter(it => it.estado !== "proximo" || ++proximos <= CRONO_PROXIMOS_VISIVEIS);
+  const feitos = crono.itens.filter(it => it.estado === "feito").length;
+  const linha = (it, k) => {
+    const e = it.e, comResumo = temResumo.has(it.chave);
+    const acao = comResumo ? `abrirResumo(${argJs(it.chave)})` : `iniciarQuestoesDoTema(${argJs(it.chave)})`;
+    const detalhe = [it.bloco ? escapeHtml(it.bloco.nome) : "prazo " + formatDataBR(it.prazo),
+      e.feitas ? e.feitas + " de " + e.ids.length + " questões" + (e.taxa !== null ? " · " + Math.round(e.taxa * 100) + "%" : "") : "",
+      comResumo ? (e.lidoEm ? "lido" : "") : "sem resumo"].filter(Boolean).join(" · ");
+    return `<li class="crono-item crono-${it.estado}" style="--i:${k}"${it.estado === "agora" && !itens.slice(0, k).some(x => x.estado === "agora") ? ' id="cronoAgora"' : ""}>
+      <span class="crono-ponto" aria-hidden="true">${it.estado === "feito" ? "✓" : it.estado === "atrasado" ? "!" : ""}</span>
+      <div class="crono-texto"><button class="link-btn" onclick="${acao}">${escapeHtml(e.titulo)}</button> <span class="text-xs muted">${ROTULO_DO_ESTADO[it.estado]}</span>
+        <div class="text-xs muted">${detalhe}</div></div></li>`;
+  };
   return `<div class="card mb-2 resumos-cronograma"><div class="card-title">${iconeSvg("calendar")} Resumos no seu cronograma</div>
-    <p class="text-xs muted">${cal ? "Pelo seu calendário de blocos: os temas do bloco de agora, os do próximo bloco e os dos blocos que já passaram." : "Pela sua trilha: tema com as questões planejadas já feitas conta como passado; o primeiro em aberto é o de agora."}</p>
-    ${linha(cal ? "Agora (" + escapeHtml(crono.nomeAtual || "bloco atual") + "):" : "Agora:", crono.atual)}
-    ${linha(cal ? "Próximo bloco" + (crono.nomeProximo ? " (" + escapeHtml(crono.nomeProximo) + ")" : "") + ":" : "Próximos:", crono.proximos)}
-    ${crono.passados.length ? `<details class="mt-1"><summary class="text-sm"><strong>Já passaram</strong> (${crono.passados.length})</summary><div class="text-sm mt-1">${links(crono.passados)}</div></details>` : ""}
+    <p class="text-xs muted">${crono.como === "calendario" ? "Pelo seu calendário de blocos, na ordem em que os temas aparecem." : "Pela sua trilha, cada tema com o seu prazo até " + formatDataBR(crono.alvo) + "."} Tema com as questões planejadas feitas conta como feito. <strong>${feitos} de ${crono.itens.length}</strong> ${plural(crono.itens.length, "tema feito", "temas feitos")}.</p>
+    <div class="crono-trilho mt-1" id="cronoTrilho">
+      <ol class="crono-lista">${itens.map(linha).join("")}</ol></div>
+    ${typeof htmlPorEmDia === "function" ? htmlPorEmDia(usuarioAtual()) : ""}
   </div>`;
+}
+/* A descida: chamada depois que a lista entra na tela. Rola o trilho do topo até o tema de
+   agora (ou o último feito), com aceleração suave, e os itens acendem em sequência (CSS). */
+function _descerAteOTemaDeAgora(){
+  const trilho = document.getElementById("cronoTrilho");
+  if(!trilho) return;
+  const visita = state.route + "|" + (state.visitaDaRota || 0);
+  const feitos = trilho.querySelectorAll(".crono-feito");
+  const alvo = document.getElementById("cronoAgora") || feitos[feitos.length - 1] || trilho.querySelector(".crono-item");
+  const destino = alvo ? Math.max(0, alvo.getBoundingClientRect().top - trilho.getBoundingClientRect().top + trilho.scrollTop - trilho.clientHeight / 3) : 0;
+  const reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(_cronoDescidaFeita === visita || reduzir){ trilho.scrollTop = destino; return; }
+  _cronoDescidaFeita = visita;
+  trilho.classList.add("crono-animando");
+  trilho.scrollTop = 0;
+  const passos = trilho.querySelectorAll(".crono-item").length;
+  const duracao = Math.min(2600, 500 + passos * 45), inicio = performance.now();
+  const suave = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const quadro = agora => {
+    if(!document.body.contains(trilho)) return;
+    const t = Math.min(1, (agora - inicio) / duracao);
+    trilho.scrollTop = destino * suave(t);
+    if(t < 1) requestAnimationFrame(quadro);
+    else { trilho.classList.remove("crono-animando"); if(alvo) alvo.classList.add("crono-chegou"); }
+  };
+  requestAnimationFrame(quadro);
 }
 function lerResumoDoAssunto(id){
   navigate("resumos");
@@ -450,7 +494,8 @@ function _renderListaDeResumos(cat){
   itens.forEach(it => { const k = it.area ? it.area.id : ""; (grupos[k] = grupos[k] || []).push(it); });
   const chaves = Object.keys(grupos).sort((a, b) => (a === "") - (b === "") || ordemDasAreas.indexOf(a) - ordemDasAreas.indexOf(b));
   const lidos = itens.filter(it => it.lido).length;
-  const crono = cronogramaDosResumos(u);
+  const crono = typeof cronogramaDeTemas === "function" ? cronogramaDeTemas(u) : null;
+  setTimeout(_descerAteOTemaDeAgora, 0);   // depois que a lista entra na tela
   const cartao = it => `<div class="card mb-1">
       <div class="flex justify-between items-center gap-2 quebra">
         <div class="cresce-220"><div class="text-xs muted">${escapeHtml(it.r.area || "")}</div>

@@ -204,6 +204,7 @@ function tituloDaRota(r){
 function navigate(route, params){
   if(route !== state.route && !confirmarSairDaTela()) return;   // texto escrito e não salvo (ver fecharModalComConfirmacao)
   state.route = route; state.routeParams = params || {};
+  state.visitaDaRota = (state.visitaDaRota || 0) + 1;   // animação "uma vez por visita" (ex.: a descida do cronograma, 09e)
   if(location.hash !== "#/"+route) location.hash = "#/"+route;
   render();
   window.scrollTo(0,0);
