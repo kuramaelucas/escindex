@@ -213,6 +213,7 @@ alter table public.perfis add column if not exists resumos_lidos jsonb not null 
 alter table public.perfis add column if not exists simulados_no_estudo jsonb not null default '[]'::jsonb;
 -- passagem de ano (codigo/05h): { inicio: 'AAAA-MM-DD', anteriores: [{ ano, de, ate }] }; nulo = nunca passou de ano na plataforma
 alter table public.perfis add column if not exists ano_letivo jsonb;
+alter table public.perfis add column if not exists preferencias jsonb;  -- tutorial já visto/oculto e data do último backup, entre aparelhos
 -- meta semanal de questões (nula = meta diária)
 alter table public.perfis add column if not exists meta_questoes_semana integer;
 -- questões por sessão recomendada escolhidas pela pessoa (Ajustar meta); nulo = padrão da plataforma
@@ -1765,6 +1766,83 @@ as $$
 $$;
 revoke all on function public.acerto_por_questao() from public, anon;
 grant execute on function public.acerto_por_questao() to authenticated;
+
+-- comparacao_leitura(): fase 5 da integração resumos × questões. Compara quem
+-- LEU o resumo antes do conjunto de questões do tema com quem PULOU direto:
+-- acerto nas questões do conjunto e quantos temas cada lado fechou. Só soma.
+-- O banco não conhece os conjuntos (moram em resumos/conjuntos-por-tema.js):
+-- o site manda p_conjuntos = {"tema": ["q-id", ...]} — só ids de questão, nada
+-- pessoal. "Leu antes" = a data em perfis.resumos_lidos do tema é do mesmo dia
+-- ou anterior à primeira resposta do aluno a uma questão do conjunto (a marca
+-- de lido guarda só o dia). Conta o par aluno × tema com 5 respostas ou mais,
+-- começado a partir de p_desde. Recortes: todos, por ano, por faculdade e por
+-- turma (ano + grupo) — e cada linha só sai com 5 alunos ou mais: com menos, o
+-- número seria o de uma ou duas pessoas. Só a equipe (e_equipe) recebe linhas.
+drop function if exists public.comparacao_leitura(jsonb, date);
+create function public.comparacao_leitura(p_conjuntos jsonb, p_desde date default null)
+returns table (
+  recorte    text,
+  ano        text,
+  faculdade  text,
+  grupo_id   text,
+  leu        boolean,
+  alunos     bigint,
+  temas      bigint,
+  respostas  bigint,
+  acertos    bigint,
+  fechados   bigint
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  with conj as (
+    select c.key as tema, q.value as qid
+      from jsonb_each(case when jsonb_typeof(p_conjuntos) = 'object' then p_conjuntos else '{}'::jsonb end) c
+      cross join lateral jsonb_array_elements_text(case when jsonb_typeof(c.value) = 'array' then c.value else '[]'::jsonb end) q
+  ),
+  tam as (select tema, count(*) as total from conj group by tema),
+  al as (
+    select p.id, coalesce(p.ano_faculdade, '(sem ano)') as ano, coalesce(p.faculdade, '') as fac,
+           coalesce(p.grupo_id, '') as grupo,
+           case when jsonb_typeof(p.resumos_lidos) = 'object' then p.resumos_lidos else '{}'::jsonb end as lidos
+      from public.perfis p
+     where public.e_equipe() and p.papel in ('aluno', 'admin') and p.status = 'aprovado'
+  ),
+  primeira as (
+    select distinct on (x.usuario_id, x.questao_id) x.usuario_id, x.questao_id, x.correta, x.data
+      from public.respostas x join al on al.id = x.usuario_id
+     where x.questao_id in (select qid from conj)
+     order by x.usuario_id, x.questao_id, coalesce(x.respondida_em, x.criado_em), x.id
+  ),
+  par as (
+    select pr.usuario_id, c.tema, count(*) as n, count(*) filter (where pr.correta) as ac, min(pr.data) as ini
+      from primeira pr join conj c on c.qid = pr.questao_id
+     group by pr.usuario_id, c.tema
+  ),
+  pt as (
+    select par.*, al.ano, al.fac, al.grupo,
+           (jsonb_typeof(al.lidos -> par.tema) = 'string' and (al.lidos ->> par.tema) <= par.ini::text) as leu,
+           par.n >= tam.total as fechado
+      from par join al on al.id = par.usuario_id join tam on tam.tema = par.tema
+     where par.n >= 5 and (p_desde is null or par.ini >= p_desde)
+  )
+  select case when grouping(pt.ano) = 0 and grouping(pt.grupo) = 0 then 'turma'
+              when grouping(pt.ano) = 0 then 'ano'
+              when grouping(pt.fac) = 0 then 'faculdade'
+              else 'todos' end,
+         case when grouping(pt.ano) = 0 then pt.ano end,
+         case when grouping(pt.fac) = 0 then pt.fac end,
+         case when grouping(pt.grupo) = 0 then pt.grupo end,
+         pt.leu,
+         count(distinct pt.usuario_id), count(*), sum(pt.n)::bigint, sum(pt.ac)::bigint, count(*) filter (where pt.fechado)
+    from pt
+   group by grouping sets ((pt.leu), (pt.leu, pt.ano), (pt.leu, pt.fac), (pt.leu, pt.ano, pt.grupo))
+  having count(distinct pt.usuario_id) >= 5;
+$$;
+revoke all on function public.comparacao_leitura(jsonb, date) from public, anon;
+grant execute on function public.comparacao_leitura(jsonb, date) to authenticated;
 
 -- Semana a semana, por ano da faculdade: quantos alunos estudaram, quantas
 -- questões e com que acerto. É o gráfico de "a turma está usando?". Semana

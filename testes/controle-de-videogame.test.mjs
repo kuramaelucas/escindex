@@ -314,6 +314,9 @@ test("Start abre o menu lateral, as setas escolhem a ferramenta e, na tela nova,
   try{
     const pagina = await abrirPagina(contexto);
     await pagina.evaluate(() => { fazerLoginDemo("aluno"); fecharModal(); navigate("inicio"); window.__padLigado = true; window.dispatchEvent(new Event("gamepadconnected")); });
+    // o cartão "Seu tema" do Início redesenha a tela quando os conjuntos chegam (05g): espera antes do Start
+    await pagina.waitForFunction(() => window.EscResumos && window.EscResumos.conjuntos);
+    await pagina.waitForTimeout(100);
     const apertar = async b => { await pagina.evaluate(b => controleAoApertar(b, window.__pad), b); };
     await apertar(9);
     const noMenu = await pagina.evaluate(() => ({ menu: controleEstado.menu, foco: document.querySelector(".sidebar .controle-foco")?.textContent.trim() }));

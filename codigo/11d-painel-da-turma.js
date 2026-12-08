@@ -298,6 +298,7 @@ function renderPainelDaTurma(){
 
   return `
   <p class="text-xs muted mb-2">${origem}</p>
+  ${htmlComparacaoLeitura()}
   <div class="tabs">
     <div class="tab ${f.ano==="todos"?"active":""}" onclick="mudarFiltroPainelTurma('ano','todos')">Todos os anos (${todos.length})</div>
     ${anos.map(ano => `<div class="tab ${f.ano===ano?"active":""}" onclick="mudarFiltroPainelTurma('ano', ${escapeHtml(JSON.stringify(ano))})">${escapeHtml(ano)} (${todos.filter(a=>a.ano===ano).length})</div>`).join("")}

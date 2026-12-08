@@ -32,7 +32,7 @@ test("Início do aluno mantém meta, sequência, acerto, revisão, subdivisões 
         detalhesTexto: pg.querySelector(".detalhes-bloco")?.textContent || "", botao: !!pg.querySelector("button[onclick^='iniciarSessaoRecomendada']"), semEstudo };
     });
     for(const trecho of [/Bloco atual:/, /\d+\/\d+\s*questões hoje/, /dias? seguidos? estudando/, /acerto geral/, /assuntos? para revisar hoje/,
-      /Sugestões de assuntos para melhorar/, /Revisão pendente/, /Livro de Ouro/, /Enviar feedback/]) assert.match(r.texto, trecho);
+      /Sugestões de assuntos para melhorar/, /Revisão pendente/, /Enviar feedback/]) assert.match(r.texto, trecho);
     assert.ok(r.botao, "o botão Começar agora segue na tela");
     assert.equal(r.semEstudo, 0, "sem estudo nenhum, os indicadores zerados não aparecem");
     if(r.temSub){ assert.ok(r.temDetalhes); assert.match(r.detalhesTexto, /tempo dividido igualmente/); }

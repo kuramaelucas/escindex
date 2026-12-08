@@ -858,9 +858,13 @@ function dicasDaQuestaoAbertas(){
   if(u && typeof u.dicasDaQuestaoAbertas === "boolean") return u.dicasDaQuestaoAbertas;
   return !u || db.respostas.filter(r=>r.usuarioId===u.id).length < DICAS_ATE_RESPOSTAS;
 }
-function lembrarDicasDaQuestao(aberta){
+/* `desenhadaAberta`: como a tela desenhou a caixa. O toque que o navegador dispara depois de
+   desenhar uma caixa aberta chega um instante depois — e se nesse meio-tempo a conta passou de
+   DICAS_ATE_RESPOSTAS, comparar só com a regra de agora gravava "aberta" como escolha da pessoa.
+   Só conta como escolha o que difere do que a tela mostrava. */
+function lembrarDicasDaQuestao(aberta, desenhadaAberta){
   const u = usuarioAtual();
-  if(!u || !!aberta === dicasDaQuestaoAbertas()) return;
+  if(!u || !!aberta === !!desenhadaAberta || !!aberta === dicasDaQuestaoAbertas()) return;
   u.dicasDaQuestaoAbertas = !!aberta;
   saveState();
 }
@@ -1179,7 +1183,7 @@ function renderQuestionCard(q, opts){
     // já respondeu o bastante (ver dicasDaQuestaoAbertas) — a explicação não some,
     // só deixa de repetir em toda questão
     const dicaRiscar = comeco => opts.somenteLeitura ? "" :
-      `<div class="text-xs muted mt-2">${comeco}<details class="dica-questao" ${dicasDaQuestaoAbertas() ? "open" : ""} ontoggle="lembrarDicasDaQuestao(this.open)"><summary>${iconeSvg("eye-off")} Como funciona</summary>Assunto, especialidade e dificuldade aparecem depois que você responder, para não entregar o diagnóstico. ${nRiscadas
+      `<div class="text-xs muted mt-2">${comeco}<details class="dica-questao" ${dicasDaQuestaoAbertas() ? "open data-desenhada-aberta" : ""} ontoggle="lembrarDicasDaQuestao(this.open, this.hasAttribute('data-desenhada-aberta'))"><summary>${iconeSvg("eye-off")} Como funciona</summary>Assunto, especialidade e dificuldade aparecem depois que você responder, para não entregar o diagnóstico. ${nRiscadas
         ? `${nRiscadas} ${flexionar(nRiscadas, "alternativa(s) eliminada(s)")} — clique no × de novo para trazer de volta.`
         : "Use o × ao lado de cada alternativa para eliminar o que você já descartou."}</details></div>`;
     if(opts.modoSimulado){
@@ -1270,6 +1274,7 @@ function renderAcoesQuestao(q){
     ${podeEsconderQuestao(uidAtual, q.id) ? `<button class="btn btn-secondary btn-sm" onclick="alternarQuestaoOcultaUI('${q.id}')">${iconeSvg(questaoOculta(uidAtual, q.id)?"eye":"eye-off")} ${questaoOculta(uidAtual, q.id)?"Voltar a mostrar":"Não mostrar mais"}</button>` : ""}
     <button class="btn btn-secondary btn-sm" onclick="abrirSinalizarDesatualizada('${q.id}')">${iconeSvg("flag")} Sinalizar desatualizada</button>
     <button class="btn btn-secondary btn-sm" onclick="abrirPromptDuvida('${q.id}')">${iconeSvg("message")} Tirar dúvida com IA</button>
+    ${botaoVerNoResumo(q)}
   </div>
   ${nota ? `<div class="nota-pessoal mt-2"><div class="nota-pessoal-titulo">${iconeSvg("message")} Minha anotação</div><div class="text-sm">${escapeHtml(nota)}</div></div>` : ""}
   ${cartoesDaQuestao(uidAtual, q.id).length ? `<div class="text-xs muted mt-1">${iconeSvg("cards")} Você já tem ${cartoesDaQuestao(uidAtual, q.id).length} ${plural(cartoesDaQuestao(uidAtual, q.id).length,"cartão","cartões")} ${flexionar(cartoesDaQuestao(uidAtual, q.id).length, "escrito(s)")} a partir desta questão.</div>` : ""}`;

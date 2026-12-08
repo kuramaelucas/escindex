@@ -47,7 +47,7 @@ const TUTORIAL_RAPIDO = {
     { icone:"book", titulo:"Estudar: você escolhe o caminho", rota:"estudar",
       texto:"Em <strong>Estudar</strong>: <strong>Monte sua própria lista</strong> (Área › Especialidade › Assunto, instituição, ano, só erros ou só inéditas), a <strong>trilha por erro</strong> (mais questões onde você mais erra) e a <strong>meta</strong> por dia ou por semana. Quem é formado(a) vê aqui as <strong>fases</strong> de cada assunto, o <strong>Ritmo das fases</strong> e <strong>Ver minha trilha</strong>." },
     { icone:"book-open", titulo:"Resumos ligados às questões", rota:"resumos",
-      texto:"<strong>Resumos (Beta)</strong> são textos por tema em que cada trecho está ligado às questões que ele responde: o que você erra fica marcado no texto. Destaque em azul, crie flashcard de um trecho, mude o tamanho da letra e, ao <strong>marcar como lido</strong>, faça as questões pós-leitura do tema." },
+      texto:"<strong>Resumos</strong> são textos por tema em que cada trecho está ligado às questões que ele responde: o que você erra fica marcado no texto. Destaque em azul, crie flashcard de um trecho, mude o tamanho da letra e, ao <strong>marcar como lido</strong>, faça as questões pós-leitura do tema." },
     { icone:"refresh", titulo:"Revise na hora certa", rota:"revisao",
       texto:"<strong>Revisão</strong> traz de volta as questões no momento de não esquecer — erros e chutes primeiro. A <strong>Revisão sugerida</strong> junta os assuntos que esfriaram (30 dias ou mais sem ver), e <strong>Quanto você retém</strong> mostra o que ficou na memória." },
     { icone:"cards", titulo:"Flashcards", rota:"flashcards",
@@ -116,8 +116,8 @@ const GUIA_ALUNO = [
     "<strong>No 6º ano há um cronograma por dia:</strong> as primeiras 30 questões seguem a sessão recomendada; da 31ª em diante só entram questões de prova real de residência, nos assuntos que mais caem no banco e em que você mais erra. Cada questão extra diz o porquê.",
     "A <strong>meta de hoje</strong> mostra quantas questões e cartões faltam.",
     "Se você sair no meio de uma sessão, ela fica guardada: o Início oferece <strong>Continuar</strong> de onde parou.",
-    "<strong>Como começar</strong> (6º ano e formados): a plataforma pergunta uma vez se você quer <strong>construir do zero</strong> (resumo de cada tema e depois as questões dele), <strong>reparar falhas</strong> (questões primeiro, resumo onde errar) ou <strong>continuar como está</strong>. A escolha muda em Perfil e configurações.",
-    "<strong>Seu tema</strong> (cartão no Início): o ciclo é ler o resumo do tema, fazer o conjunto planejado de 20 questões que cobre cada parte dele e ver o resultado; abaixo de 75%, a plataforma sugere reler só os trechos que você errou.",
+    "<strong>Como começar</strong> (6º ano e formados): a plataforma pergunta uma vez como você quer estudar. <strong>Construir do zero</strong>: tema por tema, o resumo recomendado antes das questões (dá para pular). No 6º ano, <strong>reparar falhas por tema</strong>: direto às 20 questões de cada tema, com o resumo sugerido se ficar abaixo de 75%. Para formados, <strong>reparar e manter</strong>: as 20 questões de cada tema como diagnóstico e, com 75% ou mais, o tema entra em <strong>Não esquecer</strong> (poucas questões por dia para manter). Antes do 6º ano não há escolha: você constrói do zero pelo calendário da turma. Muda em <strong>Perfil e configurações</strong>, sem perder nada.",
+    "<strong>Seu tema</strong> (cartão no Início): o tema da vez — pelo bloco do calendário ou pela trilha — e os passos: ler o resumo (recomendado, nunca obrigatório) e fazer o conjunto planejado de 20 questões que cobre cada parte dele; na volta, você continua das que faltam. Fechou abaixo de 75%? O cartão sugere reler os trechos que você errou, sem travar o próximo tema. Assunto sem resumo vai direto às questões. Logo abaixo, <strong>Prazo dos temas</strong> mostra o prazo e o ritmo que cumpre o cronograma.",
   ]},
   { titulo:"Formado(a): fases, ritmo e revisão", itens:[
     "<strong>Por que fases.</strong> Quem já se formou tem a matéria inteira para rever, e cada pessoa sabe uns assuntos melhor que outros. Por isso a sessão não trata você como um bloco só: <strong>cada assunto anda sozinho</strong> por três fases, cada uma com mais questão difícil — fase 1: 50% fácil, 35% média, 15% difícil; fase 2: 35/50/15; fase 3: 15/50/35. Nenhuma fase é só fácil: quem já sabe o assunto vê questão difícil desde o começo e sobe rápido.",
@@ -147,7 +147,7 @@ const GUIA_ALUNO = [
     "Na questão: <strong>Favoritar</strong> (com uma anotação sua), <strong>Virar flashcard</strong>, <strong>Não mostrar mais</strong> (só aparece depois de você errar a mesma questão pela segunda vez), <strong>Sinalizar desatualizada</strong> e <strong>Tirar dúvida com IA</strong>: copie o prompt pronto e, em seguida, abra a IA (o botão só libera depois de copiar) e cole com Ctrl+V. A IA que abre é a que você escolher em <strong>Perfil e configurações › IA para tirar dúvidas</strong> (ChatGPT, Claude, Gemini, Perplexity ou outra que você cadastra com o endereço dela).",
   ]},
   { titulo:"Revisão e Flashcards", itens:[
-    "<strong>Resumos (Beta)</strong> (no menu, no grupo Estudar) são textos de estudo por tema, com fisiopatologia e epidemiologia. Cada parte do texto é ligada às questões de prova que ela responde: os capítulos que você mais erra vêm primeiro, o ponto-chave em que você erra ganha um fundo de cor fraca e a frase do texto que o explica fica sublinhada (clique nela para acender; <strong>no texto ↑</strong> leva até ela). Selecione um trecho para <strong>destacar em azul</strong> ou virar <strong>flashcard</strong>. O <strong>Sumário</strong> fica numa coluna à direita (no celular, abre como gaveta) e pode ser recolhido para ler com o texto mais largo. <strong>A− / A+</strong> muda o tamanho da letra neste aparelho, e <strong>Feedback</strong> manda à equipe o que achou daquele resumo. Na lista, os resumos ficam separados pelas grandes áreas, primeiro os dos assuntos em que você mais erra (ou em ordem alfabética, ou os nunca lidos primeiro). No fim de cada resumo, <strong>Marcar como lido</strong>; o botão voltar do celular fecha o resumo e volta à lista. Em Meu Desempenho e na Revisão, o botão <strong>Ler resumo</strong> leva direto ao resumo do assunto fraco.",
+    "<strong>Resumos</strong> (no menu, no grupo Estudar) são textos de estudo por tema, com fisiopatologia e epidemiologia. Cada parte do texto é ligada às questões de prova que ela responde: os capítulos que você mais erra vêm primeiro, o ponto-chave em que você erra ganha um fundo de cor fraca e a frase do texto que o explica fica sublinhada (clique nela para acender; <strong>no texto ↑</strong> leva até ela). Selecione um trecho para <strong>destacar em azul</strong> ou virar <strong>flashcard</strong>. O <strong>Sumário</strong> fica numa coluna à direita (no celular, abre como gaveta) e pode ser recolhido para ler com o texto mais largo. <strong>A− / A+</strong> muda o tamanho da letra neste aparelho, e <strong>Feedback</strong> manda à equipe o que achou daquele resumo. Na lista, os resumos ficam separados pelas grandes áreas, primeiro os dos assuntos em que você mais erra (ou em ordem alfabética, ou os nunca lidos primeiro). No fim de cada resumo, <strong>Marcar como lido</strong>; o botão voltar do celular fecha o resumo e volta à lista. Em Meu Desempenho e na Revisão, o botão <strong>Ler resumo</strong> leva direto ao resumo do assunto fraco. No topo da lista, <strong>Resumos no seu cronograma</strong> é uma linha do tempo que desce dos temas já feitos até o de agora, seguido dos próximos; no Início, <strong>Prazo dos temas</strong> diz o prazo de cada tema (fim do bloco, ou a trilha repartida até 15/09 do ano da prova, data que dá para mudar ali), o ritmo por semana que cumpre todos os prazos e, se a sua meta não couber, quantas questões por tema cabem (8 a 20, mais nos temas que mais caem), com o botão <strong>Usar a sugestão</strong>; tema que passou do prazo fica em <strong>Pôr em dia</strong>, sem atrasar os próximos, e a sessão recomendada começa pelas questões do tema da vez; dentro do resumo, <strong>Ir para as questões</strong> pula a leitura e começa as questões do tema. Nas questões de uma trilha, <strong>Ver no resumo</strong> abre uma janela pequena só com a seção do resumo ligada àquela questão, com o parágrafo em destaque.",
     "<strong>Questões pós-leitura.</strong> Marcou um resumo como lido? Logo abaixo aparece o conjunto de até 20 questões do tema, escolhidas para cobrir cada parte dele. Se parar no meio, você continua das que ainda não fez; ao terminar, vê o acerto e, abaixo de 75%, a sugestão (opcional) de reler os trechos marcados.",
     "<strong>Revisão</strong> traz as questões da revisão espaçada, nesta ordem: primeiro as que você <strong>errou</strong> (ou acertou no chute), depois as que acertou e já passou o prazo; questão que você <strong>ainda não viu</strong> só entra no fim, para completar quando faltam vencidas. Acerto seguro só volta depois de 1 mês (2 no segundo acerto seguido, e mais ainda em assunto em que você vai bem); com <strong>3 acertos seguidos</strong> a questão sai da revisão. Se você <strong>errar com certeza</strong>, até 3 questões do mesmo assunto que estavam de molho voltam em 1 semana: erro com certeza costuma ser lacuna do assunto, não da questão. A seção <strong>Quanto você retém</strong> mostra quanto você acerta quando uma questão volta depois de 14, 30, 60 dias ou mais.",
     "<strong>Flashcards</strong> são os flashcards: os cartões da equipe, os seus e os gerados das questões que você errou com certeza ou acertou no chute. Você também pode sugerir um cartão seu para o baralho da equipe. <strong>Pesquisar cartões</strong> acha um cartão pela palavra, em <strong>todos da plataforma</strong> (equipe, grupo e seus) ou <strong>só os meus</strong>. Revisar cartões e montar o conjunto sugerido de cartões acontecem só aqui, na aba Flashcards (o Início fica com as questões); criar cartão continua em todo lugar. O botão <strong>Criar meu baralho</strong> abre as opções de montagem: área, especialidade ou assunto, só os vencidos, só os que você ainda não viu ou só os seus, e quantos cartões.",
@@ -218,6 +218,7 @@ const GUIA_EQUIPE = [
   ]},
   { titulo:"Turma e modo aluno", itens:[
     "<strong>Turma › Painel de uso</strong>: engajamento, acerto por área e assuntos mais errados da turma (precisa da nuvem ligada). A lista de pessoas mostra o <strong>último uso</strong> de cada uma e ordena por ele (mais recente ou mais antigo primeiro), e a coluna <strong>Condição</strong> diz se cada aluno está em dia, parado (7 dias ou mais sem estudar) ou nunca estudou. A coluna <strong>Resumos lidos</strong> conta quantos resumos cada aluno marcou como lidos.",
+    "<strong>Leu o resumo × pulou</strong> (no topo do Painel de uso): a barra mostra o acerto nas questões do conjunto de quem leu o resumo antes e de quem foi direto às questões; aberta, filtra por turma, ano, faculdade e período, com gráfico e a fração de temas fechados. Só somas, e só grupos com 5 alunos ou mais — é correlação, não causa.",
     "O <strong>modo aluno</strong> mostra a plataforma como o aluno a vê; as respostas dadas nele contam para o seu próprio progresso.",
   ]},
 ];
@@ -326,8 +327,9 @@ function tirarBotaoContinuarTutorial(){
 /* A escolha de ver (ou não) o tour ao entrar fica no cadastro da pessoa. */
 function definirTutorialAoEntrar(mostrar){
   const u = usuarioAtual(); if(!u) return;
-  if(mostrar) delete u.tutorialOcultoAoEntrar;
+  if(mostrar){ delete u.tutorialOcultoAoEntrar; delete u.tutorialVistoEm; }
   else u.tutorialOcultoAoEntrar = true;
+  u.tutorialEscolhaEm = new Date().toISOString();   // a escolha mais recente vale em todos os aparelhos (03a)
   saveState();
   toast(mostrar ? "O tutorial rápido vai aparecer quando você entrar." : "Pronto: o tutorial não vai mais aparecer quando você entrar. Ele continua em Perfil e configurações › Ajuda e tutorial.");
 }
@@ -353,8 +355,9 @@ function abrirGuiaCompleto(){
 }
 
 /* ---------- o tour que abre sozinho ao entrar ----------
-   Chamado pelo render() quando a tela é o Início. Abre uma vez por sessão do
-   navegador (a marca fica no sessionStorage, por pessoa) e nunca por cima de
+   Chamado pelo render() quando a tela é o Início. Abre uma vez só por pessoa
+   (`u.tutorialVistoEm`, que segue a pessoa pela nuvem; o sessionStorage cobre
+   quem não tem conta salva) e nunca por cima de
    outra janela aberta. Devolve true se abriu. */
 function chaveTutorialDaSessao(u){ return "esc_tutorial_visto_" + u.id; }
 function tutorialJaVistoNestaSessao(u){
@@ -368,9 +371,14 @@ function mostrarTutorialAoEntrar(opts){
   const u = usuarioAtual(); if(!u) return false;
   if(!opts.mesmoComAutomacao && typeof navigator !== "undefined" && navigator.webdriver) return false;
   if(u.tutorialOcultoAoEntrar) return false;
+  // abre sozinho uma vez só: visto num aparelho, a marca sobe com o perfil e
+  // não volta a abrir noutro (antes reaparecia a cada sessão e a cada aparelho)
+  if(u.tutorialVistoEm) return false;
   if(tutorialJaVistoNestaSessao(u)) return false;
   if(document.getElementById("modalOverlayAtivo")) return false;
   marcarTutorialVistoNestaSessao(u);
+  u.tutorialVistoEm = u.tutorialEscolhaEm = new Date().toISOString();
+  saveState();
   abrirTutorialRapido();
   return true;
 }

@@ -1,4 +1,4 @@
-/* codigo/03c-nuvem-compartilhadas.js — Nuvem (seção 2-C), parte 3: NUVEM_GLOBAIS, as tabelas de todos — Livro de Ouro, formatação aprovada, comentários, feedback, avisos da coordenação, questões enviadas (imagens no Storage) e correções das questões de dados/.
+/* codigo/03c-nuvem-compartilhadas.js — Nuvem (seção 2-C), parte 3: NUVEM_GLOBAIS, as tabelas de todos — formatação aprovada, comentários, feedback, avisos da coordenação, questões enviadas (imagens no Storage) e correções das questões de dados/.
    Scripts comuns carregados em ordem pelo index.html (ESC_ARQUIVOS): o que se declara aqui vale nos outros arquivos. Guia: CLAUDE.md. */
 
 /* Quem entra em Revisar Formatação: a equipe e os residentes — a mesma
@@ -21,23 +21,6 @@ function podeRevisarNaNuvem(){
    edições seguidas do mesmo registro sobem uma vez, já com a última
    versão — e uma remoção sobe como remoção. */
 const NUVEM_GLOBAIS = {
-  livro_ouro: {
-    chave: l => l.id,
-    podeGravar: () => podeEditarCalendarioNaNuvem(),
-    aplicar: l => {
-      if(!Array.isArray(db.livroOuro)) db.livroOuro = [];
-      const i = db.livroOuro.findIndex(x => x.id === l.id);
-      if(l.removido){ if(i >= 0) db.livroOuro.splice(i, 1); return; }
-      const reg = Object.assign({}, l.dados || {}, { id: l.id });
-      if(i >= 0) db.livroOuro[i] = reg; else db.livroOuro.push(reg);
-    },
-    linha: id => {
-      const r = (db.livroOuro || []).find(x => x.id === id);
-      if(!r) return { id, dados: {}, removido: true };
-      const dados = Object.assign({}, r); delete dados.id;
-      return { id, dados, removido: false };
-    },
-  },
   formatacao_aprovada: {
     chave: l => l.questao_id,
     podeGravar: () => podeRevisarNaNuvem(),

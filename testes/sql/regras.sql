@@ -44,6 +44,7 @@ select pg_temp.igual((select count(*) from painel_turma()), 0, 'aluno não vê o
 select pg_temp.igual((select count(*) from atividade_por_semana(12)), 0, 'aluno não vê a atividade por semana');
 select pg_temp.igual((select count(*) from acerto_por_turma()), 0, 'aluno não vê o acerto da turma');
 select pg_temp.igual((select count(*) from acerto_por_questao()), 0, 'aluno não vê o acerto por questão');
+select pg_temp.igual((select count(*) from comparacao_leitura('{"t1":["q1","q2","q3","q4","q5","q6"]}'::jsonb, null)), 0, 'aluno não vê a comparação leu × pulou');
 select pg_temp.igual((select count(*) from notas_do_simulado('Prova X')), 2, 'percentil enxerga uma nota por aluno, sem equipe');
 select pg_temp.igual((select count(*) from respostas where usuario_id='00000000-0000-0000-0000-00000000000b'), 0, 'aluno não lê respostas dos outros');
 insert into comentarios(id,questao_id,usuario_id,autor_nome,texto) values ('c1','q1','00000000-0000-0000-0000-00000000000a','Aluna A','dúvida');
@@ -109,6 +110,9 @@ select pg_temp.igual((select count(*) from acerto_por_questao()), 0, 'residente 
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000c',false);
 select pg_temp.igual((select count(*) from painel_turma()), 6, 'professor vê os alunos e a equipe (o uso da equipe também interessa)');
 select pg_temp.igual((select count(*) from painel_turma() where papel<>'aluno'), 2, 'a equipe aparece no painel, com o papel');
+-- comparação leu × pulou: a Aluna A tem 6 respostas no conjunto e leu antes, mas é uma só — abaixo de 5 alunos nada sai
+update perfis set resumos_lidos='{"t1":"2000-01-01"}' where id='00000000-0000-0000-0000-00000000000a';
+select pg_temp.igual((select count(*) from comparacao_leitura('{"t1":["q1","q2","q3","q4","q5","q6"]}'::jsonb, null)), 0, 'comparação leu × pulou não sai com menos de 5 alunos');
 -- a taxa de acerto de cada pessoa não sai do banco, nem para a equipe
 select pg_temp.igual((select count(*) from painel_turma() t, jsonb_object_keys(to_jsonb(t)) k where k ~ 'acerto' or k in ('por_area','media_simulados')), 0, 'painel_turma não devolve acerto de ninguém');
 -- o acerto da turma só existe somado, e só com 3 alunos ou mais
@@ -347,6 +351,24 @@ select pg_temp.igual((select count(*) from perfis where id='00000000-0000-0000-0
 set role anon;
 select pg_temp.tem_de_falhar($$select * from contas_sem_primeiro_acesso()$$, 'visitante listando contas');
 select pg_temp.tem_de_falhar($$select excluir_conta('00000000-0000-0000-0000-00000000000b')$$, 'visitante excluindo conta');
+reset role;
+-- comparação leu × pulou com 5 alunos: 5 leram antes de responder (sai), 0 pularam (não sai)
+reset role;
+select set_config('request.jwt.claim.sub','',false);   -- sem identidade: o gatilho que protege papel e status deixa o preparo aprovar
+insert into auth.users(id,email,raw_user_meta_data)
+  select ('00000000-0000-0000-0000-0000000001'||lpad(g::text,2,'0'))::uuid, 'cmp'||g||'@x', '{"nome":"Cmp","ano_faculdade":"5º ano"}'::jsonb from generate_series(1,5) g;
+update perfis set status='aprovado', resumos_lidos='{"t9":"2000-01-01"}' where email like 'cmp%@x';
+insert into respostas(id,usuario_id,questao_id,area_id,correta,data)
+  select 'rc'||g||'-'||k, ('00000000-0000-0000-0000-0000000001'||lpad(g::text,2,'0'))::uuid, 'z'||k, 'area-cm', k%2=0, (now() at time zone 'America/Sao_Paulo')::date-1
+    from generate_series(1,5) g, generate_series(1,6) k;
+set role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000c',false);
+select pg_temp.igual((select count(*) from comparacao_leitura('{"t9":["z1","z2","z3","z4","z5","z6"]}'::jsonb, null) where leu), 4, 'leu antes: todos, ano, faculdade e turma (5 alunos cada)');
+select pg_temp.igual((select count(*) from comparacao_leitura('{"t9":["z1","z2","z3","z4","z5","z6"]}'::jsonb, null) where not leu), 0, 'pulou: ninguém, nada sai');
+select pg_temp.igual((select acertos from comparacao_leitura('{"t9":["z1","z2","z3","z4","z5","z6"]}'::jsonb, null) where recorte='todos'), 15, 'acertos somados da turma (3 de 6 por aluno)');
+select pg_temp.igual((select fechados from comparacao_leitura('{"t9":["z1","z2","z3","z4","z5","z6"]}'::jsonb, null) where recorte='todos'), 5, 'cada aluno fechou o tema');
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000a',false);
+select pg_temp.igual((select count(*) from comparacao_leitura('{"t9":["z1","z2","z3","z4","z5","z6"]}'::jsonb, null)), 0, 'aluno continua sem ver');
 reset role;
 \echo 'Regras de segurança: tudo como esperado.'
 

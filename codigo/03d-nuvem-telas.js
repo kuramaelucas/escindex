@@ -258,6 +258,11 @@ function notasDaTurmaDoSimulado(chave){
 function nuvemAcertoPorQuestao(){
   return nuvemChamar("/rest/v1/rpc/acerto_por_questao", { method: "POST", body: "{}" });
 }
+/* Leu o resumo × pulou (11f): o banco soma e só devolve grupos com 5 alunos ou mais.
+   Os conjuntos vão no pedido (o banco não os conhece). */
+function nuvemComparacaoLeitura(conjuntos, desde){
+  return nuvemChamar("/rest/v1/rpc/comparacao_leitura", { method: "POST", body: JSON.stringify({ p_conjuntos: conjuntos, p_desde: desde || null }) }).then(r => r || []);
+}
 async function nuvemPainelTurma(){
   const medias = nuvemChamar("/rest/v1/rpc/acerto_por_turma", { method: "POST", body: "{}" })
     .catch(e => { if(e && e.status === 404) return null; throw e; });

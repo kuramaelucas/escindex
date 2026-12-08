@@ -175,6 +175,8 @@ const CONFIG = {
   // é o acerto deles, e a taxa de acerto de uma pessoa é só dela. O banco
   // aplica a mesma regra (acerto_por_turma no esquema.sql, "tot.alunos >= 3").
   minAlunosParaMedia: 3,
+  // comparação leu × pulou (11f): com menos alunos num grupo, o número seria de uma ou duas pessoas — e é ruído
+  comparacaoLeitura: { minAlunos: 5 },
   minAlunosParaSuspeita: 10, // alunos que responderam a questão para a turma apontar gabarito/enunciado suspeito
   erroComCertezaSuspeito: 0.3, // fatia da turma que erra dizendo ter certeza para a questão virar suspeita
   // "Não mostrar mais esta questão" só é oferecido depois deste número de
@@ -242,11 +244,11 @@ const CONFIG = {
      o treino é com a prova de verdade, e sem desperdiçar tempo no que já se
      sabe. */
   /* Integração resumos × questões (docs/PROJETO-INTEGRACAO-RESUMOS.md). Liga por parte, porque
-     as partes ficam prontas em tempos diferentes: hoje só as questões PÓS-LEITURA estão no ar (no
-     fim do resumo marcado como lido, o conjunto planejado do tema). A pergunta "do zero × reparar
-     falhas" (06e) e o cartão "Seu tema" do Início (05g) esperam a fase 3, que reparte a meta por
-     tema — sem ela o cartão prometeria um cronograma que a sessão recomendada ainda não segue. */
-  integracaoResumos: { posLeitura: true, modoDeInicio: false, cicloNoInicio: false },
+     as partes ficaram prontas em tempos diferentes. Todas no ar desde 08/12/2026: as questões
+     PÓS-LEITURA (fim do resumo lido), o cartão "Seu tema" e o prazo dos temas no Início (05g, 05i),
+     e a pergunta "Como começar" (06e) — esperaram a fase 3, que reparte a meta por tema; antes
+     dela o cartão prometia um cronograma que a sessão recomendada não seguia. */
+  integracaoResumos: { posLeitura: true, modoDeInicio: true, cicloNoInicio: true },
   /* Calendário novo, grupo perguntado de novo: quando a faculdade publica o quadro de um ano
      com outras letras (6º ano de 2027: grupos A–J, antes só o E), a turma guardada pode
      apontar para o grupo errado sem a pessoa saber. Os anos listados aqui perguntam
@@ -278,8 +280,8 @@ const CONFIG = {
   // o que permite dar acesso à coordenação e a moderadores de conteúdo sem
   // entregar o controle total da plataforma.
   niveisAdmin: [
-    { id:"master",      nome:"Administrador máster",     descricao:"Acesso total: usuários, papéis, configurações, calendário, conteúdo e livro de ouro." },
-    { id:"coordenacao", nome:"Coordenação",              descricao:"Conteúdo, aprovação de cadastros, Painel da Turma, calendário de blocos e livro de ouro. Não altera papéis nem configurações do algoritmo." },
+    { id:"master",      nome:"Administrador máster",     descricao:"Acesso total: usuários, papéis, configurações, calendário, e conteúdo." },
+    { id:"coordenacao", nome:"Coordenação",              descricao:"Conteúdo, aprovação de cadastros, Painel da Turma, calendário de blocos. Não altera papéis nem configurações do algoritmo." },
     { id:"moderador",   nome:"Moderador de conteúdo",    descricao:"Somente banco de questões, importação, controle de qualidade e simulados." },
   ],
 

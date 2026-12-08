@@ -41,8 +41,24 @@ const CICLO_POR_TEMA = { corteDeAcerto: 0.75, questoesDeManutencao: 10 };
 function conjuntosPorTema(){
   const c = window.EscResumos && window.EscResumos.conjuntos;
   if(c) return c;
-  _carregarScriptDeResumo("conjuntos-por-tema").then(ok => { if(ok) render(); });
+  _carregarScriptDeResumo("conjuntos-por-tema").then(ok => { if(ok) redesenharQuandoLivre(); });
   return null;
+}
+/* Redesenho pedido por uma carga em segundo plano (conjuntos, catálogo de resumos): espera a
+   pessoa terminar de selecionar texto. Redesenhar no meio apagava a seleção e a barra de
+   destaque sumia (o Início pede os conjuntos e eles chegavam já com a pessoa na questão). */
+let _redesenhoEsperando = false;
+function redesenharQuandoLivre(){
+  const sel = typeof getSelection === "function" ? getSelection() : null;
+  if(sel && !sel.isCollapsed && String(sel).trim()){
+    if(_redesenhoEsperando) return;
+    _redesenhoEsperando = true;
+    const tentar = () => { const s2 = getSelection(); if(s2 && !s2.isCollapsed && String(s2).trim()) return;
+      document.removeEventListener("selectionchange", tentar); _redesenhoEsperando = false; render(); };
+    document.addEventListener("selectionchange", tentar);
+    return;
+  }
+  render();
 }
 // a chave (pasta do resumo, ou id do assunto sem resumo) cujo conjunto atende o assunto
 function temaDoAssunto(assuntoId){
@@ -377,4 +393,31 @@ function htmlPosLeituraDoResumo(u, resumoId){
   return `<div class="resumo-pos-leitura card-flat mt-1 flex justify-between items-center gap-1 quebra"><span class="text-sm">${linha}</span>${botao
     ? `<button class="btn btn-primary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(resumoId)})">${botao}</button>`
     : extra ? `<button class="btn btn-secondary btn-sm" title="Questões do tema fora do conjunto, na proporção de origem do seu perfil" onclick="iniciarPraticaExtra(${argJs(resumoId)})">Prática extra</button>` : ""}</div>`;
+}
+
+/* ---------------------------- o cronograma na tela de Resumos ----------------------------
+   A lista de Resumos abre com a linha do tempo dos temas (09e): os que já passaram, o de
+   agora e os próximos, tirados do cronograma de temas (05i: prazo por bloco ou pela
+   trilha). Aqui fica só a etiqueta de cada resumo na lista. */
+const ETAPA_DO_ESTADO = { feito: "passou", anterior: "passou", atrasado: "atrasado", agora: "agora", proximo: "proximo" };
+// a etiqueta de um resumo na lista: "passou" · "atrasado" · "agora" · "proximo" (ou "")
+function etapaDoResumoNoCronograma(crono, id){
+  const it = crono && crono.itens.find(x => x.chave === id);
+  return it ? ETAPA_DO_ESTADO[it.estado] || "" : "";
+}
+
+/* Pular direto para as questões, sem ler: o conjunto planejado do tema (continua de onde
+   parou); fechado ou sem conjunto, as questões ainda não feitas dos assuntos do resumo. */
+function pularParaAsQuestoesDoResumo(id){
+  const u = usuarioAtual(); if(!u) return;
+  const e = conjuntosPorTema() ? estadoDoTema(u, id) : null;
+  if(e && e.proximas.length){ iniciarQuestoesDoTema(id); return; }
+  const r = (catalogoDeResumos() || []).find(x => x.id === id);
+  const assuntos = new Set(r ? [r.assunto].concat(r.assuntos || []) : []);
+  const feitas = new Set(db.respostas.filter(x => x.usuarioId === u.id).map(x => x.questaoId));
+  const lista = questoesParaEstudo(u.id).filter(q => assuntos.has(q.assuntoId) && !ehDissertativa(q));
+  const novas = lista.filter(q => !feitas.has(q.id));
+  const escolha = (novas.length ? novas : lista).slice(0, 20);
+  if(!escolha.length){ toast("Não há questões disponíveis deste tema agora.", "err"); return; }
+  iniciarSessaoComLista(escolha.map(q => ({ questaoId: q.id, motivo: "Questões do tema " + (r ? r.titulo : "") + (novas.length ? " que você ainda não fez" : " (você já fez todas: revisão)") })), "pratica");
 }

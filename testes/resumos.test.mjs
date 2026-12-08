@@ -145,7 +145,7 @@ test("resumos: lista por grande área e por erro, voltar fecha o resumo, marcar 
     await pagina.waitForSelector("text=Doenças exantemáticas na infância");
     const lista = await pagina.evaluate(() => ({
       areas: [...document.querySelectorAll("#app h3")].map(h => h.textContent),
-      primeiro: document.querySelector("#app .card .card-title").textContent,
+      primeiro: document.querySelector("#app .card:not(.resumos-cronograma) .card-title").textContent,
     }));
     assert.ok(lista.areas.length >= 1, "agrupado por grande área");
     assert.match(lista.primeiro, /exantemáticas/, "o resumo do assunto em que a pessoa errou vem primeiro");

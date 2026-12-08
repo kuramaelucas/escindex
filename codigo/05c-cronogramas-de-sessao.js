@@ -318,7 +318,12 @@ function cronogramaDoUsuario(usuario){
    passada a cota, as extras de prova de residência. `feitasHoje` é o que a
    pessoa já respondeu hoje; a cota que falta cabe numa sessão só em parte
    (a sessão que cruza a 30ª questão sai metade de cada). */
+/* O tema da semana (05i) vem primeiro, até metade da sessão; o resto é a
+   sessão de sempre, sem repetir o que o tema já trouxe. */
 function montarSessaoDoDia(usuarioId, tamanho, feitasHoje){
+  return sessaoComTemaDaSemana(usuarioId, tamanho, n => _montarSessaoDoDiaSemTema(usuarioId, n, feitasHoje));
+}
+function _montarSessaoDoDiaSemTema(usuarioId, tamanho, feitasHoje){
   const crono = cronogramaDoUsuario(getUsuario(usuarioId));
   if(!crono) return montarSessaoRecomendada(usuarioId, tamanho);
   const noSistema = Math.min(tamanho, Math.max(0, crono.questoesNoSistema - feitasHoje));

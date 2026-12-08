@@ -77,6 +77,9 @@ test("trilha: assunto com o dobro de erro recebe o dobro de questões, misturada
     assert.equal(depoisMarcar, 2, "marcar um assunto da fila o inclui");
     assert.match(await pagina.textContent("#previaTrilha"), /questões/);
     await pagina.evaluate(() => iniciarTrilhaDeEstudos());
+    // com resumo para algum assunto, pergunta antes se quer ler (09e): segue direto
+    await pagina.waitForFunction(() => state.sessaoAtual || document.querySelector(".modal"));
+    await pagina.evaluate(() => { if(!state.sessaoAtual) seguirSemLerResumo(); });
     const sessao = await pagina.evaluate(() => ({ n: state.sessaoAtual.itens.length, origem: state.sessaoAtual.itens[0].origem }));
     assert.equal(sessao.origem, "trilha");
     assert.ok(sessao.n > 0);
