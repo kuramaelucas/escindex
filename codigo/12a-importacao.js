@@ -166,10 +166,9 @@ function gerarPromptImportacao(){
 function opcoesDestinoImportacao(){
   const u = usuarioAtual();
   const doGrupo = opcoesDeDestinoDeGrupo(u, "Questões do meu grupo (ficam disponíveis na hora, só para o grupo)", g=>"Questões do grupo "+g.nome+" (ficam disponíveis na hora, só para ele)");
-  if(u.papel==="aluno") return [
-    ...doGrupo,
-    ["sugerir","Sugerir para o banco geral (passa por aprovação de um professor)"],
-  ];
+  // Aluno envia só à própria faculdade ou ao grupo: o banco geral da plataforma
+  // é da equipe e do residente (decisão do relatório de uso, T5).
+  if(u.papel==="aluno") return doGrupo;
   if(u.papel==="residente") return [
     ["sugerir","Enviar para o banco geral (passa por aprovação de um professor)"],
     ["ativa","Publicar direto no banco geral"],
@@ -180,10 +179,24 @@ function opcoesDestinoImportacao(){
     ["sugerir","Deixar pendente de revisão antes de publicar"],
   ];
 }
+/* Aluno sem faculdade na nuvem nem grupo não tem para onde enviar: em vez de
+   um formulário que não leva a lugar nenhum, a tela diz o que fazer. */
+function renderImportarSemDestino(u){
+  const temGrupoLocal = gruposDoUsuario(u).length > 0;
+  return `<div class="page-header"><h2>Enviar Questões</h2></div>
+  ${renderCardMeusEnvios()}
+  <div class="card"><div class="card-title">Para quem enviar?</div>
+    <p class="text-sm">Você envia questões à sua <strong>faculdade</strong> ou a um <strong>grupo</strong> de estudo — não ao banco geral da plataforma.</p>
+    <p class="text-sm muted">${temGrupoLocal
+      ? "Seu grupo ainda não está na nuvem, então não dá para enviar questões só a ele daqui. Peça à dona do grupo para recriá-lo com a conta na nuvem."
+      : "Você ainda não está em um grupo e a sua faculdade não está na nuvem. Entre em um grupo ou crie o seu em <button class=\"link-btn\" onclick=\"navigate('meu-grupo')\">Meu Grupo</button>."}</p>
+  </div>`;
+}
 function renderImportarQuestoes(){
   const u = usuarioAtual();
   const ctx = contextoImportacao();
   const destinos = opcoesDestinoImportacao();
+  if(!destinos.length) return renderImportarSemDestino(u);
   const meusGrupos = u.papel==="aluno"||u.papel==="residente" ? gruposDoUsuario(u) : [];
   const semDestinoDeGrupo = (u.papel==="aluno"||u.papel==="residente") && !destinos.some(([v])=>destinoEhGrupo(v) && v!=="faculdade");
   const destinoEscolhido = destinos.some(([v])=>v===ctx.destino) ? ctx.destino : destinos[0][0];

@@ -2,7 +2,7 @@
 
 Branch `claude/epic-hopper-lqjhrp` (PR #211 ainda fora do main).
 
-**Situação:** os erros E1 a E6 foram corrigidos em seguida (08/12/2026; ver `docs/HISTORICO.md` e `testes/inicio-fora-de-bloco.test.mjs`). Decisões: depois da data-alvo é reta final de verdade (sem tema da vez); o 6º ano que está terminando não recomeça o 6º — o calendário cadastrado é o da próxima turma e o caminho é Formado(a). Os itens de texto/visual e as sugestões continuam em aberto.
+**Situação:** os erros E1 a E6 foram corrigidos em seguida (08/12/2026; ver `docs/HISTORICO.md` e `testes/inicio-fora-de-bloco.test.mjs`). Decisões: depois da data-alvo é reta final de verdade (sem tema da vez); o 6º ano que está terminando não recomeça o 6º — o calendário cadastrado é o da próxima turma e o caminho é Formado(a). Os itens de texto/visual (T1–T5) e as sugestões (S1–S3) foram corrigidos no mesmo dia, com as decisões registradas em cada item (`testes/texto-e-sugestoes-do-teste-de-uso.test.mjs`).
 
 ## Como foi feito
 
@@ -73,17 +73,17 @@ Branch `claude/epic-hopper-lqjhrp` (PR #211 ainda fora do main).
 
 ## Texto/visual estranho
 
-- **T1.** "Prova-alvo: 01/12/2026 · faltam 47 dias" convive com "Reta final: passou de 15/09/2026" no mesmo Início (Formado, 15/10). As duas datas estão certas, mas sem explicar a relação parecem contraditórias.
-- **T2.** "Não esquecer: **0 temas em manutenção · 10 questões para hoje**" (Formado reparar e manter, 15/10) — zero temas e dez questões na mesma frase.
-- **T3.** "Pôr em dia" e a linha do tempo mostram conjuntos de **30, 40 e até 64 questões** ("Pré-natal · 1 de 40", `cuidados-perioperatorios` = 64, `neurologia` = 60, `oftalmologia` = 61) enquanto o guia, o tutorial e o modo de início falam em "conjunto planejado de 20". 45 dos 171 conjuntos têm mais de 20 (assuntos vizinhos incorporados). Coerente com o código (`e.ids.length`), mas estranho para o aluno; "Ir para as questões" no 6º ano abre uma sessão de 63–64 questões.
-- **T4.** 3º ano em 08/12, com histórico: os **74** temas do ano aparecem como "atrasados" (nenhum como "anterior") e "Pôr em dia" lista 1677 questões; no 4º ano o mesmo dia mostra 55 anteriores + 85 atrasados. Parece depender só de quando caiu a primeira resposta; vale conferir se é o desejado logo no começo das férias.
-- **T5.** No menu do aluno aparece "Enviar Questões" (item do grupo "Mais"). Confirmar se é para aluno.
+- **T1 — corrigido.** Reta final agora explica: 15/09 = fim dos temas, a prova-alvo vem depois. Original: "Prova-alvo: 01/12/2026 · faltam 47 dias" convive com "Reta final: passou de 15/09/2026" no mesmo Início (Formado, 15/10). As duas datas estão certas, mas sem explicar a relação parecem contraditórias.
+- **T2 — corrigido.** O texto diz de onde vêm as questões do dia (conjuntos de temas lidos × temas em manutenção). Original: "Não esquecer: **0 temas em manutenção · 10 questões para hoje**" (Formado reparar e manter, 15/10) — zero temas e dez questões na mesma frase.
+- **T3 — corrigido.** Textos dizem "cerca de 20"; o conjunto não foi limitado (decisão: só texto + lotes de 20, ver S3). Original: "Pôr em dia" e a linha do tempo mostram conjuntos de **30, 40 e até 64 questões** ("Pré-natal · 1 de 40", `cuidados-perioperatorios` = 64, `neurologia` = 60, `oftalmologia` = 61) enquanto o guia, o tutorial e o modo de início falam em "conjunto planejado de 20". 45 dos 171 conjuntos têm mais de 20 (assuntos vizinhos incorporados). Coerente com o código (`e.ids.length`), mas estranho para o aluno; "Ir para as questões" no 6º ano abre uma sessão de 63–64 questões.
+- **T4 — corrigido.** Decisão: nas férias o "Pôr em dia" vira sugestão dos temas do ano que ficaram sem fazer, pelos que mais caem, sem o total de questões; a prévia do próximo bloco na sessão recomendada fica como estava. Original: 3º ano em 08/12, com histórico: os **74** temas do ano aparecem como "atrasados" (nenhum como "anterior") e "Pôr em dia" lista 1677 questões; no 4º ano o mesmo dia mostra 55 anteriores + 85 atrasados. Parece depender só de quando caiu a primeira resposta; vale conferir se é o desejado logo no começo das férias.
+- **T5 — corrigido.** Decisão: aluno envia só à faculdade ou a grupo; o envio ao banco geral saiu do aluno (residente e equipe mantêm). Original: No menu do aluno aparece "Enviar Questões" (item do grupo "Mais"). Confirmar se é para aluno.
 
 ## Sugestões
 
-- **S1.** Depois de "Marcar como lido" a página fica onde estava (só um toast); o bloco "Questões pós-leitura · Continuar as questões" funciona, mas fica no fim do texto. Rolar até ele ou repetir o botão no toast ajudaria.
-- **S2.** Em "Pôr em dia", com dezenas de temas, ordenar pelos que mais caem (e não só pelo prazo mais antigo) ou limitar a sugestão a "os 4 que mais valem a pena".
-- **S3.** "Ir para as questões" de um conjunto grande (64) poderia abrir em lotes de 20, como a sessão recomendada.
+- **S1 — feito.** Depois de "Marcar como lido" a página fica onde estava (só um toast); o bloco "Questões pós-leitura · Continuar as questões" funciona, mas fica no fim do texto. Rolar até ele ou repetir o botão no toast ajudaria.
+- **S2 — feito.** Em "Pôr em dia", com dezenas de temas, ordenar pelos que mais caem (e não só pelo prazo mais antigo) ou limitar a sugestão a "os 4 que mais valem a pena".
+- **S3 — feito.** Abre em lotes de 20. "Ir para as questões" de um conjunto grande (64) poderia abrir em lotes de 20, como a sessão recomendada.
 
 ## O que funcionou como esperado
 

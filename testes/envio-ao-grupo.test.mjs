@@ -135,7 +135,7 @@ async function entrar(banco, dona, membro, gid){
   await dona.pagina.evaluate(([id, u]) => aprovarAcessoGrupo(id, u), [gid, BIA]); await sincronizar(dona.pagina); await sincronizar(membro.pagina);
 }
 
-test("sem grupo na nuvem não existe destino do grupo: o padrão é sugerir e nada fica preso no aparelho", async () => {
+test("sem grupo na nuvem não existe destino do grupo: o aluno só tem a faculdade e nada fica preso no aparelho", async () => {
   const banco = nuvemQueGuarda();
   const carla = await abrir(banco, { id: CARLA, nome: "Carla Aluna" });
   try{
@@ -147,7 +147,7 @@ test("sem grupo na nuvem não existe destino do grupo: o padrão é sugerir e na
       const out = importarItensAnalisados(res, "grupo");
       return { opcoes, dica, importadas: out.importadas, semGrupo: !!out.semGrupo, grupoNaQuestao: db.questoes.filter(q => q.grupoId).length };
     }, LOTE);
-    assert.deepEqual(r.opcoes, ["faculdade", "sugerir"]);   // "faculdade" é o destino de toda a faculdade, não de um grupo
+    assert.deepEqual(r.opcoes, ["faculdade"]);   // aluno não envia ao banco geral; "faculdade" é o destino de toda a faculdade, não de um grupo
     assert.equal(r.dica, true, "a tela explica como entrar num grupo");
     assert.equal(r.importadas, 0); assert.equal(r.semGrupo, true);
     assert.equal(r.grupoNaQuestao, 0, "nada é criado no calendário oficial");
@@ -173,7 +173,7 @@ test("Meu Grupo abre o envio já apontando para o grupo, o destino sobrevive à 
       const aviso = document.getElementById("previewImportacao").innerText;
       return { opcoes, sel, depoisDoModo, botao, aviso };
     }, [g1, g2, LOTE]);
-    assert.deepEqual(r.opcoes, ["grupo", "grupo2", "faculdade", "sugerir"]);
+    assert.deepEqual(r.opcoes, ["grupo", "grupo2", "faculdade"]);
     assert.equal(r.sel, "grupo2"); assert.equal(r.depoisDoModo, "grupo2");
     assert.match(r.botao, /para o grupo Grupo Dois/);
     assert.match(r.aviso, /Destino: só o grupo Grupo Dois/);

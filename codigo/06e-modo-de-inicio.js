@@ -31,12 +31,12 @@
    o cronograma sugere daqui para a frente. */
 const MODOS_DE_INICIO = {
   zero: { nome: "Construir do zero", curto: "do zero",
-    descricao: { formado: "Tema por tema: o resumo (recomendado, dá para pular), depois um conjunto de 20 questões escolhidas para cobrir cada parte do tema. Para quem quer rever a matéria inteira com calma.",
+    descricao: { formado: "Tema por tema: o resumo (recomendado, dá para pular), depois um conjunto de cerca de 20 questões escolhidas para cobrir cada parte do tema. Para quem quer rever a matéria inteira com calma.",
                  sexto: "Segue o calendário do 6º ano, estágio por estágio, com o resumo de cada tema recomendado antes das questões (dá para pular)." } },
   "reparar-tema": { nome: "Reparar falhas por tema", curto: "reparar falhas por tema",
     descricao: { sexto: "Direto às questões: 20 por tema, escolhidas para cobrir cada parte dele. Ficou abaixo de 75% no tema? A plataforma sugere o resumo, com um botão que leva até ele." } },
   "reparar-manter": { nome: "Reparar e manter", curto: "reparar e manter",
-    descricao: { formado: "Primeiro, 20 questões por tema como diagnóstico (abaixo de 75%, o resumo é recomendado). Tema com 75% ou mais entra em \"Não esquecer\": poucas questões por dia para manter o que você já sabe." } },
+    descricao: { formado: "Primeiro, cerca de 20 questões por tema como diagnóstico (abaixo de 75%, o resumo é recomendado). Tema com 75% ou mais entra em \"Não esquecer\": poucas questões por dia para manter o que você já sabe." } },
 };
 
 // "formado" | "sexto" | null (antes do 6º ano, equipe ou sem ano: não escolhe)

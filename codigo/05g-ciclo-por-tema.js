@@ -34,7 +34,9 @@
    Fechou o tema com menos de 75% de acerto: sugere reler o resumo — sempre
    opcional, nunca trava o tema seguinte. */
 // questoesDeManutencao: a meta pequena do "Não esquecer" (seção 7 do projeto: "metas diárias pequenas")
-const CICLO_POR_TEMA = { corteDeAcerto: 0.75, questoesDeManutencao: 10 };
+/* loteDaSessao: conjunto com mais de 20 (assuntos vizinhos incorporados) abre em lotes de 20, como a
+   sessão recomendada; o que sobra de até 4 questões entra no mesmo lote, para não sobrar um lote de 1. */
+const CICLO_POR_TEMA = { corteDeAcerto: 0.75, questoesDeManutencao: 10, loteDaSessao: 20, sobraQueSeJunta: 4 };
 
 /* ---------------------------- os conjuntos (carga sob demanda) ---------------------------- */
 // Pede resumos/conjuntos-por-tema.js (e o catálogo) na primeira vez e redesenha quando chegam.
@@ -245,7 +247,13 @@ function _htmlNaoEsquecer(u){
   if(caminhoDoCiclo(u) !== "reparar-manter") return "";
   const mantidos = temasEmManutencao(u), hoje = questoesNaoEsquecer(u);
   if(!mantidos.length && !hoje.length) return `<p class="text-xs muted mt-1">Não esquecer: quando um tema fechar com ${Math.round(CICLO_POR_TEMA.corteDeAcerto * 100)}% ou mais, ele entra em manutenção aqui.</p>`;
-  return `<div class="card-flat mt-1 flex justify-between items-center gap-1 quebra"><span class="text-sm"><strong>Não esquecer</strong>: ${mantidos.length} ${mantidos.length === 1 ? "tema em manutenção" : "temas em manutenção"}${hoje.length ? ` · ${hoje.length} ${hoje.length === 1 ? "questão" : "questões"} para hoje` : " · nada pendente hoje"}</span>${hoje.length
+  // as questões do dia vêm de duas fontes; dizer qual evita "0 temas · 10 questões" parecer contradição
+  const faltamDoResumo = hoje.filter(it => /pós-resumo/.test(it.motivo)).length, novas = hoje.length - faltamDoResumo;
+  const origem = [];
+  if(faltamDoResumo) origem.push(faltamDoResumo + " " + (faltamDoResumo === 1 ? "que falta" : "que faltam") + " do conjunto de temas que você já leu");
+  if(novas) origem.push(novas + " " + (novas === 1 ? "nova" : "novas") + " dos temas em manutenção");
+  const temas = mantidos.length ? `${mantidos.length} ${mantidos.length === 1 ? "tema em manutenção" : "temas em manutenção"}` : "nenhum tema em manutenção ainda";
+  return `<div class="card-flat mt-1 flex justify-between items-center gap-1 quebra"><span class="text-sm"><strong>Não esquecer</strong>: ${temas}${hoje.length ? ` · ${hoje.length} ${hoje.length === 1 ? "questão" : "questões"} para hoje (${origem.join(" e ")})` : " · nada pendente hoje"}</span>${hoje.length
     ? `<button class="btn btn-secondary btn-sm" onclick="iniciarNaoEsquecer()">Fazer a manutenção</button>` : ""}</div>`;
 }
 
@@ -254,10 +262,12 @@ function iniciarQuestoesDoTema(chave){
   const u = usuarioAtual(), e = u && estadoDoTema(u, chave);
   if(!e) return;
   if(!e.proximas.length){ toast("Você já fez todas as questões do conjunto deste tema."); return; }
-  const total = e.ids.length;
-  iniciarSessaoComLista(e.proximas.map(id => ({ questaoId: id,
+  const total = e.ids.length, L = CICLO_POR_TEMA.loteDaSessao;
+  const lote = e.proximas.length > L + CICLO_POR_TEMA.sobraQueSeJunta ? e.proximas.slice(0, L) : e.proximas;
+  iniciarSessaoComLista(lote.map(id => ({ questaoId: id,
     motivo: "Conjunto planejado de " + e.titulo + ": questão " + (e.ids.indexOf(id) + 1) + " de " + total + (e.incorporadas.has(id)
       ? " (assunto vizinho incorporado ao resumo: estas vêm primeiro)" : " (escolhidas para cobrir cada parte do tema)") })), "pratica");
+  if(lote.length < e.proximas.length) toast("Lote de " + lote.length + " questões; faltam " + (e.proximas.length - lote.length) + " do conjunto, que continuam de onde você parou.");
 }
 function lerResumoDoTema(chave){ lerResumoDoAssunto(chave); }
 
@@ -356,7 +366,7 @@ function htmlCartaoDoCicloPorTema(u){
   const e = ciclo.atual, cam = ciclo.caminho;
   const porque = cam === "graduando" ? "Você constrói o conhecimento do zero pelo calendário: em cada tema do bloco, recomendamos ler o resumo antes das questões — se já domina o tema, pode pular direto para elas."
     : cam === "zero" ? "Você escolheu construir do zero: recomendamos ler o resumo do tema antes das questões, mas pode pular direto para elas."
-    : cam === "reparar-manter" ? "Você escolheu reparar e manter: 20 questões por tema como diagnóstico (abaixo de 75%, o resumo é recomendado); tema com 75% ou mais entra em \"Não esquecer\", com poucas questões por dia."
+    : cam === "reparar-manter" ? "Você escolheu reparar e manter: cerca de 20 questões por tema como diagnóstico (abaixo de 75%, o resumo é recomendado); tema com 75% ou mais entra em \"Não esquecer\", com poucas questões por dia."
     : "Você escolheu reparar falhas por tema: direto às questões; abaixo de 75% no tema, o resumo é sugerido.";
   let corpo;
   if(!e && ciclo.pausa === "reta-final") corpo = `<p class="text-sm mt-1">Reta final: passou a data até a qual os temas eram distribuídos, então não há tema da vez — agora é revisão, erros e simulados. Os temas que ficaram abertos estão em <strong>Pôr em dia</strong>, para fazer quando quiser; para voltar a ter um tema por vez, mude a data no cartão do prazo.</p>`;
@@ -398,7 +408,7 @@ function htmlPosLeituraDoResumo(u, resumoId){
   if(!e || !e.ids.length) return "";
   const pctTxt = e.taxa === null ? "" : Math.round(e.taxa * 100) + "%";
   let linha, botao = "";
-  if(!e.feitas) { linha = `Agora, <strong>${e.ids.length} questões pós-leitura</strong>, escolhidas para cobrir cada parte deste tema.`; botao = "Fazer as questões pós-leitura"; }
+  if(!e.feitas) { linha = `Agora, <strong>${e.ids.length} questões pós-leitura</strong>, escolhidas para cobrir cada parte deste tema.${e.ids.length > CICLO_POR_TEMA.loteDaSessao + CICLO_POR_TEMA.sobraQueSeJunta ? ` Elas abrem em lotes de ${CICLO_POR_TEMA.loteDaSessao}: você continua de onde parou.` : ""}`; botao = "Fazer as questões pós-leitura"; }
   else if(!e.concluido) { linha = `Questões pós-leitura: <strong>${e.feitas} de ${e.ids.length}</strong> · ${pctTxt} de acerto até aqui. Você continua das que ainda não fez.` + (e.novasIncorporadas
     ? ` O resumo passou a cobrir um assunto vizinho: ${e.novasIncorporadas === 1 ? "a questão nova vem" : `as <strong>${e.novasIncorporadas} questões novas</strong> vêm`} primeiro.` : ""); botao = "Continuar as questões"; }
   else linha = `Questões pós-leitura feitas: <strong>${pctTxt}</strong> de acerto (${e.acertos} de ${e.feitas}).` + (e.abaixoDoCorte
