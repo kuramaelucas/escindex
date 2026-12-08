@@ -352,6 +352,19 @@ set role anon;
 select pg_temp.tem_de_falhar($$select * from contas_sem_primeiro_acesso()$$, 'visitante listando contas');
 select pg_temp.tem_de_falhar($$select excluir_conta('00000000-0000-0000-0000-00000000000b')$$, 'visitante excluindo conta');
 reset role;
+-- apagar o próprio histórico: só as respostas de quem chama; visitante não chama
+insert into respostas(id,usuario_id,questao_id,area_id,correta,data) values
+  ('rx1','00000000-0000-0000-0000-00000000000b','q1','area-cm',true,current_date),
+  ('rx2','00000000-0000-0000-0000-00000000000b','q2','area-cm',false,current_date);
+set role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000b',false);
+select pg_temp.igual((select apagar_meu_historico()), 2, 'aluno apaga as próprias respostas');
+reset role;
+select pg_temp.igual((select count(*) from respostas where usuario_id='00000000-0000-0000-0000-00000000000b'), 0, 'o histórico de quem apagou saiu');
+select pg_temp.igual((select count(*) from respostas where usuario_id='00000000-0000-0000-0000-00000000000a'), 40, 'o histórico dos outros ficou');
+set role anon;
+select pg_temp.tem_de_falhar($$select apagar_meu_historico()$$, 'visitante apagando histórico');
+reset role;
 -- comparação leu × pulou com 5 alunos: 5 leram antes de responder (sai), 0 pularam (não sai)
 reset role;
 select set_config('request.jwt.claim.sub','',false);   -- sem identidade: o gatilho que protege papel e status deixa o preparo aprovar

@@ -86,6 +86,7 @@ test("cadastro: o envio com duas áreas clínicas é recusado e o válido grava 
       document.getElementById("cadMatricula").value = "PT-001";
       document.getElementById("cadSenha").value = "senha123";
       document.getElementById("cadTipoAcesso").value = "professor";
+      db.convites = [{ id: "cv1", email: "profa.teste@esc.demo", papel: "professor", criadoEm: hojeISO() }];   // sem convite do máster o pedido vira aluno
       // duas clínicas direto nas caixas (o formulário ao vivo impediria; o envio confere de novo)
       ["area-cm", "area-cg"].forEach(id => { document.querySelector('.cadAreaAtuacao[value="' + id + '"]').checked = true; });
       solicitarCadastro();

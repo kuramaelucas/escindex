@@ -296,12 +296,14 @@ async function nuvemBuscarCadastrosPendentes(){
 async function nuvemDecidirCadastro(idPerfil, status){
   if(!nuvemConectado()) return;
   try{
+    const perfil = (nuvemCadastrosPendentes || []).find(p => p.id === idPerfil);
+    // convite do máster (11g): aprovar o pedido de quem foi convidado já dá o papel
+    const convite = status === "aprovado" && perfil ? conviteDoEmail(perfil.email) : null;
     await nuvemChamar("/rest/v1/perfis?id=eq." + encodeURIComponent(idPerfil), {
       method: "PATCH",
       headers: { "Prefer": "return=minimal" },
-      body: JSON.stringify({ status }),
+      body: JSON.stringify(convite ? { status, papel: convite.papel } : { status }),
     });
-    const perfil = (nuvemCadastrosPendentes || []).find(p => p.id === idPerfil);
     nuvemCadastrosPendentes = (nuvemCadastrosPendentes || []).filter(p => p.id !== idPerfil);
     // a aprovação é decidida e gravada primeiro; o e-mail é só o aviso — se
     // falhar (limite de envios, sem e-mail no perfil), a pessoa já está
@@ -658,7 +660,7 @@ function renderCadastrosPendentesDaNuvem(){
           <td>${escapeHtml(p.nome || "(sem nome)")}</td>
           <td>${escapeHtml(p.email || "")}</td>
           <td>${escapeHtml(p.matricula || "")}</td>
-          <td class="text-sm">${escapeHtml(p.ano_faculdade || "—")}</td>
+          <td class="text-sm">${escapeHtml(p.ano_faculdade || "—")}${conviteDoEmail(p.email) ? `<br><span class="badge badge-accent">Convidado como ${escapeHtml(conviteDoEmail(p.email).papel)}</span>` : ""}</td>
           <td class="flex gap-1">
             <button class="btn btn-primary btn-sm" onclick="nuvemDecidirCadastro('${p.id}','aprovado')">Aprovar</button>
             <button class="btn btn-danger btn-sm" onclick="nuvemDecidirCadastro('${p.id}','rejeitado')">Recusar</button>

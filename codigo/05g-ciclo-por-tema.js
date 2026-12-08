@@ -302,7 +302,7 @@ function htmlResumoAoLadoDaMeta(u){
   let texto, botao;
   if(s.resumoAtrasado){
     texto = `Resumo indicado: <strong>${escapeHtml(e.titulo)}</strong> · <span class="badge badge-amber">resumo atrasado</span> leia-o antes das questões do tema.`;
-    botao = `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema('${ch}')">${iconeSvg("book")} Ler o resumo</button>`;
+    botao = `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema('${ch}')">${iconeSvg("file-text")} Ler o resumo</button>`;
   }else if(s.faltamQuestoes){
     const n = s.lidosAbertos.length;
     texto = `Resumo indicado: <strong>${escapeHtml(e.titulo)}</strong>${e.lidoEm ? " (lido)" : ""} · <span class="badge badge-amber">questões atrasadas</span> ${n} ${plural(n, "tema lido espera", "temas lidos esperam")} ${s.faltamQuestoes} ${plural(s.faltamQuestoes, "questão", "questões")} do conjunto.`;
@@ -312,7 +312,7 @@ function htmlResumoAoLadoDaMeta(u){
     texto = `Resumo indicado: <strong>${escapeHtml(e.titulo)}</strong>${e.semResumo ? " (sem resumo: direto às questões)" : ""} · resumos e questões em dia.`;
     botao = "";
   }
-  return `<div class="text-sm mt-1 flex gap-1 items-center quebra">${iconeSvg("book")} <span>${texto}</span>${botao}</div>`;
+  return `<div class="text-sm mt-1 flex gap-1 items-center quebra">${iconeSvg("file-text")} <span>${texto}</span>${botao}</div>`;
 }
 
 /* ---------------------------- prática extra (acima das 20) ----------------------------
@@ -357,7 +357,7 @@ function _htmlResultadoDoTema(e){
     ${e.semResumo ? "Este assunto ainda não tem resumo: vale revisar os erros dele." : "Recomendamos reler o resumo — ele abre marcado nos trechos em que você errou. É opcional: o próximo tema já está liberado."}</p>
     <div class="flex gap-1 mt-1 quebra">${e.semResumo
       ? `<button class="btn btn-secondary btn-sm" onclick="navigate('revisao')">Revisar os erros</button>`
-      : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema(${argJs(e.chave)})">${iconeSvg("book")} Reler o resumo</button>`}</div></div>`;
+      : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema(${argJs(e.chave)})">${iconeSvg("file-text")} Reler o resumo</button>`}</div></div>`;
 }
 function htmlCartaoDoCicloPorTema(u){
   if(!CONFIG.integracaoResumos.cicloNoInicio) return "";
@@ -381,7 +381,7 @@ function htmlCartaoDoCicloPorTema(u){
     corpo = `<div class="text-sm mt-1">Tema agora: <strong>${escapeHtml(e.titulo)}</strong></div>
       <ol class="mt-1">${passo1}${passo2}</ol>
       <div class="flex gap-1 mt-1 quebra">
-        ${e.semResumo ? "" : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema(${argJs(e.chave)})">${iconeSvg("book")} ${e.lidoEm || e.lidoNoAnoAnterior ? "Reler o resumo" : recomendada ? "Ler o resumo (recomendado)" : "Ler o resumo"}</button>`}
+        ${e.semResumo ? "" : `<button class="btn btn-secondary btn-sm" onclick="lerResumoDoTema(${argJs(e.chave)})">${iconeSvg("file-text")} ${e.lidoEm || e.lidoNoAnoAnterior ? "Reler o resumo" : recomendada ? "Ler o resumo (recomendado)" : "Ler o resumo"}</button>`}
         ${recomendada
           ? `<button class="link-btn text-sm" onclick="iniciarQuestoesDoTema(${argJs(e.chave)})">Pular para as questões</button>`
           : `<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(e.chave)})">${e.feitas ? "Continuar as questões" : "Fazer as questões"}</button>`}
@@ -389,7 +389,7 @@ function htmlCartaoDoCicloPorTema(u){
   }
   // botões secundários: o Início tem uma só ação principal ("Começar agora"), regra do visual
   return `<div class="card mt-2">
-    <div class="card-title">${iconeSvg("book")} Seu tema</div>
+    <div class="card-title">${iconeSvg("file-text")} Seu tema</div>
     ${explicacaoRecolhida("Por que este tema?", `<p class="text-sm muted">${porque} As questões contam para a sua meta normalmente.</p>`)}
     ${corpo}
     ${_htmlResultadoDoTema(ciclo.ultimoConcluido)}

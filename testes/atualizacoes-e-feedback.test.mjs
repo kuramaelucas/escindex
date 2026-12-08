@@ -297,7 +297,7 @@ test("a barra de questões é fina, de uma linha, e expande; o tutorial saiu do 
   assert.ok(r.aberta.altura > r.fina.altura * 2 && r.aberta.legenda, "expandida, a barra mostra o conjunto inteiro e a legenda");
   assert.ok(r.largura <= 390, "sem rolagem lateral da página no celular");
   // o tutorial continua em Perfil e configurações
-  const perfil = await pagina.evaluate(() => { navigate("perfil"); return document.getElementById("conteudoPagina").innerText; });
+  const perfil = await pagina.evaluate(() => { lembrarSecaoRecolhivel("perfil-ajuda", true); navigate("perfil"); return document.getElementById("conteudoPagina").innerText; });
   assert.match(perfil, /Ajuda e tutorial/);
   assert.deepEqual(erros, []);
   await contexto.close(); await semNuvem.fechar();

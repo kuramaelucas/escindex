@@ -31,10 +31,7 @@ function registrarPassagemDeAno(u, anoAntes, anoDepois){
   const iA = anos.indexOf(anoAntes), iD = anos.indexOf(anoDepois);
   if(iA < 0 || iD <= iA) return false;
   if(!db.respostas.some(r => r.usuarioId === u.id)) return false;
-  const anterior = u.anoLetivo || {};
-  const anteriores = (anterior.anteriores || []).slice();
-  anteriores.push({ ano: anoAntes, de: anterior.inicio || (u.criadoEm || "").slice(0, 10) || null, ate: hojeISO() });
-  u.anoLetivo = { inicio: hojeISO(), anteriores };
+  reiniciarCicloDoAluno(u, anoAntes);
   return true;
 }
 // o resumo lido antes da passagem de ano: a data, para a tela dizer "você leu em…"

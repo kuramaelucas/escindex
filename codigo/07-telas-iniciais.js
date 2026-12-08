@@ -344,6 +344,9 @@ function tentarLogin(){
 }
 
 function renderCadastro(){
+  // professor e residente só entram por convite do máster (11g); o cadastro aberto é de aluno
+  const convite = conviteDaUrl();
+  const comoEquipe = !!convite;
   return `
   <div class="container"><nav class="public-nav">
     <div class="brand clicavel" onclick="navigate('landing')"><span class="mark">E</span>${CONFIG.nomePlataforma}</div>
@@ -354,16 +357,11 @@ function renderCadastro(){
       <h2>Solicitar cadastro</h2>
       <p class="text-sm muted mt-1">Seu acesso é liberado depois que um administrador da coordenação analisar sua solicitação.</p>
       <div class="field mt-3"><label class="label">Nome completo</label><input class="input" id="cadNome" placeholder="Seu nome completo"></div>
-      <div class="field"><label class="label">E-mail</label><input class="input" id="cadEmail" type="email" placeholder="voce@email.com"></div>
+      <div class="field"><label class="label">E-mail</label><input class="input" id="cadEmail" type="email" placeholder="voce@email.com" value="${escapeHtml(comoEquipe ? convite.email : "")}"></div>
       <div class="field"><label class="label">Matrícula</label><input class="input" id="cadMatricula" placeholder="Número de matrícula"></div>
-      <div class="field"><label class="label">Tipo de acesso solicitado</label>
-        <select class="select" id="cadTipoAcesso" onchange="atualizarCamposTipoAcesso()">
-          <option value="aluno">Aluno</option>
-          <option value="professor">Professor</option>
-          <option value="residente">Residente (para responder dúvidas)</option>
-        </select>
-      </div>
-      <div id="camposAluno">
+      ${comoEquipe ? `<div class="card-flat text-sm" style="margin-bottom:.8rem">Você foi convidado(a) para entrar como <strong>${escapeHtml(convite.papel)}</strong>. Use o e-mail do convite; o acesso é liberado quando a coordenação aprovar.</div>` : ""}
+      <input type="hidden" id="cadTipoAcesso" value="${comoEquipe ? escapeHtml(convite.papel) : "aluno"}">
+      <div id="camposAluno" ${comoEquipe ? 'style="display:none"' : ""}>
         <div class="field"><label class="label">Faculdade</label><select class="select" id="cadFaculdade">
           ${CONFIG.faculdades.map(f=>`<option value="${escapeHtml(f)}" ${f===CONFIG.faculdadePadrao?"selected":""}>${escapeHtml(f)}</option>`).join("")}
         </select>
@@ -374,7 +372,7 @@ function renderCadastro(){
         <div class="hint mt-1">É a única coisa que precisamos saber agora. O internato deixou de ser uma opção à parte: quem está no internato marca o ano em que está (5º ou 6º). Quem já se formou marca "Formado(a)".</div></div>
         <div class="card-flat text-xs muted" style="margin-bottom:.8rem">A turma (Grupo A, B, C ou D) você escolhe depois de entrar, em <strong>Meu Grupo</strong> — assim dá para conferir quais turmas já existem e em qual bloco cada uma está, em vez de adivinhar no cadastro. Até lá você acompanha o calendário oficial da coordenação.</div>
       </div>
-      <div id="camposEquipe" style="display:none">
+      <div id="camposEquipe" ${comoEquipe ? "" : 'style="display:none"'}>
         <div class="field"><label class="label">Grandes áreas de atuação</label>
           <div class="hint mb-1">No máximo ${CONFIG.maxAreasAtuacao}: <strong>uma área clínica</strong> e, se quiser, <strong>${escapeHtml(nomeArea(CONFIG.areaTransversalId))}</strong>, que é transversal e pode ser somada a qualquer uma. Cobrir menos área é o que permite responder dúvida com profundidade.</div>
           ${db.taxonomia.areas.map(a=>`<label class="checkbox-row mb-1" data-area-row="${a.id}"><input type="checkbox" class="cadAreaAtuacao" value="${a.id}" onchange="atualizarAreasAtuacaoCadastro()"> ${escapeHtml(a.nome)}${ehAreaTransversal(a.id)?' <span class="badge badge-muted">transversal</span>':""}</label>`).join("")}
@@ -556,10 +554,10 @@ function renderInicioAluno(u){
     </div>` : ""}
     ${htmlCardProvaAlvo(u)}
   </div>
-  ${htmlCartaoDoCicloPorTema(u)}
-  ${htmlCartaoDoPrazo(u)}
   ${renderAvisosCard(u)}
   ${renderNotificacoesCard(u)}
+  ${htmlCartaoDoCicloPorTema(u)}
+  ${htmlCartaoDoPrazo(u)}
   ${resumido ? htmlAlertaConfiancaResumido(calibracao) : `<div class="grid grid-2 mt-2">
     <div class="card">
       <div class="card-title">Sugestões de assuntos para melhorar</div>

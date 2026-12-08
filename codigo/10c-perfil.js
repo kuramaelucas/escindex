@@ -11,57 +11,37 @@
 function renderPerfil(){
   const u = usuarioAtual();
   const ehMaster = podeAdmin("backup", u);
-  return `
-  <div class="page-header"><h2>Perfil e configurações</h2><p>Seus dados, a ajuda e o tutorial, a senha, o aplicativo e a conta na nuvem.</p></div>
-  <div class="cartoes-colunas">
+  const aluno = u.papel === "aluno";
+  const equipe = u.papel === "professor" || u.papel === "residente" || u.papel === "admin";
+  /* Tudo o que não é "estudar sem internet" mora em quatro caixinhas que abrem
+     e fecham (a escolha fica lembrada): quem abre o Perfil vê o essencial e só
+     expande o que veio buscar. O download offline fica de fora e no começo,
+     porque é o que se faz antes de ficar sem rede. */
+  const caixa = (chave, titulo, dica, corpo) => `<details class="secao-expansivel" ${secaoRecolhivelAberta("perfil-"+chave, false) ? "open" : ""} ontoggle="lembrarSecaoRecolhivel('perfil-${chave}', this.open)">
+    <summary><span class="card-title sem-m">${titulo}</span><span class="text-xs muted">${dica}</span></summary>
+    <div class="secao-corpo cartoes-colunas">${corpo}</div>
+  </details>`;
+  const dadosPessoais = `
   <div class="card" style="max-width:460px">
     <div class="field"><label class="label">Nome</label><div>${escapeHtml(u.nome)}</div></div>
     <div class="field"><label class="label">E-mail</label><div>${escapeHtml(u.email)}</div></div>
     <div class="field"><label class="label">Matrícula</label><div>${escapeHtml(u.matricula)}</div></div>
-    ${u.papel==="aluno" ? `<div class="field"><label class="label">Faculdade</label><div>${escapeHtml(faculdadeDoUsuario(u))}</div><div class="hint mt-1">Escolhida no cadastro. Se estiver errada, peça à coordenação para corrigir.</div></div>` : ""}
-    ${u.papel==="aluno" ? (() => { const g = getGrupoDoUsuario(u); return `<div class="field"><label class="label">Turma / Grupo</label><div>${escapeHtml(g.nome)}${g.oficial ? ' <span class="badge badge-muted">calendário oficial</span>' : ' <span class="badge badge-accent">'+escapeHtml(rotuloDoGrupo(g, u))+'</span>'} <button class="link-btn" onclick="navigate('meu-grupo')">gerenciar</button></div>${g.oficial?`<div class="hint mt-1">${temCalendarioProprio(u.anoFaculdade) && !segueCalendarioDaFaculdade(u) ? "Sem grupo: o calendário oficial é o da "+escapeHtml(CONFIG.faculdadeDoCalendario)+" e não vale para a sua faculdade. Crie em Meu Grupo um grupo com o calendário da sua escola." : temCalendarioProprio(u.anoFaculdade) ? "Você ainda não escolheu a sua turma do rodízio — em Meu Grupo." : "Você não segue um grupo — em Meu Grupo dá para entrar num ou criar o seu."}</div>`:""}</div>`; })() : ""}
-    ${u.papel==="aluno" ? `<div class="field"><label class="label">Ano da faculdade</label>
+    ${aluno ? `<div class="field"><label class="label">Faculdade</label><div>${escapeHtml(faculdadeDoUsuario(u))}</div><div class="hint mt-1">Escolhida no cadastro. Se estiver errada, peça à coordenação para corrigir.</div></div>` : ""}
+    ${aluno ? (() => { const g = getGrupoDoUsuario(u); return `<div class="field"><label class="label">Turma / Grupo</label><div>${escapeHtml(g.nome)}${g.oficial ? ' <span class="badge badge-muted">calendário oficial</span>' : ' <span class="badge badge-accent">'+escapeHtml(rotuloDoGrupo(g, u))+'</span>'} <button class="link-btn" onclick="navigate('meu-grupo')">gerenciar</button></div>${g.oficial?`<div class="hint mt-1">${temCalendarioProprio(u.anoFaculdade) && !segueCalendarioDaFaculdade(u) ? "Sem grupo: o calendário oficial é o da "+escapeHtml(CONFIG.faculdadeDoCalendario)+" e não vale para a sua faculdade. Crie em Meu Grupo um grupo com o calendário da sua escola." : temCalendarioProprio(u.anoFaculdade) ? "Você ainda não escolheu a sua turma do rodízio — em Meu Grupo." : "Você não segue um grupo — em Meu Grupo dá para entrar num ou criar o seu."}</div>`:""}</div>`; })() : ""}
+    ${aluno ? `<div class="field"><label class="label">Ano da faculdade</label>
       <select class="select" id="perfilAno" onchange="salvarAnoFaculdade()">
         ${CONFIG.anosFaculdade.map(a=>`<option value="${escapeHtml(a)}" ${u.anoFaculdade===a?"selected":""}>${escapeHtml(a)}</option>`).join("")}
       </select>
-      <div class="hint mt-1">Atualize quando virar o ano letivo. Quem está no internato marca o ano em que está — 5º ou 6º. Quem já se formou marca "Formado(a)": não há calendário de formado — o calendário vem de um grupo de que você participe, ou de um que você mesmo monta em Meu Grupo.</div>
+      <div class="hint mt-1">Atualize quando virar o ano letivo — ou volte um ano, se for repetir: a plataforma pergunta se o cronograma deve recomeçar. Quem está no internato marca o ano em que está — 5º ou 6º. Quem já se formou marca "Formado(a)": não há calendário de formado — o calendário vem de um grupo de que você participe, ou de um que você mesmo monta em Meu Grupo.</div>
     </div>` : ""}
-    ${u.papel==="aluno" ? renderCampoProvaAlvo(u) : ""}
+    ${aluno ? renderCampoProvaAlvo(u) : ""}
     <div class="field"><label class="label">Papel</label><div>${badgePapel(u.papel, u)}</div></div>
-    ${(u.papel==="professor"||u.papel==="residente") ? `<div class="field"><label class="label">Grandes áreas de atuação</label>
-      <div>${u.areasAtuacao&&u.areasAtuacao.length ? u.areasAtuacao.map(a=>`<span class="badge badge-muted">${escapeHtml(nomeArea(a))}</span>`).join(" ") : '<span class="text-sm muted">Nenhuma definida — você enxerga o conteúdo de todas as áreas.</span>'}</div>
-      <div class="hint mt-1">Cada professor ou residente cobre no máximo ${CONFIG.maxAreasAtuacao} grandes áreas: uma clínica e, opcionalmente, ${escapeHtml(nomeArea(CONFIG.areaTransversalId))}, que é transversal. É o que define quais dúvidas de aluno chegam até você. Para mudar, fale com a coordenação.</div>
-    </div>` : ""}
-    ${u.papel==="admin" ? `<div class="field"><label class="label">Nível de administrador</label><div>${escapeHtml(rotuloNivelAdmin(nivelAdminDe(u)))}<div class="hint mt-1">${escapeHtml((CONFIG.niveisAdmin.find(n=>n.id===nivelAdminDe(u))||{}).descricao||"")}</div></div></div>` : ""}
-    ${u.papel==="aluno" ? `<div class="field"><label class="label">Bloco atual</label><div>${escapeHtml((getBlocoAtual()||{}).nome||"—")}</div></div>` : ""}
+    ${aluno ? `<div class="field"><label class="label">Bloco atual</label><div>${escapeHtml((getBlocoAtual()||{}).nome||"—")}</div></div>` : ""}
   </div>
-  ${u.papel==="aluno" ? `<div class="card mt-2" style="max-width:460px">
-    <div class="card-title">Lembrete de meta diária</div>
-    <p class="text-sm muted">Um aviso do navegador às ${escapeHtml(u.lembreteMetaHorario||"20:00")}, se a meta de questões ou de cartões do dia ainda não tiver sido batida. Funciona com o Esc aberto em alguma aba, em qualquer navegador. Com o Esc <strong>instalado como aplicativo</strong> no Chrome ou no Edge (Android e computador), avisa também com o app fechado, num horário aproximado — o navegador é quem escolhe quando acordar o app.</p>
-    ${u.lembreteMetaAtivo ? `
-      <div class="field mt-1" style="max-width:160px"><label class="label">Horário do lembrete</label><input class="input" type="time" value="${escapeHtml(u.lembreteMetaHorario||"20:00")}" onchange="salvarHorarioLembreteMeta(this.value)"></div>
-      <button class="btn btn-secondary btn-sm mt-1" onclick="desativarLembreteMetaDiaria()">Desativar lembrete</button>
-    ` : `<button class="btn btn-primary btn-sm mt-1" onclick="ativarLembreteMetaDiaria()">${iconeSvg("alert")} Ativar lembrete diário</button>`}
-  </div>
-  <div class="card mt-2" style="max-width:460px">
-    <div class="card-title">Contribuir com questões</div>
-    <p class="text-sm muted">Adicione questões uma a uma ou cole uma prova inteira (instituição e ano são informados uma vez só). Você escolhe se elas ficam apenas no seu grupo ou se vão como sugestão para o banco geral.</p>
-    <div class="flex gap-1 mt-2 quebra">
-      <button class="btn btn-primary btn-sm" onclick="navigate('importar-questoes')">${iconeSvg("upload")} Enviar prova ou questões</button>
-      <button class="btn btn-secondary btn-sm" onclick="abrirFormularioQuestao(null)">${iconeSvg("plus")} Adicionar uma questão</button>
-    </div>
-  </div>` : ""}
-  ${renderCardModoPlataforma(u)}
-  ${renderCardModoDeInicio(u)}
-  ${renderCardControle()}
-  ${renderCardRetro()}
-  ${renderCardEstudoOffline()}
-  ${renderCardIaDuvidas(u)}
-  ${renderCardAjuda()}
-  ${renderCardInstalarApp()}
+  ${aluno ? renderCardCicloEHistorico(u) : ""}
   ${renderCardSenha()}
   ${renderCardNuvem()}
-  ${ehMaster ? renderCardBackup() : `<div class="card mt-2" style="max-width:460px">
+  ${ehMaster ? "" : `<div class="card mt-2" style="max-width:460px">
     <div class="card-title">Seus dados</div>
     <p class="text-sm muted">${nuvemConectado()
       ? "Seu estudo fica salvo neste navegador e também na sua conta, na nuvem — por isso você pode continuar de outro aparelho. A cópia de segurança de toda a plataforma continua sendo responsabilidade do administrador máster."
@@ -69,7 +49,49 @@ function renderPerfil(){
     <button class="btn btn-secondary btn-sm mt-1" onclick="baixarMeusDados()">${iconeSvg("download")} Baixar uma cópia do meu estudo</button>
     <p class="text-xs muted mt-1">Um arquivo com tudo o que é seu: respostas, revisões, favoritos e anotações, cartões pessoais, conjuntos e simulados. Nada de outras pessoas.</p>
     ${htmlEspacoNoAparelho()}
-  </div>`}
+  </div>`}`;
+  const personalizacao = `
+  ${aluno ? `<div class="card" style="max-width:460px">
+    <div class="card-title">Lembrete de meta diária</div>
+    <p class="text-sm muted">Um aviso do navegador às ${escapeHtml(u.lembreteMetaHorario||"20:00")}, se a meta de questões ou de cartões do dia ainda não tiver sido batida. Funciona com o Esc aberto em alguma aba, em qualquer navegador. Com o Esc <strong>instalado como aplicativo</strong> no Chrome ou no Edge (Android e computador), avisa também com o app fechado, num horário aproximado — o navegador é quem escolhe quando acordar o app.</p>
+    ${u.lembreteMetaAtivo ? `
+      <div class="field mt-1" style="max-width:160px"><label class="label">Horário do lembrete</label><input class="input" type="time" value="${escapeHtml(u.lembreteMetaHorario||"20:00")}" onchange="salvarHorarioLembreteMeta(this.value)"></div>
+      <button class="btn btn-secondary btn-sm mt-1" onclick="desativarLembreteMetaDiaria()">Desativar lembrete</button>
+    ` : `<button class="btn btn-primary btn-sm mt-1" onclick="ativarLembreteMetaDiaria()">${iconeSvg("alert")} Ativar lembrete diário</button>`}
+  </div>` : ""}
+  ${renderCardModoPlataforma(u)}
+  ${renderCardModoDeInicio(u)}
+  ${renderCardControle()}
+  ${renderCardRetro()}
+  ${renderCardIaDuvidas(u)}`;
+  const ajuda = `
+  ${renderCardAjuda()}
+  ${renderCardInstalarApp()}
+  ${aluno ? `<div class="card mt-2" style="max-width:460px">
+    <div class="card-title">Contribuir com questões</div>
+    <p class="text-sm muted">Adicione questões uma a uma ou cole uma prova inteira (instituição e ano são informados uma vez só). Você escolhe se elas ficam apenas no seu grupo ou se vão como sugestão para o banco geral.</p>
+    <div class="flex gap-1 mt-2 quebra">
+      <button class="btn btn-primary btn-sm" onclick="navigate('importar-questoes')">${iconeSvg("upload")} Enviar prova ou questões</button>
+      <button class="btn btn-secondary btn-sm" onclick="abrirFormularioQuestao(null)">${iconeSvg("plus")} Adicionar uma questão</button>
+    </div>
+  </div>` : ""}`;
+  const moderacao = `
+  <div class="card" style="max-width:460px">
+    ${(u.papel==="professor"||u.papel==="residente") ? `<div class="field"><label class="label">Grandes áreas de atuação</label>
+      <div>${u.areasAtuacao&&u.areasAtuacao.length ? u.areasAtuacao.map(a=>`<span class="badge badge-muted">${escapeHtml(nomeArea(a))}</span>`).join(" ") : '<span class="text-sm muted">Nenhuma definida — você enxerga o conteúdo de todas as áreas.</span>'}</div>
+      <div class="hint mt-1">Cada professor ou residente cobre no máximo ${CONFIG.maxAreasAtuacao} grandes áreas: uma clínica e, opcionalmente, ${escapeHtml(nomeArea(CONFIG.areaTransversalId))}, que é transversal. É o que define quais dúvidas de aluno chegam até você. Para mudar, fale com a coordenação.</div>
+    </div>` : ""}
+    ${u.papel==="admin" ? `<div class="field"><label class="label">Nível de administrador</label><div>${escapeHtml(rotuloNivelAdmin(nivelAdminDe(u)))}<div class="hint mt-1">${escapeHtml((CONFIG.niveisAdmin.find(n=>n.id===nivelAdminDe(u))||{}).descricao||"")}</div></div></div>` : ""}
+  </div>
+  ${ehMaster ? renderCardBackup() : ""}`;
+  return `
+  <div class="page-header"><h2>Perfil e configurações</h2><p>Seus dados, a personalização, a ajuda e o tutorial, a senha, o aplicativo e a conta na nuvem.</p></div>
+  ${renderCardEstudoOffline()}
+  <div class="mt-2">
+  ${caixa("dados", "Dados pessoais", "cadastro, ano, senha, nuvem e seus dados", dadosPessoais)}
+  ${caixa("personalizacao", "Personalização", "modo da plataforma, controle, lembrete, IA", personalizacao)}
+  ${caixa("ajuda", "Ajuda", "tutorial, instalar o aplicativo" + (aluno ? ", contribuir" : ""), ajuda)}
+  ${equipe ? caixa("moderacao", "Moderação", ehMaster ? "áreas, nível e backup" : "áreas de atuação e nível", moderacao) : ""}
   </div>`;
 }
 /* Quanto o estudo ocupa no navegador. O limite (perto de 5.000 KB) só aparecia quando
@@ -115,15 +137,102 @@ function baixarMeusDados(){
   baixarArquivo("meu-estudo-" + primeiroNome + "-" + hojeISO() + ".json", JSON.stringify(dadosDoUsuario(u.id), null, 2), "application/json");
   toast("Cópia do seu estudo baixada.");
 }
+/* Trocar o ano para um MENOR e já ter estudado pode ser duas coisas: corrigir
+   um ano marcado errado (nada muda) ou repetir o ano (o cronograma recomeça,
+   como numa passagem de ano). Só a pessoa sabe, então a plataforma pergunta. */
 function salvarAnoFaculdade(){
   const u = usuarioAtual();
   const anoAntes = u.anoFaculdade, anoDepois = document.getElementById("perfilAno").value;
-  const passou = registrarPassagemDeAno(u, anoAntes, anoDepois);
+  const anos = CONFIG.anosFaculdade, iA = anos.indexOf(anoAntes), iD = anos.indexOf(anoDepois);
+  if(iA >= 0 && iD >= 0 && iD < iA && db.respostas.some(r => r.usuarioId === u.id)){
+    abrirModalTitulado("Você vai voltar para o " + anoDepois, `<div class="modal-body">
+      <p class="text-sm">Foi um engano no ano marcado, ou você vai <strong>repetir o ano</strong>?</p>
+      <p class="text-sm muted mt-1">Repetindo o ano, o cronograma recomeça (questões do bloco, conjuntos dos temas, releitura dos resumos). Suas respostas, seus erros e a revisão espaçada continuam. Corrigindo um engano, nada muda além do ano.</p>
+      <div class="flex gap-1 mt-2 quebra">
+        <button class="btn btn-primary btn-sm" onclick="aplicarAnoFaculdade(${argJs(anoDepois)}, true)">Vou repetir o ano — recomeçar o cronograma</button>
+        <button class="btn btn-secondary btn-sm" onclick="aplicarAnoFaculdade(${argJs(anoDepois)}, false)">Foi um engano — só corrigir o ano</button>
+        <button class="btn btn-ghost btn-sm" onclick="fecharModal();render()">Cancelar</button>
+      </div></div>`);
+    return;
+  }
+  aplicarAnoFaculdade(anoDepois, false);
+}
+function aplicarAnoFaculdade(anoDepois, repetiu){
+  const u = usuarioAtual(); if(!u) return;
+  const anoAntes = u.anoFaculdade;
+  fecharModal();
+  let passou = registrarPassagemDeAno(u, anoAntes, anoDepois);
+  if(repetiu && !passou){ reiniciarCicloDoAluno(u, anoAntes); passou = true; }
   u.anoFaculdade = anoDepois;
   // a prova-alvo só existe no 6º ano e para Formado(a); do 3º ao 5º a data exata não vale
   if(!temProvaAlvo(u)) delete u.provaAlvoData;
   saveState();
   toast(passou ? "Agora em "+anoDepois+": o cronograma recomeça (questões do bloco, conjuntos dos temas, releitura dos resumos). Suas respostas, seus erros e a revisão espaçada continuam." : "Ano da faculdade atualizado.");
+  render();
+}
+/* Ciclo de estudo e histórico (Perfil › Dados pessoais). Dois botões que se
+   parecem e NÃO são a mesma coisa: reiniciar o ciclo só recomeça o que a
+   plataforma recomenda (nada se apaga); apagar o histórico apaga de verdade. */
+function renderCardCicloEHistorico(u){
+  return `<div class="card mt-2" style="max-width:460px">
+    <div class="card-title">Ciclo de estudo e histórico</div>
+    <p class="text-sm muted">O cronograma recomeça sozinho a cada ano letivo, sem precisar apagar nada. Se quiser recomeçar por conta própria:</p>
+    <div class="field mt-1"><div class="peso-600 text-sm">Reiniciar o ciclo</div>
+      <div class="hint">Volta a recomendar a leitura dos resumos de todos os temas e a trilha que vem depois deles, como se você ainda não tivesse visto nenhum. <strong>Não apaga</strong> respostas, erros nem revisões.</div>
+      <button class="btn btn-secondary btn-sm mt-1" onclick="abrirReiniciarCiclo()">${iconeSvg("refresh")} Reiniciar o ciclo</button></div>
+    <div class="field mt-2"><div class="peso-600 text-sm">Apagar o histórico de questões resolvidas</div>
+      <div class="hint">Não é necessário, e só vale se você aceitar os riscos. Apaga as suas respostas, a revisão espaçada e as sessões de questões.</div>
+      <button class="btn btn-danger btn-sm mt-1" onclick="abrirApagarHistorico()">${iconeSvg("trash")} Apagar meu histórico</button></div>
+  </div>`;
+}
+function reiniciarCicloDoAluno(u, anoRotulo){
+  const anterior = u.anoLetivo || {};
+  const anteriores = (anterior.anteriores || []).slice();
+  anteriores.push({ ano: anoRotulo || u.anoFaculdade || "", de: anterior.inicio || (u.criadoEm || "").slice(0, 10) || null, ate: hojeISO() });
+  u.anoLetivo = { inicio: hojeISO(), anteriores };
+}
+function abrirReiniciarCiclo(){
+  abrirModalTitulado("Reiniciar o ciclo de estudo", `<div class="modal-body">
+    <p class="text-sm">A plataforma passa a recomendar de novo a leitura de <strong>todos os temas</strong> e a trilha que vem depois dos resumos, como se nada tivesse sido visto.</p>
+    <p class="text-sm muted mt-1">Seu histórico fica: respostas, erros, revisão espaçada, favoritos e cartões continuam onde estavam. Os resumos que você já leu continuam marcados com a data em que foram lidos.</p>
+    <div class="flex gap-1 mt-2 quebra"><button class="btn btn-primary btn-sm" onclick="confirmarReiniciarCiclo()">Reiniciar o ciclo</button><button class="btn btn-ghost btn-sm" onclick="fecharModal()">Cancelar</button></div></div>`);
+}
+function confirmarReiniciarCiclo(){
+  const u = usuarioAtual(); if(!u) return;
+  reiniciarCicloDoAluno(u);
+  saveState(); fecharModal();
+  toast("Ciclo reiniciado: os temas voltam a ser recomendados desde o começo. Seu histórico continua.");
+  render();
+}
+function abrirApagarHistorico(){
+  const u = usuarioAtual(); if(!u) return;
+  const n = db.respostas.filter(r => r.usuarioId === u.id).length;
+  abrirModalTitulado("Apagar o histórico de questões", `<div class="modal-body">
+    <p class="text-sm"><strong>Você não precisa fazer isso.</strong> O cronograma já se atualiza a cada ano, independente de apagar, e "Reiniciar o ciclo" recomeça as recomendações sem perder nada.</p>
+    <p class="text-sm mt-1">Serão apagadas ${n} ${flexionar(n, "resposta(s)")}, a revisão espaçada das questões e as sessões de questões${nuvemConectado() ? " — aqui e na sua conta, na nuvem" : ""}. Você perde o desempenho por assunto, os erros que a revisão usa e as sugestões que dependem deles. <strong>Não dá para desfazer.</strong> Cartões, favoritos, destaques e simulados ficam.</p>
+    <label class="checkbox-row mt-2"><input type="checkbox" id="apagarAceito" onchange="document.getElementById('apagarBotao').disabled=!this.checked"> Entendo e aceito os riscos</label>
+    <div class="flex gap-1 mt-2 quebra"><button class="btn btn-danger btn-sm" id="apagarBotao" disabled onclick="confirmarApagarHistorico()">Apagar meu histórico</button><button class="btn btn-secondary btn-sm" onclick="baixarMeusDados()">${iconeSvg("download")} Baixar uma cópia antes</button><button class="btn btn-ghost btn-sm" onclick="fecharModal()">Cancelar</button></div></div>`);
+}
+async function confirmarApagarHistorico(){
+  const u = usuarioAtual(); if(!u) return;
+  if(!(document.getElementById("apagarAceito") || {}).checked) return;
+  // com a nuvem, ela é apagada primeiro: se só o aparelho fosse limpo, o histórico voltaria na próxima sincronização
+  if(nuvemConectado()){
+    try{
+      await nuvemChamar("/rest/v1/rpc/apagar_meu_historico", { method: "POST", body: JSON.stringify({}) });
+    }catch(e){
+      toast("Não deu para apagar na nuvem (" + (e.message || "sem resposta") + "). Nada foi apagado. Se o erro persistir, a coordenação precisa rodar o esquema.sql de novo.", "err");
+      return;
+    }
+  }
+  const tabelas = ["respostas", "revisoes", "sessoes", "sessao_em_andamento"];
+  db.respostas = db.respostas.filter(r => r.usuarioId !== u.id);
+  if(db.revisoes) delete db.revisoes[u.id];
+  if(db.sessoesEmAndamento) delete db.sessoesEmAndamento[u.id];
+  db.sessoes = (db.sessoes || []).filter(s => s.usuarioId !== u.id);
+  if(db.filaNuvem) db.filaNuvem = db.filaNuvem.filter(op => !tabelas.includes(op.tabela));
+  saveState({ imediato:true }); fecharModal();
+  toast("Histórico de questões apagado.");
   render();
 }
 /* O campo "Prova-alvo" do Perfil. No 6º ano e para Formado(a) a pessoa pode pôr
