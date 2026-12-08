@@ -19,7 +19,7 @@
    (Histórico) em vez de duplicado embaixo de cada uma. */
 function abaProvas(){
   const f = state.filtroRota;
-  if(!["simulados", "antigas", "historico"].includes(f.abaProvas)) f.abaProvas = "antigas";
+  if(!["simulados", "antigas", "faculdade", "historico"].includes(f.abaProvas)) f.abaProvas = "antigas";
   return f.abaProvas;
 }
 function mudarAbaProvas(aba){ state.filtroRota.abaProvas = aba; render(); }
@@ -84,9 +84,10 @@ function conteudoProvasESimulados(u){
   <div class="flex gap-1 mb-2 quebra">
     <button class="pill ${aba==="antigas"?"active":""}" onclick="mudarAbaProvas('antigas')">${iconeSvg("archive")} Provas antigas</button>
     <button class="pill ${aba==="simulados"?"active":""}" onclick="mudarAbaProvas('simulados')">${iconeSvg("clipboard")} Simulados (${busca ? simuladosVisiveis.length+" de "+db.simulados.length : db.simulados.length})</button>
+    ${idDaFaculdade(u) ? `<button class="pill ${aba==="faculdade"?"active":""}" onclick="mudarAbaProvas('faculdade')">${iconeSvg("users")} ${escapeHtml(faculdadeDoUsuario(u))}</button>` : ""}
     <button class="pill ${aba==="historico"?"active":""}" onclick="mudarAbaProvas('historico')">${iconeSvg("chart")} Histórico</button>
   </div>
-  ${aba==="historico" ? htmlHistoricoDeNotas(u) : aba==="antigas" ? renderAbaProvasAntigas(u, simuladosVisiveis) : `
+  ${aba==="historico" ? htmlHistoricoDeNotas(u) : aba==="faculdade" ? htmlAbaDaFaculdade(u) : aba==="antigas" ? renderAbaProvasAntigas(u, simuladosVisiveis) : `
     <p class="text-sm muted mb-2">Os da equipe e os enviados para a plataforma, com tempo e tamanho já definidos. ${bloco ? `Os recomendados são os do seu bloco atual (${escapeHtml(bloco.nome)}).` : "Sem calendário de blocos, não há simulado recomendado para o seu bloco: todos aparecem juntos."}</p>
     ${recomendados.length ? `<div class="card-title mb-1">Recomendados para o seu bloco atual</div><div class="grid grid-3 mb-1">${recomendadosVisiveis.itens.map(renderSimuladoCard).join("")}</div>${sentinelaRolagem(recomendadosVisiveis, "provas-sim-recomendados", "redesenharProvasConteudo")}<div class="mb-2"></div>` : ""}
     ${outros.length ? `<div class="card-title mt-3 mb-1">${recomendados.length ? "Outros simulados disponíveis" : "Simulados disponíveis"}</div><div class="grid grid-3 mb-1">${outrosVisiveis.itens.map(renderSimuladoCard).join("")}</div>${sentinelaRolagem(outrosVisiveis, "provas-sim-outros", "redesenharProvasConteudo")}<div class="mb-2"></div>` : ""}

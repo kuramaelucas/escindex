@@ -265,7 +265,7 @@ function abrirRitmoDoFormado(){
     <p class="text-xs muted">Em qualquer ritmo: acertar as ${c.amostraRapida} primeiras da fase já sobe; fora isso, vale a taxa das últimas ${c.janela}, a partir de ${c.amostraMinima} respostas na fase; acerto no chute conta como erro; a revisão não muda a fase; um assunto não mexe nos outros; e a fase ${c.fases.length}, por ter mais difícil, pede 5 pontos a menos.</p>
     ${Object.entries(c.reguas).map(([id, r])=>{ const regua = c.ajusteDaReguaPorFase.map(a=>pctFormado(r.acerto+a)).join(", ");
       const dif = contar(id) - agora;
-      return `<label class="card-flat mt-1 flex gap-1" style="align-items:flex-start"><input type="radio" name="ritmoFormado" value="${id}" ${id===atual?"checked":""} style="margin-top:.3em">
+      return `<label class="opcao-caixa mt-1"><input type="radio" name="ritmoFormado" value="${id}" ${id===atual?"checked":""}><i class="bolinha" aria-hidden="true"></i>
         <span class="text-sm"><strong>${escapeHtml(r.nome)}</strong> — ${regua} (fase 1, 2, 3)${id===atual ? ` <span class="badge badge-accent">seu ritmo</span>` : ""}<br>
         <span><strong>Como funciona:</strong> ${escapeHtml(r.como)}.</span><br>
         <span><strong>Quando escolher:</strong> ${escapeHtml(r.quando)}.</span><br>

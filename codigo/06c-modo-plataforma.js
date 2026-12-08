@@ -83,8 +83,8 @@ function renderCardModoPlataforma(u){
   return `<div class="card mt-2" style="max-width:460px">
     <div class="card-title">Modo da plataforma</div>
     <p class="text-sm muted">Muda só o que você vê. As suas respostas, revisões, cartões e metas são guardados do mesmo jeito nos dois modos, e nada se perde ao trocar.</p>
-    ${Object.entries(MODOS_PLATAFORMA).map(([id, m]) => `<label class="checkbox-row mt-1" style="align-items:flex-start">
-      <input type="radio" name="modoPlataforma" value="${id}" ${atual===id?"checked":""} onchange="trocarModoPlataforma('${id}')">
+    ${Object.entries(MODOS_PLATAFORMA).map(([id, m]) => `<label class="opcao-caixa mt-1">
+      <input type="radio" name="modoPlataforma" value="${id}" ${atual===id?"checked":""} onchange="trocarModoPlataforma('${id}')"><i class="bolinha" aria-hidden="true"></i>
       <span><strong>${escapeHtml(m.nome)}</strong><span class="text-xs muted" style="display:block">${escapeHtml(m.descricao)}</span></span>
     </label>`).join("")}
   </div>`;

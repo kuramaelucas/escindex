@@ -268,7 +268,7 @@ function renderCardIaDuvidas(u){
     <div class="card-title">IA para tirar dúvidas</div>
     <p class="text-sm muted">Em cada questão, <em>Tirar dúvida com IA</em> prepara um prompt completo. Escolha aqui a IA que abre depois de você copiá-lo.</p>
     <div class="field mt-1">
-      ${opcoesDeIa(u).map(o=>`<label class="checkbox-row"><input type="radio" name="iaPreferida" ${o.id===ia.id?"checked":""} onchange="escolherIaPreferida('${o.id}')"> ${escapeHtml(o.nome)}${o.id==="propria"?` <span class="muted text-xs">(a sua)</span>`:""}</label>`).join("")}
+      ${opcoesDeIa(u).map(o=>`<label class="opcao-caixa mt-1"><input type="radio" name="iaPreferida" ${o.id===ia.id?"checked":""} onchange="escolherIaPreferida('${o.id}')"><i class="bolinha" aria-hidden="true"></i><span>${escapeHtml(o.nome)}${o.id==="propria"?` <span class="muted text-xs">(a sua)</span>`:""}</span></label>`).join("")}
     </div>
     <details class="mt-1">
       <summary class="text-sm">${propria ? "Trocar a minha IA" : "Uso outra IA — cadastrar"}</summary>
