@@ -242,11 +242,11 @@ const CONFIG = {
      o treino é com a prova de verdade, e sem desperdiçar tempo no que já se
      sabe. */
   /* Integração resumos × questões (docs/PROJETO-INTEGRACAO-RESUMOS.md). Liga por parte, porque
-     as partes ficam prontas em tempos diferentes: hoje só as questões PÓS-LEITURA estão no ar (no
-     fim do resumo marcado como lido, o conjunto planejado do tema). A pergunta "do zero × reparar
-     falhas" (06e) e o cartão "Seu tema" do Início (05g) esperam a fase 3, que reparte a meta por
-     tema — sem ela o cartão prometeria um cronograma que a sessão recomendada ainda não segue. */
-  integracaoResumos: { posLeitura: true, modoDeInicio: false, cicloNoInicio: true },   // cicloNoInicio ligado em 08/12/2026: os resumos saíram do Beta e entraram no cronograma
+     as partes ficaram prontas em tempos diferentes. Todas no ar desde 08/12/2026: as questões
+     PÓS-LEITURA (fim do resumo lido), o cartão "Seu tema" e o prazo dos temas no Início (05g, 05i),
+     e a pergunta "Como começar" (06e) — esperaram a fase 3, que reparte a meta por tema; antes
+     dela o cartão prometia um cronograma que a sessão recomendada não seguia. */
+  integracaoResumos: { posLeitura: true, modoDeInicio: true, cicloNoInicio: true },
   /* Calendário novo, grupo perguntado de novo: quando a faculdade publica o quadro de um ano
      com outras letras (6º ano de 2027: grupos A–J, antes só o E), a turma guardada pode
      apontar para o grupo errado sem a pessoa saber. Os anos listados aqui perguntam
