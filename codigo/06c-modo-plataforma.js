@@ -48,7 +48,7 @@ function definirModoPlataforma(modo){
   render();
   toast("Modo " + MODOS_PLATAFORMA[modo].nome.toLowerCase() + " ativado. Seus dados continuam todos guardados.");
   // a pergunta seguinte de primeira vez (06e) e, depois, o tutorial que elas adiaram (no-op quando já visto)
-  if(!perguntarModoDeInicio()) mostrarTutorialAoEntrar();
+  if(!perguntarGrupoDoCalendario() && !perguntarModoDeInicio()) mostrarTutorialAoEntrar();
 }
 
 /* A pergunta de primeira vez: só ao chegar no Início, só para aluno que ainda

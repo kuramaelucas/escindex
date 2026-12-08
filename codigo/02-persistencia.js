@@ -356,16 +356,23 @@ function guardarCopiaDeResgate(bruto){
      4º ano: b4-1 … b4-5 (virou o quadro de dez turmas, A a J)
      5º ano: b5-1 … b5-4 (virou o quadro de doze estágios)
      6º ano: bloco-1 … bloco-8 (virou o cronograma do Grupo E, em cinco
-             períodos com subdivisões) */
+             períodos com subdivisões) e, depois, esse mesmo cronograma de
+             2026 (b6-pediatria … b6-emergencias), superado pelo quadro de
+             2027 com dez grupos — só o Grupo E estava transcrito nele, então
+             mantê-lo deixava os outros nove grupos sem calendário.
+   Um ano pode ter mais de uma sequência superada: a entrada vira lista. */
 const SEQUENCIAS_DE_EXEMPLO = {
   "3º ano": { blocos: 4, id: /^b3-[1-4]$/ },
   "4º ano": { blocos: 5, id: /^b4-[1-5]$/ },
   "5º ano": { blocos: 4, id: /^b5-[1-4]$/ },
-  "6º ano": { blocos: 8, id: /^bloco-[1-8]$/ },
+  "6º ano": [
+    { blocos: 8, id: /^bloco-[1-8]$/ },
+    { blocos: 5, id: /^b6-(pediatria|obstetricia|geriatria-emerg-clinicas|anestesio-emerg-cirurgicas|emergencias)$/ },
+  ],
 };
 function ehSequenciaDeExemplo(ano, seq){
-  const ex = SEQUENCIAS_DE_EXEMPLO[ano];
-  return !!(ex && Array.isArray(seq) && seq.length === ex.blocos && seq.every(b => ex.id.test((b && b.id) || "")));
+  const modelos = [].concat(SEQUENCIAS_DE_EXEMPLO[ano] || []);
+  return Array.isArray(seq) && modelos.some(ex => seq.length === ex.blocos && seq.every(b => ex.id.test((b && b.id) || "")));
 }
 /* Troca a sequência de exemplo de um ano pela real, se for o caso. Roda ao
    abrir a página e também depois de a nuvem descer o calendário: se alguém

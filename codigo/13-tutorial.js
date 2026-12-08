@@ -377,7 +377,7 @@ function mostrarTutorialAoEntrar(opts){
 function agendarTutorialAoEntrar(){
   // espera a tela do Início terminar de desenhar
   // a pergunta do modo (resumido × estatístico) vem primeiro; o tutorial entra logo depois da escolha
-  setTimeout(() => { if(state.route === "inicio" && !perguntarModoDaPlataforma() && !perguntarModoDeInicio()) mostrarTutorialAoEntrar(); }, 300);
+  setTimeout(() => { if(state.route === "inicio" && !perguntarModoDaPlataforma() && !perguntarGrupoDoCalendario() && !perguntarModoDeInicio()) mostrarTutorialAoEntrar(); }, 300);
 }
 
 /* ---------- o cartão do Perfil ---------- */

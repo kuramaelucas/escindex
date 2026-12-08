@@ -143,7 +143,7 @@ function conteudoDaJanela(seq, rotulo, deslocamento, i){
   const doQuadro = seq.find(b => turmaDoBlocoNaJanela(b, i) === rotulo);
   return doQuadro || seq[(i + normalizarDeslocamento(deslocamento, n)) % n];
 }
-/* Os estágios de dentro de um período (6º ano, Grupo E). Vazio nos anos cujos
+/* Os estágios de dentro de um período (6º ano: os pares de 2 semanas). Vazio nos anos cujos
    blocos não se subdividem — quem chama só mostra o que vier. */
 function subdivisoesDoBloco(bloco){
   return Array.isArray(bloco && bloco.subdivisoes) ? bloco.subdivisoes.filter(Boolean) : [];
@@ -200,7 +200,7 @@ function subdivisoesEmLinha(bloco, sep){
 function opcoesRodizio(ano){
   const seq = sequenciaDoAno(ano);
   /* Se algum bloco declara a sua turma, só os que declaram são ponto de
-     partida: é o ano em que só um grupo foi transcrito (6º ano, Grupo E) e
+     partida: é o caso de um ano com só um grupo transcrito (foi o 6º ano de 2026) e
      inventar letras para os outros períodos criaria turmas que não existem.
      Sem nenhuma letra declarada, vale a ordem alfabética, bloco a bloco. */
   const algumDeclara = seq.some(b => b.grupoRodizio);

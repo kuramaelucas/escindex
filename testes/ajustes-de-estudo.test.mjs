@@ -147,36 +147,36 @@ test("6º ano: cada aluno reordena os próprios estágios sem sair do grupo e se
       const colega = { id: "u-colega-estagios", nome: "Colega", papel: "aluno", status: "aprovado", anoFaculdade: "6º ano" };
       db.usuarios.push(colega);
       const grupoAntes = eu.grupoId;
-      const estagios = (usuario) => blocosDoGrupo(getGrupoDoUsuario(usuario), usuario).find(b => b.id === "b6-pediatria").subdivisoes;
+      const estagios = (usuario) => blocosDoGrupo(getGrupoDoUsuario(usuario), usuario).find(b => b.id === "b6-cardio-neuro").subdivisoes;
       const original = estagios(eu).slice();
-      moverEstagioPessoal("b6-pediatria", 0, 1);
+      moverEstagioPessoal("b6-cardio-neuro", 0, 1);
       const depois = estagios(eu).slice();
       const doColega = estagios(colega).slice();
-      const bloco = blocosDoGrupo(getGrupoDoUsuario(eu), eu).find(b => b.id === "b6-pediatria");
+      const bloco = blocosDoGrupo(getGrupoDoUsuario(eu), eu).find(b => b.id === "b6-cardio-neuro");
       const datas = subdivisoesComDatas(bloco).map(p => p.nome + "@" + p.dataInicio);
       navigate("meu-grupo");
       const tela = document.getElementById("app").innerText;
       const guardado = JSON.stringify(eu.ordemEstagios);
       // reordenar de volta ao original apaga a chave (nada a sincronizar)
-      moverEstagioPessoal("b6-pediatria", 1, -1);
+      moverEstagioPessoal("b6-cardio-neuro", 1, -1);
       const igualAoOriginal = { chaves: Object.keys(eu.ordemEstagios).length, estagios: estagios(eu).join("|") === original.join("|") };
-      moverEstagioPessoal("b6-pediatria", 2, -1);
-      restaurarOrdemDosEstagios("b6-pediatria");
+      moverEstagioPessoal("b6-cardio-neuro", 1, -1);
+      restaurarOrdemDosEstagios("b6-cardio-neuro");
       // o que veio da nuvem de outro aparelho vale; um estágio que a coordenação renomeou é ignorado
-      nuvemAplicarPerfilLocal({ id: eu.id, papel: "aluno", status: "aprovado", ordem_estagios: { "b6-pediatria": ["Pediatria Neonatal", "Estágio que não existe mais", "Emergências Pediátricas"] } });
+      nuvemAplicarPerfilLocal({ id: eu.id, papel: "aluno", status: "aprovado", ordem_estagios: { "b6-cardio-neuro": ["Pronto Socorro de Neurologia", "Estágio que não existe mais"] } });
       const daNuvem = estagios(eu).slice();
       return { original, depois, doColega, datas, tela, guardado, igualAoOriginal, restaurado: Object.keys(eu.ordemEstagios || {}).length === 1, grupoDepois: eu.grupoId, grupoAntes, daNuvem };
     });
-    assert.deepEqual(r.original, ["Emergências Pediátricas", "Enfermaria de Pediatria", "Pediatria Neonatal"]);
-    assert.deepEqual(r.depois, ["Enfermaria de Pediatria", "Emergências Pediátricas", "Pediatria Neonatal"]);
+    assert.deepEqual(r.original, ["Emergências Cardiovasculares", "Pronto Socorro de Neurologia"]);
+    assert.deepEqual(r.depois, ["Pronto Socorro de Neurologia", "Emergências Cardiovasculares"]);
     assert.deepEqual(r.doColega, r.original, "a ordem é só de quem mexeu");
-    assert.match(r.datas[0], /^Enfermaria de Pediatria@/);
+    assert.match(r.datas[0], /^Pronto Socorro de Neurologia@/);
     assert.match(r.tela, /Meus estágios/);
     assert.match(r.tela, /Você continua no mesmo grupo/);
-    assert.deepEqual(JSON.parse(r.guardado), { "b6-pediatria": r.depois });
+    assert.deepEqual(JSON.parse(r.guardado), { "b6-cardio-neuro": r.depois });
     assert.deepEqual(r.igualAoOriginal, { chaves: 0, estagios: true });
     assert.equal(r.grupoDepois, r.grupoAntes, "o grupo não muda");
-    assert.deepEqual(r.daNuvem, ["Pediatria Neonatal", "Emergências Pediátricas", "Enfermaria de Pediatria"]);
+    assert.deepEqual(r.daNuvem, ["Pronto Socorro de Neurologia", "Emergências Cardiovasculares"]);
   } finally { await contexto.close(); }
 });
 
