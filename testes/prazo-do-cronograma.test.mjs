@@ -103,7 +103,11 @@ test("Resumos: linha do tempo desce até o tema de agora, uma vez por visita", a
       navigate("resumos");
     });
     await pagina.waitForSelector("#cronoTrilho");
-    const durante = await pagina.evaluate(() => document.getElementById("cronoTrilho").classList.contains("crono-animando"));
+    // a descida começa logo depois do desenho (setTimeout): espera ela começar, sem depender da velocidade da máquina
+    const durante = await pagina.waitForFunction(() => document.getElementById("cronoTrilho").classList.contains("crono-animando"), null, { timeout: 3000 }).then(() => true, () => false);
+    // um redesenho no meio da descida (conjuntos chegando, nuvem) não pode matá-la: ela continua no trilho novo
+    await pagina.waitForTimeout(150);
+    const continua = await pagina.evaluate(async () => { render(); await new Promise(ok => setTimeout(ok, 30)); return document.getElementById("cronoTrilho").classList.contains("crono-animando"); });
     await pagina.waitForFunction(() => !document.getElementById("cronoTrilho").classList.contains("crono-animando"), null, { timeout: 5000 });
     const r = await pagina.evaluate(() => {
       const t = document.getElementById("cronoTrilho"), alvo = document.getElementById("cronoAgora");
@@ -113,6 +117,7 @@ test("Resumos: linha do tempo desce até o tema de agora, uma vez por visita", a
       return { rolou, temAgora: !!alvo, feitos: t.querySelectorAll(".crono-feito").length, repetiu: t2.classList.contains("crono-animando") };
     });
     assert.ok(durante, "começa animando");
+    assert.ok(continua, "redesenho no meio continua a descida");
     assert.ok(r.temAgora && r.feitos > 0);
     assert.ok(r.rolou > 0, "desceu pelos feitos até o tema de agora");
     assert.equal(r.repetiu, false);

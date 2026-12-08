@@ -341,7 +341,7 @@ function htmlResumosDosPontosFracos(u){
 const ETAPAS_DO_CRONOGRAMA = { agora: ["badge-accent", "Agora no cronograma"], proximo: ["badge-muted", "Próximo"], passou: ["badge-muted", "Já passou"], atrasado: ["badge-amber", "Pôr em dia"] };
 const ROTULO_DO_ESTADO = { feito: "feito", anterior: "passou no calendário", atrasado: "atrasado", agora: "agora", proximo: "próximo" };
 const CRONO_PROXIMOS_VISIVEIS = 6;
-let _cronoDescidaFeita = null;   // a visita (state.route + contador de navegação) que já animou
+let _cronoDescidaFeita = null;   // { visita (state.route + contador de navegação), inicio, duracao } da descida desta visita
 function _seloDoCronograma(etapa){
   const e = ETAPAS_DO_CRONOGRAMA[etapa];
   return e ? `<span class="badge ${e[0]}">${e[1]}</span>` : "";
@@ -381,16 +381,18 @@ function _descerAteOTemaDeAgora(){
   const alvo = document.getElementById("cronoAgora") || feitos[feitos.length - 1] || trilho.querySelector(".crono-item");
   const destino = alvo ? Math.max(0, alvo.getBoundingClientRect().top - trilho.getBoundingClientRect().top + trilho.scrollTop - trilho.clientHeight / 3) : 0;
   const reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(_cronoDescidaFeita === visita || reduzir){ trilho.scrollTop = destino; return; }
-  _cronoDescidaFeita = visita;
+  const agora = performance.now();
+  /* Um redesenho no meio da descida (os conjuntos chegando, a nuvem sincronizando) troca o
+     trilho por outro: a descida CONTINUA no novo, do ponto em que estava — antes ela morria
+     e a lista ficava parada no topo. Terminada, redesenho vai direto ao ponto. */
+  let a = _cronoDescidaFeita && _cronoDescidaFeita.visita === visita ? _cronoDescidaFeita : null;
+  if(reduzir || (a && agora >= a.inicio + a.duracao)){ trilho.scrollTop = destino; if(a && !reduzir && alvo) alvo.classList.add("crono-chegou"); return; }
+  if(!a) a = _cronoDescidaFeita = { visita, inicio: agora, duracao: Math.min(2600, 500 + trilho.querySelectorAll(".crono-item").length * 45) };
   trilho.classList.add("crono-animando");
-  trilho.scrollTop = 0;
-  const passos = trilho.querySelectorAll(".crono-item").length;
-  const duracao = Math.min(2600, 500 + passos * 45), inicio = performance.now();
   const suave = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const quadro = agora => {
-    if(!document.body.contains(trilho)) return;
-    const t = Math.min(1, (agora - inicio) / duracao);
+  const quadro = instante => {
+    if(!document.body.contains(trilho)) return;   // trocado por um redesenho: quem continua é a chamada do novo
+    const t = Math.min(1, Math.max(0, (instante - a.inicio) / a.duracao));
     trilho.scrollTop = destino * suave(t);
     if(t < 1) requestAnimationFrame(quadro);
     else { trilho.classList.remove("crono-animando"); if(alvo) alvo.classList.add("crono-chegou"); }
