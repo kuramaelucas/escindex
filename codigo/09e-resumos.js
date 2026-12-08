@@ -304,6 +304,15 @@ function marcarResumoComoLido(id, lido){
   saveState();
   toast(lido ? "Resumo marcado como lido." : "Marca de lido desfeita.");
   render();
+  if(lido) rolarAteAsQuestoesPosLeitura();
+}
+/* O bloco "Questões pós-leitura" fica no fim do texto: sem rolar, quem acabou de marcar como
+   lido não via o próximo passo. O conjunto chega sob demanda, então tenta por alguns instantes. */
+function rolarAteAsQuestoesPosLeitura(tentativasRestantes){
+  if(tentativasRestantes === undefined) tentativasRestantes = 12;
+  const el = document.querySelector(".resumo-pos-leitura");
+  if(el){ el.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  if(tentativasRestantes > 0) setTimeout(() => rolarAteAsQuestoesPosLeitura(tentativasRestantes - 1), 250);
 }
 
 /* ---------------------------- ligação com o desempenho ----------------------------

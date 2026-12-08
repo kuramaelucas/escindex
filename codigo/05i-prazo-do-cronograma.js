@@ -214,6 +214,12 @@ function sessaoComTemaDaSemana(usuarioId, tamanho, montarResto){
 }
 
 /* ---------------------------- os cartões do Início ---------------------------- */
+/* Duas datas no mesmo Início parecem contradição: o fim dos temas (15/09) e a prova-alvo (01/12). */
+function _fraseDaProvaNaRetaFinal(u, a){
+  const prova = typeof provaAlvoDoUsuario === "function" ? provaAlvoDoUsuario(u) : null;
+  if(!prova || prova.data <= a.data) return "";
+  return `<p class="text-xs muted mt-1">${formatDataBR(a.data)} é o fim dos temas; a prova-alvo é em ${formatDataBR(prova.data)} (${escapeHtml(tempoParaProvaAlvo(prova.dias))}). Do fim dos temas até a prova ficam só a revisão e os simulados.</p>`;
+}
 function htmlCartaoDoPrazo(u){
   if(!CONFIG.integracaoResumos.cicloNoInicio) return "";
   const crono = cronogramaDeTemas(u);
@@ -221,7 +227,7 @@ function htmlCartaoDoPrazo(u){
   const a = crono.como === "trilha" ? dataAlvoDoCronograma(u) : null;
   const mudar = crono.como === "trilha" ? ` <button class="link-btn" onclick="abrirDataAlvoDoCronograma()">mudar a data</button>` : "";
   if(crono.retaFinal) return `<div class="card mt-2"><div class="card-title">${iconeSvg("calendar")} Reta final</div>
-    <p class="text-sm">Passou de ${formatDataBR(a.data)}: sem tema novo — agora é revisão, erros e simulados.${mudar}</p>${htmlPorEmDia(u)}</div>`;
+    <p class="text-sm">Passou de ${formatDataBR(a.data)}, a data até a qual os temas eram distribuídos: sem tema novo — agora é revisão, erros e simulados.${mudar}</p>${_fraseDaProvaNaRetaFinal(u, a)}${htmlPorEmDia(u)}</div>`;
   const m = metaPeloPrazo(u);
   let corpo = "";
   if(m){
@@ -239,12 +245,22 @@ function htmlCartaoDoPrazo(u){
 /* "Pôr em dia": os temas com prazo vencido e conjunto aberto. Não mexe no cronograma:
    o tema da semana continua na sessão recomendada; estes ficam aqui, para quando der. */
 const POR_EM_DIA_VISIVEIS = 4;
+/* Os atrasados na ordem em que valem mais a pena: os que mais caem nas provas primeiro
+   (demandaDoTema); empatando, o prazo mais antigo. Quem vê só os 4 primeiros vê os 4 que mais caem. */
+function temasAtrasadosPorDemanda(u){
+  return temasAtrasados(u).slice().sort((x, y) => demandaDoTema(y.chave) - demandaDoTema(x.chave) || (x.prazo < y.prazo ? -1 : x.prazo > y.prazo ? 1 : 0));
+}
 function htmlPorEmDia(u){
-  const atrasados = temasAtrasados(u);
+  const atrasados = temasAtrasadosPorDemanda(u);
   if(!atrasados.length) return "";
   const faltam = atrasados.reduce((s, it) => s + it.e.proximas.length, 0);
   const vistos = state.porEmDiaTodos ? atrasados : atrasados.slice(0, POR_EM_DIA_VISIVEIS);
-  return `<div class="card-flat mt-1 por-em-dia"><div class="text-sm"><span class="badge badge-amber">Pôr em dia</span> ${atrasados.length} ${plural(atrasados.length, "tema passou", "temas passaram")} do prazo com o conjunto aberto (${faltam} ${plural(faltam, "questão", "questões")}). O cronograma não volta atrás: os próximos temas seguem nas datas previstas, e estes você faz quando quiser.</div>
+  // nas férias o total de questões assusta (e não é tarefa de férias): a frase vira sugestão dos que mais caem
+  const ferias = typeof periodoDeFerias === "function" && !!periodoDeFerias(u);
+  const abertura = ferias
+    ? `${atrasados.length} ${plural(atrasados.length, "tema ficou", "temas ficaram")} sem fazer durante o ano. Sugestão para as férias: pôr em dia ${state.porEmDiaTodos ? "estes" : "primeiro os " + vistos.length + " que mais caem nas provas"}, e ver um pouco do que vem aí (uma parte pequena da sessão recomendada é prévia do próximo bloco).`
+    : `${atrasados.length} ${plural(atrasados.length, "tema passou", "temas passaram")} do prazo com o conjunto aberto (${faltam} ${plural(faltam, "questão", "questões")}), na ordem dos que mais caem nas provas. O cronograma não volta atrás: os próximos temas seguem nas datas previstas, e estes você faz quando quiser.`;
+  return `<div class="card-flat mt-1 por-em-dia"><div class="text-sm"><span class="badge badge-amber">Pôr em dia</span> ${abertura}</div>
     ${vistos.map(it => `<div class="flex justify-between items-center gap-1 mt-1 quebra"><span class="text-sm">${escapeHtml(it.e.titulo)} <span class="text-xs muted">· prazo ${formatDataBR(it.prazo)} · ${it.e.feitas} de ${it.e.ids.length} feitas</span></span>
       <span class="flex gap-1">${!it.e.semResumo && !it.e.lidoEm ? `<button class="btn btn-ghost btn-sm" onclick="lerResumoDoTema(${argJs(it.chave)})">${iconeSvg("book")} Resumo</button>` : ""}<button class="btn btn-secondary btn-sm" onclick="iniciarQuestoesDoTema(${argJs(it.chave)})">Fazer</button></span></div>`).join("")}
     ${atrasados.length > vistos.length ? `<button class="link-btn text-xs mt-1" onclick="state.porEmDiaTodos=true;render()">ver os ${atrasados.length} temas</button>` : ""}</div>`;
