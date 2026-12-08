@@ -218,6 +218,7 @@ const GUIA_EQUIPE = [
   ]},
   { titulo:"Turma e modo aluno", itens:[
     "<strong>Turma › Painel de uso</strong>: engajamento, acerto por área e assuntos mais errados da turma (precisa da nuvem ligada). A lista de pessoas mostra o <strong>último uso</strong> de cada uma e ordena por ele (mais recente ou mais antigo primeiro), e a coluna <strong>Condição</strong> diz se cada aluno está em dia, parado (7 dias ou mais sem estudar) ou nunca estudou. A coluna <strong>Resumos lidos</strong> conta quantos resumos cada aluno marcou como lidos.",
+    "<strong>Leu o resumo × pulou</strong> (no topo do Painel de uso): a barra mostra o acerto nas questões do conjunto de quem leu o resumo antes e de quem foi direto às questões; aberta, filtra por turma, ano, faculdade e período, com gráfico e a fração de temas fechados. Só somas, e só grupos com 5 alunos ou mais — é correlação, não causa.",
     "O <strong>modo aluno</strong> mostra a plataforma como o aluno a vê; as respostas dadas nele contam para o seu próprio progresso.",
   ]},
 ];
