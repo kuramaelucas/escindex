@@ -49,8 +49,6 @@ Cada linha: a edição citada na questão × a edição vigente da tabela `ferra
 | AHA RCP/ECC 2020 | AHA 2025 | `q-usp2022-013`, `-047`, `-052` | ahajournals/cpr.heart.org bloqueados; enviar PDF |
 | ADA Standards 2022 | ADA 2026 | `q-usp2022-003` | diabetesjournals bloqueado |
 | Diretriz Brasileira de Hipertensão 2020 | SBC 2025 | `q-usp2022-025` | abccardiol.org abre |
-| KDIGO glomerulopatias 2012 | KDIGO 2021/2024 | `q-usp2022-047` | kdigo.org abre |
-| ACG pancreatite 2013 | ACG 2024 | `q-usp2022-064` | — |
 | ESVS aneurisma 2019 | ESVS 2024 | `q-usp2022-077` | — |
 | EAU testículo 2024 | EAU 2026 | `q-usp2022-073` | CloudFront da EAU bloqueado |
 | BTS doença pleural 2010 | BTS 2023 (Thorax 2023;78 Suppl 3) | `q-usp2022-074` | enviar PDF |

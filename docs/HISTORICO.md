@@ -906,3 +906,7 @@ Com os PDFs: 7 questões de fibrose cística (TIR duas vezes, a segunda até 30 
 ## 09/12/2026 — Referências: Lista de Notificação Compulsória completa (Portarias 10.175 e 11.211 de 2026)
 
 Com as duas portarias: lista completa de 66 itens (Jan/2026) e as mudanças de maio/2026 (caxumba e febre do Oropouche incluídas, covid-19 removida da lista e substituída por "Síndrome Gripal por covid-19 confirmada", difteria imediata ao MS, tétano imediato). Onze questões de notificação conferidas (raiva, rubéola congênita, sarampo, SIM-A e SIM-P, leishmaniose visceral, tuberculose, violência, esporotricose). Nenhum gabarito mudou. A esterilização cirúrgica não consta da lista (dever de comunicar vem da Lei 9.263/1996).
+
+## 09/12/2026 — ACG 2024 e KDIGO glomerulopatias
+
+PDFs do ACG 2024 (pancreatite aguda) e do KDIGO 2021/2024 (doenças glomerulares) lidos. As duas questões de pancreatite pendentes (`q-usp2022-064`, `q-usp2024-044`) já tinham nota de 18/11/2026 conferida com o ACG 2024; `q-usp2022-047` ganhou nota com o capítulo 7 do KDIGO. Gabaritos mantidos.
