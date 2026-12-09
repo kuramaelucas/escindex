@@ -15,9 +15,13 @@
    e-mail do pedido bate com um convite dele (conviteDoEmail) — na nuvem, a
    aprovação grava o papel junto do status; no cadastro só deste navegador, o
    papel só é aplicado se o convite existir aqui. Por isso um link adulterado
-   dá, no máximo, um pedido de aluno. */
+   dá, no máximo, um pedido de aluno.
+
+   Com a nuvem, os convites ficam na tabela `convites` (só a administração lê):
+   aprovar o pedido num aparelho diferente do que criou o convite também dá o
+   papel. Revogar marca `removido` (a revogação desce aos outros aparelhos). */
 const PAPEIS_DE_CONVITE = ["professor", "residente"];
-function convitesDaEquipe(){ return Array.isArray(db.convites) ? db.convites : []; }
+function convitesDaEquipe(){ return Array.isArray(db.convites) ? db.convites.filter(c => !c.removido) : []; }
 function normalizarEmailDeConvite(e){ return String(e || "").trim().toLowerCase(); }
 function conviteDoEmail(email){
   const e = normalizarEmailDeConvite(email);
@@ -45,14 +49,18 @@ function criarConvite(){
   const existente = conviteDoEmail(email);
   if(existente) existente.papel = papel;
   else db.convites.push({ id: uid("cv"), email, papel, criadoEm: hojeISO() });
-  saveState();
   const c = conviteDoEmail(email);
+  marcarConviteParaNuvem(c.id);
+  saveState();
   copiarTexto(linkDoConvite(c), "Convite criado e link copiado: mande para " + email + ". Quando a pessoa pedir cadastro, o pedido aparece em Pedidos de acesso e, ao aprovar, ela entra como " + papel + ".");
   render();
 }
 function revogarConvite(id){
   if(!podeAdmin("usuarios")) return;
-  db.convites = convitesDaEquipe().filter(c => c.id !== id);
+  const c = (db.convites || []).find(x => x.id === id); if(!c) return;
+  // já na nuvem: marca removido para a revogação descer; só local, sai de vez
+  if(c.naNuvem){ c.removido = true; marcarConviteParaNuvem(id); }
+  else db.convites = db.convites.filter(x => x.id !== id);
   saveState(); toast("Convite revogado."); render();
 }
 function copiarLinkDoConvite(id){
@@ -61,6 +69,7 @@ function copiarLinkDoConvite(id){
 }
 function renderCardConvites(){
   if(!podeAdmin("usuarios")) return "";
+  subirConvitesSoLocais();
   const lista = convitesDaEquipe();
   return `<details class="secao-expansivel" ${secaoRecolhivelAberta("convites-equipe", false) ? "open" : ""} ontoggle="lembrarSecaoRecolhivel('convites-equipe', this.open)">
     <summary><span class="card-title sem-m">Convidar professor ou residente</span><span class="text-xs muted">${lista.length ? lista.length + " " + flexionar(lista.length, "convite(s)") : "cadastro só por convite"}</span></summary>
@@ -78,4 +87,44 @@ function renderCardConvites(){
       </tbody></table></div>` : ""}
     </div>
   </details>`;
+}
+
+/* NUVEM (tabela convites, esquema.sql): sobe ao criar/revogar e desce na
+   sincronização. Convite criado antes da tabela existir (ficou só aqui) sobe
+   na primeira vez que a lista é desenhada com a nuvem ligada. */
+NUVEM_GLOBAIS.convites = {
+  chave: l => l.id,
+  podeGravar: () => podeAdmin("usuarios"),
+  aplicar: l => {
+    if(!Array.isArray(db.convites)) db.convites = [];
+    const reg = { id: l.id, email: normalizarEmailDeConvite(l.email), papel: l.papel, criadoEm: l.criado_em || (l.atualizado_em || "").slice(0, 10), removido: !!l.removido, naNuvem: true };
+    const i = db.convites.findIndex(x => x.id === l.id);
+    if(i >= 0) db.convites[i] = Object.assign(db.convites[i], reg); else db.convites.push(reg);
+  },
+  linha: id => {
+    const c = (db.convites || []).find(x => x.id === id);
+    return c ? { id: c.id, email: c.email, papel: c.papel, criado_em: c.criadoEm || null, removido: !!c.removido } : null;
+  },
+};
+function marcarConviteParaNuvem(id){
+  if(!nuvemConectado()) return;
+  nuvemMarcarGlobalPendente("convites", id);
+  nuvemAgendarSync();
+}
+function subirConvitesSoLocais(){
+  if(!nuvemConectado() || !podeAdmin("usuarios")) return;
+  (db.convites || []).filter(c => !c.naNuvem).forEach(c => nuvemMarcarGlobalPendente("convites", c.id));
+}
+/* Na aprovação, pergunta ao servidor: a cópia deste aparelho pode estar
+   atrasada (convite criado agora em outro aparelho). Sem resposta, vale a local. */
+async function conviteParaAprovar(email){
+  const e = normalizarEmailDeConvite(email);
+  if(!e) return null;
+  if(nuvemConectado()){
+    try{
+      const linhas = await nuvemChamar("/rest/v1/convites?email=eq." + encodeURIComponent(e) + "&removido=is.false&order=atualizado_em.desc&limit=1&select=*");
+      if(Array.isArray(linhas) && linhas[0]){ NUVEM_GLOBAIS.convites.aplicar(linhas[0]); return conviteDoEmail(e); }
+    }catch(err){ /* tabela ainda não criada ou rede: fica a cópia local */ }
+  }
+  return conviteDoEmail(e);
 }
