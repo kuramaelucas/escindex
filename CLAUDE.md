@@ -10,7 +10,8 @@ Pastas: `codigo/` `dados/` `resumos/` `docs/` `ferramentas/` `testes/` `nuvem/` 
 2. **Nunca** abra `dados/prova-*.js`, `dados/indice-*.js` nem `resumos/*/resumo.js` inteiros, e **nunca** rode `grep`/`Grep` sem filtro dentro de `dados/` (linhas de questão têm KB cada). Use `npm run dados …`.
 3. Em `codigo/`: `npm run mapa -- <palavra>` → Read com `offset/limit` do trecho. Nada de Read de arquivo inteiro.
 4. Detalhe só sob demanda: linha da zona em `docs/ROTEADOR.md` (`grep '^| \*\*B3' docs/ROTEADOR.md`), comando em `docs/ROTEADOR.md`, regras do código em `docs/GUIA-DO-CODIGO.md` (só a seção: `grep -n '^## '`).
-5. Saída de comando grande: use `--resumo`, filtro ou `| head`.
+5. Saída de comando grande: filtro ou `| head`. `npm run conferir` já sai resumido (`--tudo` para a lista).
+6. `.claude/settings.json` bloqueia o Read desses arquivos e o gancho `.claude/ganchos/proteger-leitura.mjs` recusa `cat`/`grep` sem limite neles. Histórico de projeto (andamento, feito) fica em `docs/registros/`: só por `grep`.
 
 ## Zonas (o detalhe de cada uma está em `docs/ROTEADOR.md`)
 

@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./dados/prova-*.js)",
+      "Read(./dados/indice-*.js)",
+      "Read(./dados/banco-*.js)",
+      "Read(./dados/reposicoes-*.js)",
+      "Read(./dados/flashcards-*.js)",
+      "Read(./resumos/*/resumo.js)",
+      "Read(./docs/HISTORICO.md)",
+      "Read(./docs/auditoria-simulado-epm-2.md)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/ganchos/proteger-leitura.mjs"
+          }
+        ]
+      }
+    ]
+  }
+}
