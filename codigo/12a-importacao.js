@@ -19,6 +19,8 @@ function contextoImportacao(){
 }
 function mudarDestinoImportacao(valor){
   contextoImportacao().destino = valor;
+  // a escolha em caixas (grupo × faculdade) esconde o select, mas a pré-visualização lê dele: sem isto, "Só o grupo" ia para a faculdade
+  const sel = document.getElementById("impDestino"); if(sel && sel.value !== valor) sel.value = valor;
   if(state.filtroRota.previewImportacao){ state.filtroRota.destinoImportacao = valor; redesenharPreviewImportacao(); }   // o aviso de destino acompanha a escolha
 }
 function mudarModoImportacao(modo){ contextoImportacao().modo = modo; sincronizarCabecalhoImportacao(); render(); }
@@ -198,6 +200,8 @@ function aplicarAssuntoEscolhidoNaImportacao(resultado){
   resultado.forEach(r=>{
     if(!r.valido) return;
     r.areaId = ctx.areaId; r.especialidadeId = ctx.especialidadeId; r.assuntoId = ctx.assuntoId || "";
+    // parou na especialidade: o assunto criado na hora é "Assunto geral", não o nome que a IA sugeriu
+    if(!ctx.assuntoId) r.campos.ASSUNTO = "Assunto geral";
   });
 }
 function htmlPerguntaDeAssuntoImportacao(ctx){

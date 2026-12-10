@@ -36,18 +36,20 @@ function htmlAbaDaFaculdade(u){
   const lotes = provasDaFaculdade(u);
   if(!lotes.length) return `<div class="empty-state">Ainda não há provas enviadas para toda a ${escapeHtml(nome)}. Em <button class="link-btn" onclick="navigate('importar-questoes')">Enviar Questões</button>, escolha "Toda a faculdade" e a prova aparece aqui para os seus colegas. Elas não entram no estudo automático da plataforma.</div>`;
   return `<p class="text-sm muted mb-2">Provas enviadas por colegas de ${escapeHtml(nome)}. Ficam só aqui: não entram nas trilhas, revisões nem sessões automáticas.</p>
-    <div class="grid grid-3">${lotes.map((l, i) => `<div class="card">
+    <div class="grid grid-3">${lotes.map(l => `<div class="card">
       <div class="card-title">${escapeHtml(l.banca || "Prova")}${l.ano ? " " + escapeHtml(String(l.ano)) : ""}</div>
       <div class="text-sm">${l.ids.length} ${plural(l.ids.length, "questão", "questões")}</div>
       <div class="text-xs muted mt-1">Enviada por ${escapeHtml(nomeDeQuemEnviou(l))}${mesAnoDoEnvio(l.em) ? " em " + escapeHtml(mesAnoDoEnvio(l.em)) : ""}</div>
       <div class="flex gap-1 mt-2 quebra">
-        <button class="btn btn-primary btn-sm" onclick="fazerProvaDaFaculdade(${i}, true)">${iconeSvg("clock")} Fazer como simulado</button>
-        <button class="btn btn-secondary btn-sm" onclick="fazerProvaDaFaculdade(${i}, false)">${iconeSvg("play")} Praticar</button>
+        <button class="btn btn-primary btn-sm" onclick="fazerProvaDaFaculdade(${argJs(l.chave)}, true)">${iconeSvg("clock")} Fazer como simulado</button>
+        <button class="btn btn-secondary btn-sm" onclick="fazerProvaDaFaculdade(${argJs(l.chave)}, false)">${iconeSvg("play")} Praticar</button>
       </div></div>`).join("")}</div>`;
 }
-function fazerProvaDaFaculdade(i, comoSimulado){
+/* Pela chave do lote, não pela posição: a nuvem pode trazer uma prova nova
+   entre o desenho e o clique, e a posição passaria a abrir outra prova. */
+function fazerProvaDaFaculdade(chave, comoSimulado){
   const u = usuarioAtual();
-  const l = provasDaFaculdade(u)[i]; if(!l) return;
+  const l = provasDaFaculdade(u).find(x => x.chave === chave); if(!l){ toast("Esta prova não está mais disponível.", "err"); return; }
   const ordem = id => (getQuestao(id) || {}).numeroNaProva || 9999;
   const ids = [...l.ids].sort((a, b) => ordem(a) - ordem(b));
   const rotulo = "Prova " + (l.banca || "") + (l.ano ? " " + l.ano : "") + " — " + faculdadeDoUsuario(u);

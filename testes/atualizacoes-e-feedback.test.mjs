@@ -29,7 +29,7 @@ const ADMIN = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
 const b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url");
 const token = id => b64({ alg: "HS256" }) + "." + b64({ sub: id, exp: 9999999999 }) + ".assinatura";
 const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
-const CHAVES = { feedbacks: "id", correcoes_questoes: "questao_id", sinalizacoes_questoes: "id" };
+const CHAVES = { feedbacks: "id", correcoes_questoes: "questao_id", sinalizacoes_questoes: "id", convites: "id" };
 
 function nuvemQueGuarda(){
   const banco = { tabelas: {}, arquivos: [], pedidos: [], relogio: Date.parse("2026-09-28T12:00:00Z") };
@@ -65,7 +65,10 @@ async function abrir(banco, { id, papel, nome, senha = "certa1", nivel = null })
       }
       const desde = (busca.get("atualizado_em") || "gt.1970").slice(3);
       // o RLS de mentira do feedback: quem escreveu vê o seu; o administrador, todos
-      const visiveis = [...banco.tabela(tabela).values()].filter(l => (tabela !== "feedbacks" && tabela !== "sinalizacoes_questoes") || papel === "admin" || papel === "professor" || l.usuario_id === id);
+      const visiveis = [...banco.tabela(tabela).values()].filter(l => (tabela !== "feedbacks" && tabela !== "sinalizacoes_questoes") || papel === "admin" || papel === "professor" || l.usuario_id === id)
+        .filter(l => tabela !== "convites" || papel === "admin")   // convites: só a administração (e-mails)
+        .filter(l => !busca.get("email") || l.email === busca.get("email").slice(3))
+        .filter(l => busca.get("removido") !== "is.false" || !l.removido);
       return json(visiveis.filter(l => l.atualizado_em > desde).sort((a, b) => a.atualizado_em.localeCompare(b.atualizado_em)));
     }
     if(url.pathname === "/rest/v1/perfis" && req.method() === "GET") return json([perfil]);
@@ -341,4 +344,42 @@ test("sinalização de aluno aparece para o administrador: selo no menu, aviso q
   assert.deepEqual(guardada, { noEstoque: true, aplicada: 1, sobrou: 0 });
   assert.deepEqual([...aluna.erros, ...admin.erros], []);
   await aluna.contexto.close(); await admin.contexto.close();
+});
+
+test("convite da equipe vai para a nuvem: aprovar em outro aparelho dá o papel, aluno não vê e revogar desce", async () => {
+  const banco = nuvemQueGuarda();
+  const MASTER = "abababab-0000-0000-0000-000000000001";
+  const pc = await abrir(banco, { id: MASTER, papel: "admin", nome: "Mia Master", nivel: "master" });
+  const celular = await abrir(banco, { id: MASTER, papel: "admin", nome: "Mia Master", nivel: "master" });
+  const aluna = await abrir(banco, { id: ALUNA, papel: "aluno", nome: "Ana Aluna" });
+  try{
+    await pc.pagina.evaluate(() => {
+      document.body.insertAdjacentHTML("beforeend", renderCardConvites());
+      document.getElementById("conviteEmail").value = "Prof.Nova@X.com";
+      document.getElementById("convitePapel").value = "residente";
+      criarConvite();
+    });
+    await sincronizar(pc.pagina);
+    const linha = [...banco.tabela("convites").values()][0];
+    assert.equal(linha && linha.email, "prof.nova@x.com");
+    assert.equal(linha.papel, "residente");
+    // o celular não sincronizou ainda: a aprovação pergunta ao servidor
+    const corpo = await celular.pagina.evaluate(async () => {
+      nuvemCadastrosPendentes = [{ id: "pedido-1", nome: "Prof Nova", email: "prof.nova@x.com", status: "pendente" }];
+      const orig = window.fetch; let enviado = null;
+      window.fetch = async (u, o) => { if(/\/rest\/v1\/perfis\?id=eq\.pedido-1/.test(String(u)) && o && o.method === "PATCH") enviado = JSON.parse(o.body); return orig(u, o); };
+      await nuvemDecidirCadastro("pedido-1", "aprovado");
+      window.fetch = orig;
+      return enviado;
+    });
+    assert.deepEqual(corpo, { status: "aprovado", papel: "residente" });
+    await sincronizar(aluna.pagina);
+    assert.equal(await aluna.pagina.evaluate(() => convitesDaEquipe().length), 0, "aluno não recebe os convites");
+    // revogar no PC desce para o celular
+    await pc.pagina.evaluate(() => revogarConvite(convitesDaEquipe()[0].id));
+    await sincronizar(pc.pagina);
+    await sincronizar(celular.pagina);
+    assert.equal(await celular.pagina.evaluate(() => conviteDoEmail("prof.nova@x.com")), null, "convite revogado não vale mais no outro aparelho");
+    for(const t of [pc, celular, aluna]) assert.deepEqual(t.erros, []);
+  } finally { for(const t of [pc, celular, aluna]) await t.contexto.close(); }
 });

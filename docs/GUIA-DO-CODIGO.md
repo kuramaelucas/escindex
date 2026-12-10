@@ -72,7 +72,7 @@
 | `11d-painel-da-turma.js` | 24-C | Painel da Turma |
 | `11e-avisos.js` | 24-D | Enviar Avisos (painel do administrador) e o card de avisos no Início |
 | `11f-comparacao-leitura.js` | 24-E | Painel da Turma: "leu o resumo antes × pulou" (fase 5): barra que abre com recorte (turma, ano, faculdade) e período, gráfico por recorte; só somas, grupo < 5 alunos não aparece (`CONFIG.comparacaoLeitura`); nuvem `comparacao_leitura(p_conjuntos, p_desde)`, sem nuvem `comparacaoLeituraLocal`; teste `testes/comparacao-leitura.test.mjs` |
-| `11g-convites-da-equipe.js` | 24-F | convite de professor/residente pelo máster (`db.convites`, e-mail + papel + link `?convite=`): o cadastro aberto é sempre de aluno; o papel só vale na aprovação do pedido com e-mail convidado (`conviteDoEmail`, `renderCardConvites`) |
+| `11g-convites-da-equipe.js` | 24-F | convite de professor/residente pelo máster (`db.convites`, e-mail + papel + link `?convite=`): o cadastro aberto é sempre de aluno; o papel só vale na aprovação do pedido com e-mail convidado (`conviteDoEmail`, `conviteParaAprovar` pergunta ao servidor, `renderCardConvites`); nuvem: tabela `convites` (`NUVEM_GLOBAIS.convites`, só administração) |
 | `12a-importacao.js` | 26 | Importar/Enviar questões |
 | `12b-central-de-provas.js` | 26-B | Central de Provas |
 | `12c-questoes-para-atualizar.js` | 26-D | Questões para Atualizar (correções, arquivo de atualizações) |

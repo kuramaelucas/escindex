@@ -298,7 +298,7 @@ async function nuvemDecidirCadastro(idPerfil, status){
   try{
     const perfil = (nuvemCadastrosPendentes || []).find(p => p.id === idPerfil);
     // convite do máster (11g): aprovar o pedido de quem foi convidado já dá o papel
-    const convite = status === "aprovado" && perfil ? conviteDoEmail(perfil.email) : null;
+    const convite = status === "aprovado" && perfil ? await conviteParaAprovar(perfil.email) : null;   // pergunta ao servidor: o convite pode ter sido criado em outro aparelho
     await nuvemChamar("/rest/v1/perfis?id=eq." + encodeURIComponent(idPerfil), {
       method: "PATCH",
       headers: { "Prefer": "return=minimal" },
