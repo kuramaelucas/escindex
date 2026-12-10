@@ -260,13 +260,13 @@ export function conferir(){
 }
 
 /* Saída enxuta, para não gastar leitura:
-     npm run conferir                 tudo (como sempre)
-     npm run conferir -- --resumo     só os totais, quantas pendências e os erros
+     npm run conferir                 totais, quantas pendências e os erros (a lista inteira tinha ~19 KB)
+     npm run conferir -- --tudo       cada pendência e cada aviso
      npm run conferir -- usp-2027     só as linhas que citam "usp-2027" (id, prova ou ano) */
 if(process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])){
   const r = conferir();
   const filtro = process.argv.slice(2).filter(a => !a.startsWith("--")).map(a => a.replace(/^prova-/, "").toLowerCase());
-  const resumo = process.argv.includes("--resumo");
+  const resumo = process.argv.includes("--resumo") || (!filtro.length && !process.argv.includes("--tudo"));
   // "usp-2027" casa com o id (q-usp2027-005) e com a prova ("USP-SP (FMUSP) 2027"): todas as partes têm de aparecer
   const casa = txt => !filtro.length || filtro.some(f => f.split("-").every(parte => txt.toLowerCase().includes(parte)));
   if(process.argv.includes("--json")){ console.log(JSON.stringify(r, null, 2)); }
