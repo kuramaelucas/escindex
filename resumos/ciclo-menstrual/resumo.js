@@ -50,7 +50,19 @@ Veja também: **Climatério** (falência ovariana fisiológica), **Endometriose*
       fragmentos: [
         { id: "ame-primaria", titulo: "Amenorreia primária",
           questoes: ["q-adap26-047","q-iamspe2021-052","q-iamspe2025-042","q-unesp2023-034","q-tp20232-093","q-tp20212-095","q-unesp2024-030","q-iamspe2023-053"],
-          prosa: `[[Sem mamas e com FSH alto, a gônada não funciona: disgenesia gonadal, e o cariótipo é obrigatório (Turner; com Y, a gônada sai pelo risco de tumor).|q-tp20212-095]] [[Sem mamas e com FSH e LH baixos, o centro falha; com anosmia, é Kallmann (hipogonadismo hipogonadotrófico).|q-unesp2024-030]] [[A histeroscopia vê a cavidade, mas não o fundo externo: separar útero septado de bicorno pede ressonância ou ultrassom 3D.|q-iamspe2023-053]]`,
+          prosa: `[[Sem mamas e com FSH alto, a gônada não funciona: disgenesia gonadal, e o cariótipo é obrigatório (Turner; com Y, a gônada sai pelo risco de tumor).|q-tp20212-095]] [[Sem mamas e com FSH e LH baixos, o centro falha; com anosmia, é Kallmann (hipogonadismo hipogonadotrófico).|q-unesp2024-030]] [[A histeroscopia vê a cavidade, mas não o fundo externo: separar útero septado de bicorno pede ressonância ou ultrassom 3D.|q-iamspe2023-053]]
+
+| | Rokitansky | Insensibilidade completa aos androgênios | Turner | Kallmann |
+|---|---|---|---|---|
+| Cariótipo | 46,XX | 46,XY | 45,X (ou mosaico) | 46,XX |
+| Defeito | ductos paramesonéfricos não formam útero e vagina superior | o receptor de androgênio não funciona | gônada em fita (disgenesia) | falta GnRH (neurônios não migram) |
+| Mamas | presentes (ovário normal) | presentes (testosterona vira estrogênio) | ausentes | ausentes |
+| Útero | ausente | ausente | presente | presente |
+| Pelos | normais | escassos | escassos | escassos |
+| FSH / LH | normais | LH normal ou alto | **altos** | **baixos** |
+| Testosterona | feminina | **masculina** | baixa | baixa |
+| Pista | vagina curta em fundo cego | gônadas inguinais, hérnia | baixa estatura, pescoço alado | **anosmia** |
+| Conduta | dilatação ou neovagina | gonadectomia após a puberdade + estrogênio | estrogênio e progestagênio; GH | estrogênio e progestagênio; gonadotrofinas para gestar |`,
           texto: `**Amenorreia primária:** sem menstruar aos 15 anos (ou 13 sem nenhum caractere sexual). Classifica-se com duas perguntas: **tem mama?** (mostra se houve estrogênio) e **tem útero?** **Mama normal, sem útero:** o ovário funciona e o defeito é do trato. Com **ovários e pelos normais** e cariótipo 46,XX: **Rokitansky** (falha dos ductos **paramesonéfricos**). Com **testosterona masculina, gônadas inguinais** e pelos escassos (46,XY): **insensibilidade completa aos androgênios**. {q-iamspe2021-052,q-iamspe2025-042,q-unesp2023-034,q-tp20232-093,q-adap26-047}
 - **Sem mama (M1P1):** não houve estrogênio, e o FSH diz onde está a falha. **FSH muito alto** = a gônada não responde: **disgenesia gonadal**, e o **cariótipo** é obrigatório (Turner; com Y, a gônada sai pelo risco de tumor). **FSH e LH baixos** = o centro não manda o sinal: **hipogonadismo hipogonadotrófico**; com **anosmia**, Kallmann. {q-tp20212-095,q-unesp2024-030}
 - **Malformação uterina:** a histeroscopia vê só a cavidade, então **não diferencia** útero septado de bicorno; para ver o contorno externo é preciso ressonância ou ultrassom 3D. {q-iamspe2023-053}` },

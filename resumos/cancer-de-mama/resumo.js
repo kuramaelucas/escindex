@@ -8,6 +8,7 @@
   assunto: "ass-camama",
   criadoEm: "2026-11-19",
   fontes: [
+    { id: "ms-nt-626-2025", texto: "Ministério da Saúde — Nota Técnica nº 626/2025: rastreamento mamográfico no SUS de 50 a 74 anos, bienal; 40 a 49 anos sob demanda (set. 2025)", lidoEm: "2026-12-17" },
     { id: "inca-mama", texto: "INCA/Ministério da Saúde — Diretrizes para a Detecção Precoce do Câncer de Mama no Brasil (2015) e atualizações do rastreamento no SUS", lidoEm: null },
     { id: "febrasgo-mama", texto: "CBR/SBM/FEBRASGO — Recomendações para o rastreamento do câncer de mama (2023)", lidoEm: null },
     { id: "acr-birads", texto: "American College of Radiology — BI-RADS Atlas, 5ª edição", lidoEm: null },
@@ -37,16 +38,18 @@ Veja também: **Climatério** (terapia hormonal e risco), **Câncer de endométr
     },
     {
       id: "rastreio", titulo: "Rastreamento",
-      introducao: `[[O rastreamento quer reduzir a mortalidade achando o câncer antes de palpável; mas todo rastreio traz falso-positivos, biópsias e sobrediagnóstico, e o ganho depende da idade: entre 50 e 69 anos o benefício é maior que o dano.|q-iamspe2022-070,q-tp20261-006,q-amrigs2022-050]]
+      introducao: `[[O rastreamento quer reduzir a mortalidade achando o câncer antes de palpável; mas todo rastreio traz falso-positivos, biópsias e sobrediagnóstico, e o ganho depende da idade: a partir dos 50 anos o benefício é maior que o dano.|q-iamspe2022-070,q-tp20261-006,q-amrigs2022-050]]
 
-[[O Ministério da Saúde rastreia a mulher de risco habitual com mamografia a cada 2 anos dos 50 aos 69 anos; entre 40 e 49 a mamografia é decisão compartilhada, garantida pelo SUS quando indicada. A FEBRASGO, a SBM e o CBR recomendam mamografia anual dos 40 aos 74 anos.|q-sirio2026-068,q-sirio2021-096,q-iamspe2025-046,q-iamspe2026-046,q-usprp2021-010,q-scmsp2021-062,q-iamspe2022-055,q-famema2023-049]] São duas recomendações válidas, e a prova diz de qual fala.`,
+[[O Ministério da Saúde rastreia a mulher de risco habitual com mamografia a cada 2 anos dos **50 aos 74 anos** (Nota Técnica 626/2025; até setembro de 2025 eram 50 a 69); entre 40 e 49 a mamografia é **garantida a pedido**, em decisão compartilhada, sem convocação ativa; depois dos 74, decide-se pelas doenças associadas e pela expectativa de vida. A FEBRASGO, a SBM e o CBR recomendam mamografia anual dos 40 aos 74 anos.|q-sirio2026-068,q-sirio2021-096,q-iamspe2025-046,q-iamspe2026-046,q-usprp2021-010,q-scmsp2021-062,q-iamspe2022-055,q-famema2023-049]] São duas recomendações válidas, e a prova diz de qual fala.`,
       fragmentos: [
         { id: "ras-quem", titulo: "Quem e quando rastrear", conferir: true, diretrizes: ["inca-mama","febrasgo-mama"],
           questoes: ["q-scmsp2021-062","q-iamspe2022-055","q-famema2023-049","q-iamspe2025-046","q-iamspe2026-046","q-sirio2026-068","q-sirio2021-096","q-usprp2021-010","q-amrigs2022-050","q-iamspe2022-070","q-tp20261-006","q-usp2026-085","q-uspsp2-118","q-sessp2026-093","q-scmsp2026-086","q-unicampdis2024-100","q-unicampdis2022-044"],
           casos: ["q-unicampdis2024-100"],
-          prosa: `[[Ultrassom não é método de rastreio na mulher assintomática.|q-uspsp2-118]] [[Homem trans que não fez mastectomia segue o rastreio da mulher.|q-sessp2026-093]] [[Depois de tratar um câncer, a mamografia passa a ser anual.|q-unicampdis2022-044]]`,
+          prosa: `[[Ultrassom não é método de rastreio na mulher assintomática.|q-uspsp2-118]] [[Homem trans que não fez mastectomia segue o rastreio da mulher.|q-sessp2026-093]] [[Depois de tratar um câncer, a mamografia passa a ser anual.|q-unicampdis2022-044]]
+
+[[**Provas anteriores a setembro de 2025** usam a faixa antiga do MS, **50 a 69 anos**: a resposta segue a data da prova, e a regra atual é 50 a 74.|q-sirio2021-096,q-usprp2021-010,q-scmsp2021-062]]`,
           texto: `- **Por que rastrear e o custo disso:** a meta é **reduzir a mortalidade**, encontrando o câncer antes de dar sintoma. Mas **nenhuma intervenção tem risco zero**: falso-positivo, biópsias e sobrediagnóstico pesam mais onde o câncer é raro (mulheres jovens). {q-tp20261-006,q-iamspe2022-070}
-- **As diretrizes divergem na faixa de 40 a 49 anos:** o **MS** recomenda **50 a 69 anos, a cada 2 anos**; dos 40 aos 49, **decisão compartilhada** (uma prova de 2021 respondeu "não indicado" pelo SUS). **FEBRASGO/SBM** recomendam **anual a partir dos 40**. {q-sirio2026-068,q-sirio2021-096,q-iamspe2025-046,q-iamspe2026-046,q-amrigs2022-050,q-usprp2021-010,q-scmsp2021-062,q-iamspe2022-055,q-famema2023-049}
+- **As diretrizes divergem na faixa de 40 a 49 anos:** o **MS** recomenda **50 a 74 anos, a cada 2 anos** (desde setembro de 2025; antes, 50 a 69); dos 40 aos 49, **mamografia a pedido**, em decisão compartilhada (uma prova de 2021 respondeu "não indicado" pelo SUS). **FEBRASGO/SBM** recomendam **anual a partir dos 40**. {q-sirio2026-068,q-sirio2021-096,q-iamspe2025-046,q-iamspe2026-046,q-amrigs2022-050,q-usprp2021-010,q-scmsp2021-062,q-iamspe2022-055,q-famema2023-049}
 - **Cada resultado segue a rotina:** BI-RADS 1 ou mamografia normal = **manter o intervalo** (pelo MS, 2 anos). Aos 67 anos com exames de colo normais, rastreia-se **só a mama**. Depois de um câncer tratado, a mamografia passa a ser **anual**. {q-scmsp2026-086,q-unicampdis2024-100,q-usp2026-085,q-unicampdis2022-044}
 - **Quem entra e o que não serve:** o homem trans sem mastectomia segue o rastreio da mulher (aos 51 anos: **mamografia**). O **ultrassom não é rastreio** da mulher assintomática (aos 38 anos: sem ultrassom). {q-sessp2026-093,q-uspsp2-118}` },
         { id: "ras-metodos", titulo: "Mamografia, ultrassom e ressonância",
@@ -91,6 +94,12 @@ Veja também: **Climatério** (terapia hormonal e risco), **Câncer de endométr
         { id: "tra-patologia", titulo: "In situ, invasão, subtipos e prognóstico",
           questoes: ["q-iamspe2021-054","q-tp20232-100","q-tp20261-078","q-tp20241-100","q-unesp2025-033","q-sessp2022-068","q-uspsp5-035"],
           casos: ["q-tp20232-100"],
+          prosa: `| Subtipo | Receptores hormonais | HER2 | Ki-67 | Prognóstico | Tratamento sistêmico |
+|---|---|---|---|---|---|
+| Luminal A | positivos, altos | negativo | baixo | o melhor | hormonioterapia |
+| Luminal B | positivos | negativo ou positivo | alto | intermediário | hormonioterapia + quimioterapia (+ anti-HER2 se HER2+) |
+| HER2 superexpresso | negativos | positivo | alto | agressivo, melhora com o alvo | quimioterapia + trastuzumabe |
+| Triplo negativo | negativos | negativo | alto | o pior (ligado ao BRCA1) | só quimioterapia |`,
           texto: `- **O que separa in situ de invasor é a membrana basal:** malignidade invasiva é a **ruptura da membrana basal** (na biópsia, **mitoses frequentes** e atipia). O **CDIS** ainda não rompeu, e o de **grau 3** é o de maior chance de evoluir para invasivo. {q-tp20232-100,q-tp20261-078,q-tp20241-100,q-iamspe2021-054}
 - **Subtipos moleculares, do melhor para o pior prognóstico:** **luminal A** (receptores hormonais altos, **Ki-67 baixo**: cresce devagar e responde a hormônio); luminal B (receptores positivos com Ki-67 alto ou HER2+); **HER2** superexpresso (agressivo, mas tem alvo); **triplo negativo** (sem receptores nem HER2: **pior prognóstico** e só quimioterapia). Ki-67 elevado indica **alto risco de recidiva**. {q-unesp2025-033,q-sessp2022-068,q-uspsp5-035}` },
         { id: "tra-conduta", titulo: "Cirurgia, axila e terapia sistêmica", conferir: true, diretrizes: ["nccn"],

@@ -48,3 +48,10 @@ O arquivo traz sinalizações, dúvidas e feedbacks não lidos; cada relato tem
 | 2026-12-01 | variedade de posição: desenho, conceito e referências das posições, em vez de pontos-chave soltos | resumo:trabalho-de-parto | feito: figura `variedades.svg` (relógio da pelve, pontos de referência, rotação) e pontos-chave reagrupados em conceito |
 | 2026-12-01 | partograma com fundo de partograma, não só gráfico | resumo:trabalho-de-parto | feito: `partograma.svg` refeito como folha quadriculada com os dois eixos e linhas de registro |
 | 2026-12-01 | sinalização "falta o II e soa estranha" | q-amrigs2020-087-ia | enunciado refeito com I, II e III em linhas e texto claro; marcada |
+| 2026-12-17 | rastreio de mama do MS vai até 74 anos | resumo:cancer-de-mama | corrigido para 50–74 bienal (NT 626/2025), 40–49 a pedido; nota de provas antigas (50–69); marcada |
+| 2026-12-17 | tabela de receptores × subtipos | resumo:cancer-de-mama | tabela em tra-patologia; marcada |
+| 2026-12-17 | tabela Rokitansky, insensibilidade, Turner, Kallmann | resumo:ciclo-menstrual | tabela em ame-primaria; marcada |
+| 2026-12-17 | faltou O-RADS e classificação histológica | resumo:cancer-de-ovario | O-RADS US 2022 em mas-suspeita; tabela das linhagens em mas-benignos; marcada |
+| 2026-12-17 | faltou retido e infectado | resumo:abortamento | retido explicado em for-inviavel; infectado já tinha capítulo; marcada |
+| 2026-12-17 | imagem da inserção do DIU mal dimensionada | q-usp2022-082 | figura remontada em grade 2×2 (1200×598); marcada |
+| 2026-12-17 | imagem errada na questão de enxaqueca da USP | resumo:contracepcao | não é erro: a figura é da q-usp2026-018 (trombofilias), no mesmo capítulo de risco vascular; marcada |

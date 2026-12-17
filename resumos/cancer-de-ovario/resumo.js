@@ -10,6 +10,7 @@
   assunto: "ass-caovario",
   criadoEm: "2026-11-24",
   fontes: [
+    { id: "o-rads-us-2022", texto: "Strachowski LM et al. O-RADS US v2022: An Update from the American College of Radiology Ovarian-Adnexal Reporting and Data System US Committee. Radiology 2023;308(3):e230685", lidoEm: "2026-12-17" },
     { id: "esmo-esgo-ovario", texto: "ESMO–ESGO — Consensus conference recommendations on ovarian cancer (2019/2024); FIGO 2014 (estadiamento)", lidoEm: null },
     { id: "iota", texto: "IOTA — Simple Rules e modelo ADNEX; O-RADS US (ACR, 2020)", lidoEm: null },
     { id: "nccn", texto: "NCCN — Ovarian Cancer (versões 2026)", lidoEm: null },
@@ -46,12 +47,23 @@ Veja também: **Câncer de mama**, **Câncer de endométrio**, **Endometriose** 
           figuras: [{ arquivo: "figuras/massa-anexial.svg", legenda: "Esquema autoral: sinais ultrassonográficos de benignidade e de malignidade da massa anexial." }],
           casos: ["q-usprp2021-066"],
           questoes: ["q-usprp2021-066","q-einstein2024-049","q-amrigs2023-040"],
-          prosa: `[[Tranquilizam: cisto **unilocular de parede fina**, conteúdo homogêneo sem vegetação, **sombra acústica** (teratoma), **sem fluxo**, na menacme com CA-125 normal. Preocupam: **componente sólido irregular**, **septo grosso e vegetações**, **fluxo intenso**, lesão **bilateral**, **ascite e implantes**, pós-menopausa e CA-125 alto.|q-usprp2021-066,q-einstein2024-049]] [[Massa suspeita **não se punciona** (espalharia células no peritônio): vai **inteira para a cirurgia**, retirada em bolsa, com **congelação**. Na jovem, a cirurgia é conservadora (ooforectomia, não histerectomia).|q-einstein2024-049,q-usprp2021-066]] [[O diferencial inclui corpo lúteo hemorrágico, endometrioma, gravidez ectópica (que nem sempre se opera: há tratamento com metotrexato) e metástases.|q-amrigs2023-040]]`,
+          prosa: `[[Tranquilizam: cisto **unilocular de parede fina**, conteúdo homogêneo sem vegetação, **sombra acústica** (teratoma), **sem fluxo**, na menacme com CA-125 normal. Preocupam: **componente sólido irregular**, **septo grosso e vegetações**, **fluxo intenso**, lesão **bilateral**, **ascite e implantes**, pós-menopausa e CA-125 alto.|q-usprp2021-066,q-einstein2024-049]] [[Massa suspeita **não se punciona** (espalharia células no peritônio): vai **inteira para a cirurgia**, retirada em bolsa, com **congelação**. Na jovem, a cirurgia é conservadora (ooforectomia, não histerectomia).|q-einstein2024-049,q-usprp2021-066]] [[O diferencial inclui corpo lúteo hemorrágico, endometrioma, gravidez ectópica (que nem sempre se opera: há tratamento com metotrexato) e metástases.|q-amrigs2023-040]]
+
+O **O-RADS US** (ACR, 2022) põe esses achados numa escala de risco de malignidade: **1** ovário normal (folículo, corpo lúteo); **2** quase certamente benigno (< 1%: cisto simples, cisto hemorrágico, dermoide e endometrioma típicos); **3** baixo risco (1 a < 10%); **4** risco intermediário (10 a < 50%: componente sólido, septos irregulares); **5** alto risco (≥ 50%: sólido irregular, ascite, implantes). As categorias 1–2 seguem por rotina ou ultrassom de controle; a 3 fica com o ginecologista; a 4 pede ressonância ou ginecologista oncológico; a 5 vai ao **ginecologista oncológico**.`,
           texto: `- **Massa suspeita vai inteira para cirurgia com congelação:** **não se punciona**, porque a punção rompe a cápsula e espalha um eventual câncer (muda o estádio para IC). {q-einstein2024-049,q-usprp2021-066}
 - **Ectópica nem sempre é cirúrgica:** estável, íntegra e com hCG baixo, pode ir para metotrexato ou expectante. {q-amrigs2023-040}` },
         { id: "mas-benignos", titulo: "Cistoadenomas, teratoma e pseudomixoma", conferir: true,
           questoes: ["q-unesp2026-040","q-famerp2022-036","q-sirio2022-067","q-tp20241-040","q-unesp2024-031"],
-          prosa: `[[O **cistoadenoma seroso** costuma ser **unilocular, de septos finos**; o **mucinoso** é multiloculado, cresce muito e quase sempre é **unilateral**.|q-unesp2026-040]] [[A ruptura do tumor **mucinoso** espalha mucina que continua sendo produzida no peritônio: **pseudomixoma peritoneal**, com distensão e dor meses depois.|q-famerp2022-036,q-sirio2022-067]] Hoje se sabe que a origem quase sempre é uma **neoplasia mucinosa do apêndice** (o tumor ovariano costuma ser metástase): investiga-se e retira-se o apêndice. [[O **teratoma maduro** (cisto dermoide) é o tumor germinativo benigno mais comum: cisto com gordura, cabelo e calcificação (sombra acústica) na jovem.|q-tp20241-040,q-unesp2024-031]]`,
+          prosa: `[[O **cistoadenoma seroso** costuma ser **unilocular, de septos finos**; o **mucinoso** é multiloculado, cresce muito e quase sempre é **unilateral**.|q-unesp2026-040]] [[A ruptura do tumor **mucinoso** espalha mucina que continua sendo produzida no peritônio: **pseudomixoma peritoneal**, com distensão e dor meses depois.|q-famerp2022-036,q-sirio2022-067]] Hoje se sabe que a origem quase sempre é uma **neoplasia mucinosa do apêndice** (o tumor ovariano costuma ser metástase): investiga-se e retira-se o apêndice. [[O **teratoma maduro** (cisto dermoide) é o tumor germinativo benigno mais comum: cisto com gordura, cabelo e calcificação (sombra acústica) na jovem.|q-tp20241-040,q-unesp2024-031]]
+
+O tumor de ovário nasce de uma de três linhagens, e cada uma tem sua idade e seu marcador:
+
+| Linhagem | Proporção | Quem | Tipos | Marcador ou pista |
+|---|---|---|---|---|
+| **Epitelial** (superfície/tuba) | ~90% dos malignos | após os 50 | seroso (o mais comum; alto grau é o agressivo), mucinoso, endometrioide e de células claras (ligados à endometriose), Brenner; benignos (cistoadenoma), borderline ou carcinoma | CA-125 |
+| **Germinativa** (oócito) | ~20% de todos os tumores, quase todos benignos | criança, adolescente, jovem | teratoma maduro (benigno), disgerminoma, seio endodérmico, teratoma imaturo, coriocarcinoma | AFP, hCG, LDH |
+| **Cordão sexual-estroma** (células que fazem hormônio) | ~5–8% | qualquer idade | granulosa (estrogênio: sangramento, hiperplasia), Sertoli-Leydig (androgênio: virilização), fibroma/tecoma (fibroma com ascite e derrame pleural = Meigs) | inibina; o próprio hormônio |
+| **Metastático** | — | — | Krukenberg (estômago, células em anel de sinete) | primário digestivo |`,
           texto: `- **Mucinoso roto:** a mucina continua sendo produzida no peritônio: **pseudomixoma peritoneal**. {q-famerp2022-036,q-sirio2022-067}
 - **Benigno germinativo mais comum:** **teratoma maduro** (cisto dermoide), da mulher jovem, com gordura e calcificação (sombra acústica). {q-tp20241-040,q-unesp2024-031}` },
       ],
