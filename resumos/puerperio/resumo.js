@@ -24,10 +24,8 @@ Veja também: **Sangramentos na gestação** (dono da hemorragia pós-parto), **
       fragmentos: [
         { id: "fis-involucao", titulo: "Lóquios, útero e mama",
           questoes: ["q-sessp2023-060","q-amrigs2025-052","q-sirio2022-069","q-famema2021-041"],
-          texto: `- Lóquio **alba** por volta do 10º dia, com leucócitos. {q-sessp2023-060}
-- 10º dia com útero não palpável e lóquios normais: **tranquilizar**. {q-amrigs2025-052}
-- Leite inibido na gestação: **progesterona e lactogênio** bloqueiam a prolactina. {q-sirio2022-069}
-- Rede de Haller: **vascularização venosa** da mama na gestação. {q-famema2021-041}` },
+          texto: `- **O útero volta ao tamanho em semanas, e os lóquios contam a cicatrização:** logo após o parto o fundo fica perto do umbigo e desce ~1 cm por dia, até **não ser mais palpável** por volta da 2ª semana (10º dia com útero não palpável e lóquios normais: **tranquilizar**). Os lóquios passam de **rubros** (sangue, primeiros dias) a **serosos** e a **alba** (esbranquiçado, com leucócitos) por volta do **10º dia**. {q-amrigs2025-052,q-sessp2023-060}
+- **Por que o leite só desce depois do parto:** na gestação, a prolactina já está alta, mas a **progesterona e o lactogênio placentário bloqueiam** sua ação na mama. Com a saída da placenta, esses hormônios caem e a lactação começa; a ocitocina faz a ejeção na sucção. A mama gestante ganha uma rede venosa visível, a **rede de Haller**. {q-sirio2022-069,q-famema2021-041}` },
       ],
     },
     {
@@ -39,15 +37,9 @@ Veja também: **Sangramentos na gestação** (dono da hemorragia pós-parto), **
           questoes: ["q-usp2025-021","q-usprp2025-043","q-amrigs2024-052","q-amrigs2025-053","q-amrigs2021-045","q-iamspe2023-062","q-sessp2024-074","q-tp20202-096","q-tp20251-084","q-tp20252-099","q-unesp2022-021","q-unesp2025-026","q-unesp2026-028","q-unicampdis2023-039","q-scmsp2025-073"],
           casos: ["q-usp2025-021"],
           prosa: `[[Febrícula isolada, com útero involuindo e exames normais, só pede observar a curva térmica.|q-unesp2025-026]] [[Endometrite com hipotensão é sepse: volume e antibiótico de amplo espectro.|q-tp20252-099]]`,
-          texto: `- Útero doloroso, amolecido, lóquios fétidos: **endometrite**. {q-tp20251-084,q-unicampdis2023-039,q-amrigs2024-052}
-- Tríade de **Bumm**: útero doloroso, amolecido, hipoinvoluído. {q-iamspe2023-062}
-- Pode ter **dor, útero abaixo do umbigo e lóquios fétidos**. {q-amrigs2021-045}
-- Etiologia **polimicrobiana**: **clindamicina e gentamicina**. {q-unesp2026-028,q-sessp2024-074,q-tp20202-096,q-unesp2022-021,q-usprp2025-043}
-- Amamentando: **clindamicina e gentamicina** EV. {q-scmsp2025-073}
-- Cobertura de **aeróbios e anaeróbios** EV. {q-amrigs2025-053}
-- 8º dia de cesárea com o exame da imagem: **antibiótico EV**. {q-usp2025-021}
-- Endometrite com sepse: **volume e amplo espectro**. {q-tp20252-099}
-- 37,9 °C com útero normal: **curva térmica**. {q-unesp2025-026}` },
+          texto: `- **Febre no puerpério: primeiro, separar o que é infecção.** Febrícula isolada (37,9 °C) com útero involuindo e exames normais = **observar a curva térmica**. A fonte mais comum de infecção é o útero; as outras são mama, ferida, urina e trombose. {q-unesp2025-026}
+- **Endometrite:** a cesárea é o maior fator de risco. **Tríade de Bumm**: útero **doloroso, amolecido e hipoinvoluído**, com **lóquios fétidos**; às vezes com útero já abaixo do umbigo. {q-tp20251-084,q-unicampdis2023-039,q-amrigs2024-052,q-iamspe2023-062,q-amrigs2021-045}
+- **Tratamento pela flora:** a infecção vem da flora vaginal e é **polimicrobiana** (aeróbios e anaeróbios). Por isso o esquema é **clindamicina + gentamicina EV**, que pode ser usado amamentando (inclusive no 8º dia de cesárea com o exame da imagem). Com hipotensão é **sepse**: volume e antibiótico de amplo espectro. {q-unesp2026-028,q-sessp2024-074,q-tp20202-096,q-unesp2022-021,q-usprp2025-043,q-scmsp2025-073,q-amrigs2025-053,q-usp2025-021,q-tp20252-099}` },
       ],
     },
     {
@@ -58,16 +50,9 @@ Veja também: **Sangramentos na gestação** (dono da hemorragia pós-parto), **
           questoes: ["q-usprp2021-059","q-amrigs2025-054","q-sessp2023-059","q-sessp2024-075","q-unesp2026-030","q-unicamp2022-055","q-udisc20262-097","q-sirio2025-080","q-sirio2027-052","q-sirio2022-055","q-scmsp2022-056"],
           casos: ["q-usprp2021-059","q-scmsp2022-056"],
           prosa: `[[Mamilo brilhante, dolorido, com o bebê com placas na boca é candidíase: nistatina para os dois.|q-sirio2022-055]] [[A translactação leva leite por sonda junto ao mamilo enquanto o prematuro suga, e mantém a produção.|q-sirio2025-080]] [[Na mãe com HIV, a lactação se inibe com cabergolina; enfaixar não basta.|q-sessp2023-059]]`,
-          texto: `- Dor e fissura: corrigir **pega e posição**. {q-amrigs2025-054,q-unesp2026-030}
-- Hiperemia e lesões no mamilo: **analgésico e ordenha**. {q-usprp2021-059}
-- Começar pela **mama não afetada** e corrigir a pega. {q-sirio2027-052}
-- Mastite: a prova deu **esvaziar a mama, hidratar**, posicionar, analgésico; hoje (ABM 2022) se mantém a mamada em livre demanda, sem ordenha excessiva. {q-sessp2024-075}
-- Mastite sem abscesso: **antibiótico oral** e manter a amamentação. {q-unicamp2022-055}
-- Agente: ***Staphylococcus aureus***. {q-udisc20262-097}
-- Febre com coleção na mama: **abscesso**, drenagem. {q-scmsp2022-056}
-- Mamilo brilhante e friável **com placas na boca do bebê**: **nistatina** mãe e bebê; sem sinal no bebê, rever pega, trauma e vasoespasmo antes de tratar fungo. {q-sirio2022-055}
-- Prematuro com sucção fraca: **translactação**. {q-sirio2025-080}
-- HIV: **inibir a lactação** com fármaco. {q-sessp2023-059}` },
+          texto: `- **Quase todo problema da mama começa na pega:** dor, fissura e hiperemia do mamilo = corrigir **pega e posição**, com analgésico e ordenha se preciso, e começar pela **mama não afetada**. {q-amrigs2025-054,q-unesp2026-030,q-usprp2021-059,q-sirio2027-052}
+- **Do leite parado à infecção e ao abscesso:** o leite que não sai (ingurgitamento) inflama, e a fissura deixa entrar o ***Staphylococcus aureus***. A **mastite** se trata mantendo a mama esvaziada (a prova deu esvaziar e hidratar; hoje, ABM 2022, mamada em livre demanda sem ordenha excessiva), analgésico e, sem melhora ou com infecção, **antibiótico oral, mantendo a amamentação**. Febre com **coleção** = **abscesso**: drenagem. {q-sessp2024-075,q-unicamp2022-055,q-udisc20262-097,q-scmsp2022-056}
+- **Outras situações:** mamilo brilhante e friável **com placas na boca do bebê** = candidíase, **nistatina na mãe e no bebê** (sem sinal no bebê, rever pega, trauma e vasoespasmo antes). Prematuro com sucção fraca = **translactação** (sonda junto ao mamilo). Mãe com **HIV** = **inibir a lactação** com cabergolina (enfaixar não basta). {q-sirio2022-055,q-sirio2025-080,q-sessp2023-059}` },
       ],
     },
     {
@@ -76,13 +61,8 @@ Veja também: **Sangramentos na gestação** (dono da hemorragia pós-parto), **
       fragmentos: [
         { id: "psi-depressao", titulo: "Baby blues, depressão e psicose",
           questoes: ["q-adap21-059","q-usp2025-015","q-usp2026-096","q-amrigs2020-050","q-famema2025-087","q-tp20202-041","q-uspsp5-048"],
-          texto: `- 10º dia, Edimburgo 8, sem ideia de morte: **baby blues**, acolher. {q-adap21-059}
-- Disforia: **transitória**, primeiras semanas. {q-famema2025-087}
-- Tristeza pós-parto **não leva** necessariamente à depressão. {q-amrigs2020-050}
-- 4 semanas com distanciamento do bebê: **sertralina**. {q-usp2026-096}
-- 7 semanas com ideação passiva, amamentando: **sertralina**. {q-uspsp5-048}
-- Mãe abatida na consulta do RN: **acionar rede de apoio**. {q-tp20202-041}
-- Isolamento desde a gestação com sintomas graves: **depressão psicótica**. {q-usp2025-015}` },
+          texto: `- **Três quadros, pelo tempo e pela gravidade:** **baby blues** (disforia leve, comum, nas primeiras 2 semanas, que passa sozinha: **acolher**; ex. 10º dia com Edimburgo 8 e sem ideia de morte); **depressão pós-parto** (sintomas que duram mais de 2 semanas e prejudicam o cuidado); **psicose puerperal** (rara, começa nos primeiros dias, com delírio: emergência). A tristeza transitória **não leva** necessariamente à depressão. {q-adap21-059,q-famema2025-087,q-amrigs2020-050}
+- **Depressão pós-parto se trata, amamentando:** distanciamento do bebê com 4 semanas, ou ideação passiva com 7 semanas = **sertralina** (passa pouco ao leite). Mãe abatida na consulta do recém-nascido = **acionar a rede de apoio**. Sintomas graves com isolamento desde a gestação = **depressão psicótica**. {q-usp2026-096,q-uspsp5-048,q-tp20202-041,q-usp2025-015}` },
       ],
     },
     {
@@ -93,22 +73,10 @@ Veja também: **Sangramentos na gestação** (dono da hemorragia pós-parto), **
           questoes: ["q-usprp2024-098","q-usprp2025-049","q-usprp2026-077","q-iamspe2025-059","q-iamspe2026-054","q-iamspe2026-059","q-famema2021-059","q-famema2021-060","q-sessp2026-065","q-tp20212-082","q-unesp2026-026","q-unicampdis2022-041","q-unicampdis2024-041","q-udisc20262-085","q-uspsp1-089","q-simepm89-030","q-fmabc2022-077","q-fmabc2026-066","q-einstein2022-052","q-einstein2023-050","q-einstein2025-046"],
           casos: ["q-iamspe2026-059"],
           prosa: `[[Sem resposta ao pacote, misoprostol e balão; depois, suturas compressivas (B-Lynch), ligadura das hipogástricas abaixo dos ramos posteriores, e histerectomia, que é a primeira escolha no acretismo.|q-usprp2024-098,q-iamspe2026-059,q-iamspe2025-059,q-unicampdis2024-041,q-einstein2023-050]] [[A ergometrina contrai o útero, mas é proibida na hipertensa.|q-usprp2025-049]]`,
-          texto: `- Prevenção: **ocitocina 10 UI IM** em todo parto. {q-famema2021-059}
-- Primeira conduta na atonia: **massagem uterina**. {q-sessp2026-065}
-- Atonia: massagem e **ocitocina EV**. {q-tp20212-082,q-fmabc2026-066}
-- Pacote: **massagem bimanual, ocitocina, tranexâmico e volume**. {q-udisc20262-085,q-unesp2026-026}
-- Associar **tranexâmico 1 g EV em 10 min**. {q-simepm89-030}
-- Tranexâmico **junto do primeiro uterotônico**, a qualquer momento. {q-famema2021-060,q-uspsp1-089}
-- Primeiro: **estimar perda, índice de choque, pedir ajuda**. {q-einstein2025-046}
-- Sem resposta: **misoprostol e balão**. {q-usprp2024-098}
-- Índice de choque 1,4, útero mole: **metilergometrina e hemácias** (banca). {q-usprp2025-049}
-- Útero contraído: **exame especular / revisão do canal**. {q-usprp2026-077,q-einstein2022-052}
-- Útero abaixo do umbigo com sangramento: **restos, curetagem**. {q-iamspe2026-054}
-- Sem resposta ao tratamento: **revisar a cavidade** antes de balão. {q-unicampdis2022-041}
-- Figura: **sutura de B-Lynch**. {q-iamspe2026-059}
-- Ligadura da hipogástrica preserva **glútea superior, iliolombar e sacral lateral**. {q-iamspe2025-059}
-- Sem plano de clivagem: **histerectomia**. {q-unicampdis2024-041,q-einstein2023-050}
-- Fatores: **macrossomia, polidrâmnio, parto taquitócico**. {q-fmabc2022-077}` },
+          texto: `- **Prevenir:** **ocitocina 10 UI IM em todo parto**. O risco cresce com o útero distendido e cansado: **macrossomia, polidrâmnio e parto taquitócico**. {q-famema2021-059,q-fmabc2022-077}
+- **Organizar:** estimar a perda, calcular o **índice de choque** e **pedir ajuda**. Pensar nos 4 Ts: útero mole = **tônus**; **útero contraído** que sangra = **trauma**, fazer **exame especular** e revisar o canal; útero que não involui com sangramento = **tecido** (restos: revisar a cavidade e curetar). {q-einstein2025-046,q-usprp2026-077,q-einstein2022-052,q-iamspe2026-054,q-unicampdis2022-041}
+- **Atonia, em degraus:** **1º massagem uterina** (bimanual) + **ocitocina EV** + **ácido tranexâmico 1 g EV em 10 min**, junto do primeiro uterotônico, e volume. **2º** outros uterotônicos: **misoprostol** e metilergometrina (**proibida na hipertensa**, porque contrai também os vasos; uma banca a usou com hemácias no índice de choque de 1,4). **3º balão** intrauterino. {q-sessp2026-065,q-tp20212-082,q-fmabc2026-066,q-udisc20262-085,q-unesp2026-026,q-simepm89-030,q-famema2021-060,q-uspsp1-089,q-usprp2024-098,q-usprp2025-049}
+- **Cirurgia, do mais conservador ao definitivo:** **sutura de B-Lynch**; ligadura das hipogástricas abaixo dos ramos posteriores (preserva **glútea superior, iliolombar e sacral lateral**); **histerectomia**, que é a 1ª escolha quando não há plano de clivagem (acretismo). {q-iamspe2026-059,q-iamspe2025-059,q-unicampdis2024-041,q-einstein2023-050}` },
       ],
     },
     {
@@ -117,8 +85,8 @@ Veja também: **Sangramentos na gestação** (dono da hemorragia pós-parto), **
       fragmentos: [
         { id: "out-tev", titulo: "Tromboembolismo e grau das lacerações",
           questoes: ["q-adap24-039","q-sirio2025-070"],
-          texto: `- Obesa pós-cesárea com panturrilha dolorosa e dispneia: **tromboembolismo pulmonar**. {q-adap24-039}
-- Laceração **3C**: esfíncter externo e interno. {q-sirio2025-070}` },
+          texto: `- **Trombose:** o puerpério é o período de maior risco (hipercoagulabilidade, estase e lesão vascular da cesárea). Obesa pós-cesárea com panturrilha dolorosa e dispneia = **tromboembolismo pulmonar**. {q-adap24-039}
+- **Lacerações, por profundidade:** **1º grau** pele e mucosa; **2º** músculos do períneo; **3º** esfíncter anal (**3A** < 50% do externo, **3B** > 50% do externo, **3C** **externo e interno**); **4º** chega à mucosa anal. {q-sirio2025-070}` },
       ],
     },
     {
