@@ -8,6 +8,7 @@
   assunto: "ass-cacolo",
   criadoEm: "2026-11-19",
   fontes: [
+    { id: "ms-hpv-dose-unica", texto: "Ministério da Saúde — Nota Técnica nº 41/2024-CGICI/DPNI/SVSA/MS: dose única da vacina HPV de 9 a 14 anos e resgate até 19 anos, gov.br/saude", lidoEm: "2026-12-17" },
     { id: "rastreio-colo", texto: "Ministério da Saúde — Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero com teste de DNA-HPV, Portaria Conjunta SAES/SECTICS nº 13, de 29/07/2025", lidoEm: null },
     { id: "inca-2016", texto: "INCA — Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero, 2ª edição (2016): conduta na citologia alterada", lidoEm: null },
     { id: "figo-colo", texto: "FIGO — estadiamento do câncer do colo do útero (2018, corrigido em 2019)", lidoEm: null },
