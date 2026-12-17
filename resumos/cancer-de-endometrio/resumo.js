@@ -8,7 +8,7 @@
   assunto: "ass-caendometrio",
   criadoEm: "2026-11-19",
   fontes: [
-    { id: "figo-2023-endometrio", texto: "Berek JS et al. FIGO staging of endometrial cancer: 2023. Int J Gynaecol Obstet 2023;162(2):383-394 (resumo PubMed 37593813)", lidoEm: "2026-12-17" },,
+    { id: "figo-2023-endometrio", texto: "Berek JS et al. FIGO staging of endometrial cancer: 2023. Int J Gynaecol Obstet 2023;162(2):383-394 (resumo PubMed 37593813)", lidoEm: "2026-12-17" },
     { id: "esgo-endometrio", texto: "ESGO/ESTRO/ESP — Guidelines for the management of patients with endometrial carcinoma (2025)", lidoEm: null },
     { id: "figo-endometrio", texto: "FIGO — estadiamento do câncer do endométrio (2023), com classificação molecular", lidoEm: null },
     { id: "acog-spm", texto: "ACOG — Committee Opinion nº 734: The role of transvaginal ultrasonography in evaluating the endometrium of women with postmenopausal bleeding (2018)", lidoEm: null },
