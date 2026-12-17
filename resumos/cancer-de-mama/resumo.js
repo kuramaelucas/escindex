@@ -29,19 +29,10 @@ Veja também: **Climatério** (terapia hormonal e risco), **Câncer de endométr
         { id: "ris-fatores", titulo: "Fatores de risco, alto risco e exame clínico", conferir: true, diretrizes: ["febrasgo-mama"],
           questoes: ["q-famema2025-051","q-sessp2024-067","q-fmabc2024-070","q-fmabc2022-061","q-sirio2022-066","q-unesp2026-035","q-fmabc2021-043","q-adap21-010","q-tp20212-093","q-einstein2027-046","q-sirio2024-079","q-usp2024-113","q-adap21-062"],
           prosa: `[[A palpação se faz com a mulher deitada e o braço acima da cabeça, que espalha o tecido sobre o tórax.|q-usp2024-113]] [[Os ductos levam o leite dos alvéolos ao seio lactífero.|q-sirio2024-079]] [[Mastalgia cíclica, bilateral, com exame normal é hormonal e benigna: tranquilizar, sutiã firme e analgésico.|q-adap21-062]]`,
-          texto: `- Fator comprovado: **terapia hormonal estroprogestativa**. {q-famema2025-051}
-- Mais ligado ao câncer na anamnese: **nuliparidade**. {q-fmabc2022-061}
-- Prevenção primária: **atividade física e peso saudável**. {q-sessp2024-067}
-- Fator mais forte acima de 40: **câncer de ovário em parente de 1º grau**. {q-fmabc2024-070}
-- BRCA1: **autossômico dominante**, alta penetrância. {q-sirio2022-066}
-- Mãe aos 45 e tia aos 50: **teste genético**. {q-unesp2026-035}
-- Portadora aos 32: **ressonância e mamografia anuais** a partir dos 30. {q-adap21-010}
-- Alto risco aos 36: **mamografia e ressonância anuais** já. {q-einstein2027-046}
-- BRCA1 aos 45 com prole: **mastectomia e ooforectomia** bilaterais. {q-fmabc2021-043}
-- Pai com câncer aos 40: **mamografia já** e anual. {q-tp20212-093}
-- Ductos ligam **alvéolos ao seio lactífero**. {q-sirio2024-079}
-- Palpação: **decúbito dorsal com braço elevado**. {q-usp2024-113}
-- Mastalgia cíclica com exame normal: **tranquilizar**. {q-adap21-062}` },
+          texto: `- **Os fatores de risco são, em sua maioria, exposição ao estrogênio sem pausa:** menarca precoce, menopausa tardia, **nuliparidade** (sem a pausa da gestação e da lactação), obesidade na pós-menopausa (a gordura produz estrogênio) e **terapia hormonal estroprogestativa**. Por isso a prevenção primária possível é **atividade física e peso saudável**. {q-famema2025-051,q-fmabc2022-061,q-sessp2024-067}
+- **Risco genético:** o BRCA1 e o BRCA2 são **autossômicos dominantes**, de alta penetrância, e somam câncer de mama e de **ovário**. Por isso câncer de ovário em parente de 1º grau é o fator mais forte depois dos 40. Pedem **teste genético** os casos precoces ou múltiplos na família (mãe aos 45 e tia aos 50), câncer de ovário e **câncer de mama em homem** (pai aos 40). {q-sirio2022-066,q-fmabc2024-070,q-unesp2026-035,q-tp20212-093}
+- **Alto risco muda o rastreio:** portadoras e mulheres de alto risco fazem **ressonância e mamografia anuais**, a partir dos 30 anos (ou já, se passaram dessa idade); com mutação BRCA1 e prole completa, a **mastectomia e a ooforectomia redutoras de risco** são opção. {q-adap21-010,q-einstein2027-046,q-fmabc2021-043}
+- **Exame clínico e anatomia:** a palpação se faz em **decúbito dorsal com o braço elevado**, que espalha a mama sobre o tórax; os ductos levam o leite dos **alvéolos ao seio lactífero**. Mastalgia cíclica com exame normal é hormonal: **tranquilizar**. {q-usp2024-113,q-sirio2024-079,q-adap21-062}` },
       ],
     },
     {
@@ -54,26 +45,15 @@ Veja também: **Climatério** (terapia hormonal e risco), **Câncer de endométr
           questoes: ["q-scmsp2021-062","q-iamspe2022-055","q-famema2023-049","q-iamspe2025-046","q-iamspe2026-046","q-sirio2026-068","q-sirio2021-096","q-usprp2021-010","q-amrigs2022-050","q-iamspe2022-070","q-tp20261-006","q-usp2026-085","q-uspsp2-118","q-sessp2026-093","q-scmsp2026-086","q-unicampdis2024-100","q-unicampdis2022-044"],
           casos: ["q-unicampdis2024-100"],
           prosa: `[[Ultrassom não é método de rastreio na mulher assintomática.|q-uspsp2-118]] [[Homem trans que não fez mastectomia segue o rastreio da mulher.|q-sessp2026-093]] [[Depois de tratar um câncer, a mamografia passa a ser anual.|q-unicampdis2022-044]]`,
-          texto: `- MS: **50 a 69 anos, a cada 2 anos**. {q-sirio2026-068,q-sirio2021-096,q-iamspe2025-046}
-- MS, 40–49: mamografia **mediante avaliação e decisão**. {q-iamspe2026-046,q-amrigs2022-050}
-- 43 anos sem risco, pelo SUS: **não indicado** de rotina. {q-usprp2021-010}
-- FEBRASGO/SBM: **anual a partir dos 40**. {q-scmsp2021-062,q-iamspe2022-055,q-famema2023-049}
-- Benefício e dano: **nenhuma intervenção tem risco zero**. {q-iamspe2022-070}
-- Meta da linha de cuidado: **reduzir mortalidade**. {q-tp20261-006}
-- 67 anos com exames de colo normais: **só mamografia**. {q-usp2026-085}
-- BI-RADS 1 aos 55: **manter a rotina**. {q-scmsp2026-086}
-- Mamografia normal aos 58: **repetir em 2 anos**. {q-unicampdis2024-100}
-- 38 anos assintomática: **sem ultrassom** de rastreio. {q-uspsp2-118}
-- Homem trans de 51 anos: **mamografia**. {q-sessp2026-093}
-- Após câncer tratado: mamografia **anual**. {q-unicampdis2022-044}` },
+          texto: `- **Por que rastrear e o custo disso:** a meta é **reduzir a mortalidade**, encontrando o câncer antes de dar sintoma. Mas **nenhuma intervenção tem risco zero**: falso-positivo, biópsias e sobrediagnóstico pesam mais onde o câncer é raro (mulheres jovens). {q-tp20261-006,q-iamspe2022-070}
+- **As diretrizes divergem na faixa de 40 a 49 anos:** o **MS** recomenda **50 a 69 anos, a cada 2 anos**; dos 40 aos 49, **decisão compartilhada** (uma prova de 2021 respondeu "não indicado" pelo SUS). **FEBRASGO/SBM** recomendam **anual a partir dos 40**. {q-sirio2026-068,q-sirio2021-096,q-iamspe2025-046,q-iamspe2026-046,q-amrigs2022-050,q-usprp2021-010,q-scmsp2021-062,q-iamspe2022-055,q-famema2023-049}
+- **Cada resultado segue a rotina:** BI-RADS 1 ou mamografia normal = **manter o intervalo** (pelo MS, 2 anos). Aos 67 anos com exames de colo normais, rastreia-se **só a mama**. Depois de um câncer tratado, a mamografia passa a ser **anual**. {q-scmsp2026-086,q-unicampdis2024-100,q-usp2026-085,q-unicampdis2022-044}
+- **Quem entra e o que não serve:** o homem trans sem mastectomia segue o rastreio da mulher (aos 51 anos: **mamografia**). O **ultrassom não é rastreio** da mulher assintomática (aos 38 anos: sem ultrassom). {q-sessp2026-093,q-uspsp2-118}` },
         { id: "ras-metodos", titulo: "Mamografia, ultrassom e ressonância",
           questoes: ["q-iamspe2023-051","q-sessp2023-050","q-sirio2023-081","q-fmabc2023-076","q-einstein2022-069"],
           prosa: `[[A mamografia é a única que reduz mortalidade no rastreio e a melhor para microcalcificações; a mama densa esconde lesões, e o ultrassom complementa. A ressonância é a mais sensível e fica para o alto risco.|q-iamspe2023-051,q-sessp2023-050,q-sirio2023-081,q-fmabc2023-076]] [[Linfonodo axilar ipsilateral à vacina recente pode ser reacional, mas a investigação de suspeita segue.|q-einstein2022-069]]`,
-          texto: `- Microcalcificações: **mamografia** melhor que ressonância. {q-iamspe2023-051}
-- Mama densa: **ultrassom complementar**. {q-sessp2023-050}
-- Mamografia depende da **densidade**. {q-sirio2023-081}
-- Maior sensibilidade: **ressonância**. {q-fmabc2023-076}
-- Linfonodo após vacina: pode ser reacional, mas **investigar**. {q-einstein2022-069}` },
+          texto: `- **Cada exame tem seu papel:** a **mamografia** é a única que reduziu mortalidade no rastreio e a melhor para **microcalcificações** (melhor que a ressonância), mas a sensibilidade **depende da densidade**: a mama densa esconde a lesão, e o **ultrassom complementa**. A **ressonância** é a mais sensível e fica para o alto risco. {q-iamspe2023-051,q-sirio2023-081,q-sessp2023-050,q-fmabc2023-076}
+- **Linfonodo axilar do lado de uma vacina recente** pode ser reacional, mas a suspeita **se investiga** do mesmo jeito. {q-einstein2022-069}` },
       ],
     },
     {
@@ -87,39 +67,19 @@ Veja também: **Climatério** (terapia hormonal e risco), **Câncer de endométr
           questoes: ["q-adap22-027","q-unifesp2023-046","q-unifesp2025-068","q-usprp2024-089","q-usprp2025-051","q-sessp2025-066","q-usprp2021-062","q-adap24-098","q-sessp2026-080","q-famerp2024-043","q-sirio2025-065"],
           casos: ["q-usprp2024-089","q-usprp2021-062"],
           prosa: `[[Calcificação grosseira "em pipoca" é fibroadenoma calcificado, benigno.|q-sessp2026-080]]`,
-          texto: `- BI-RADS 0 por assimetria: **incidências complementares e ultrassom**. {q-adap22-027,q-usprp2024-089}
-- BI-RADS 0 por microcalcificações: **ampliação**. {q-unifesp2023-046,q-unifesp2025-068}
-- BI-RADS 0 sem exames antigos: **compressão localizada e ultrassom**. {q-usprp2025-051}
-- BI-RADS 0 com história familiar: **outro exame** antes de falar em risco. {q-sirio2025-065}
-- BI-RADS 3: **controle em 6 meses**. {q-sessp2025-066,q-usprp2021-062,q-adap24-098}
-- Calcificação em pipoca: **rotina**. {q-sessp2026-080}
-- BI-RADS 5: **≥ 95%** de malignidade. {q-famerp2024-043}` },
+          texto: `- **BI-RADS é uma escala de probabilidade, e cada número tem uma conduta.** **0** = exame incompleto, falta imagem (**incidências complementares, compressão localizada, ampliação** para calcificações, **ultrassom**, comparar com exames antigos); só depois se fala em risco. **1** negativo e **2** benigno (ex. calcificação grosseira "em pipoca" do fibroadenoma) = **rotina**. **3** provavelmente benigno (< 2%) = **controle em 6 meses**. **4** suspeito (A, B, C, de 2 a 95%) e **5** altamente suspeito (**≥ 95%**) = **biópsia**. **6** = câncer já comprovado. {q-adap22-027,q-usprp2024-089,q-unifesp2023-046,q-unifesp2025-068,q-usprp2025-051,q-sirio2025-065,q-sessp2026-080,q-sessp2025-066,q-usprp2021-062,q-adap24-098,q-famerp2024-043}` },
         { id: "inv-biopsia", titulo: "Calcificações e biópsia", conferir: true, diretrizes: ["acr-birads"],
           questoes: ["q-adap23-046","q-unifesp2022-027","q-amrigs2024-043","q-uspsp2-030","q-uspsp3-068","q-einstein2026-046","q-fmabc2025-068","q-tp20241-093","q-uspsp1-080","q-famema2023-048","q-tp20251-096","q-tp20252-117","q-usprp2024-088"],
           casos: ["q-uspsp3-068","q-einstein2026-046"],
-          texto: `- Calcificações pleomórficas: **mamotomia guiada por mamografia**. {q-unifesp2022-027,q-uspsp2-030,q-uspsp3-068}
-- BI-RADS 4C segmentar: **vácuo por estereotaxia** e marcação. {q-adap23-046}
-- Calcificações: provável **carcinoma ductal in situ**. {q-einstein2026-046}
-- Calcificações novas: **centro de referência para biópsia**. {q-amrigs2024-043,q-fmabc2025-068,q-tp20241-093}
-- Nódulo BI-RADS 4: **core biopsy**. {q-uspsp1-080}
-- BI-RADS 5 ou nódulo espiculado: **biópsia percutânea**. {q-tp20251-096,q-tp20252-117}
-- Melhor amostra de tecido: **incisional** (banca). {q-famema2023-048}
-- **Hiperplasia ductal atípica** na biópsia a vácuo: **excisão cirúrgica** da área, mesmo com as calcificações retiradas (subestima carcinoma em 10 a 30%). {q-usprp2024-088}` },
+          texto: `- **O método da biópsia é o exame que vê a lesão:** **calcificação** só aparece na mamografia, então se biopsia por **estereotaxia com vácuo (mamotomia)** e se marca o local (pleomórficas, segmentares, BI-RADS 4C; provável **carcinoma ductal in situ**), em **centro de referência**. **Nódulo** aparece no ultrassom: **core biopsy guiada por ultrassom** (BI-RADS 4 ou 5, espiculado). Uma banca disse que a **incisional** dá a melhor amostra. {q-unifesp2022-027,q-uspsp2-030,q-uspsp3-068,q-adap23-046,q-einstein2026-046,q-amrigs2024-043,q-fmabc2025-068,q-tp20241-093,q-uspsp1-080,q-tp20251-096,q-tp20252-117,q-famema2023-048}
+- **Lesão de alto risco na agulha pede cirurgia:** a **hiperplasia ductal atípica** subestima carcinoma em 10 a 30%, então se faz a **excisão cirúrgica** da área, mesmo que as calcificações tenham saído na biópsia. {q-usprp2024-088}` },
         { id: "inv-nodulo", titulo: "Nódulo palpável, Paget e gestante", conferir: true, diretrizes: ["inca-mama"],
           questoes: ["q-scmsp2023-065","q-unesp2023-036","q-tp20222-081","q-tp20231-081","q-tp20232-081","q-tp20241-081","q-einstein2022-057","q-unicamp2023-061","q-usprp2026-029","q-fmabc2026-077","q-tp20261-063","q-adap25-068","q-usp2026-101"],
           prosa: `[[O exame de imagem do nódulo palpável depende da idade: abaixo de 30–35 anos, ultrassom primeiro (mama densa); acima, mamografia; o nódulo suspeito vai à biópsia mesmo com imagem tranquila.|q-tp20232-081,q-tp20241-081,q-tp20222-081,q-tp20231-081,q-einstein2022-057,q-unicamp2023-061,q-fmabc2026-077]] [[Fibroadenoma típico na adolescente (oval, regular, homogêneo) se acompanha.|q-tp20241-081]] [[Nódulo duro, irregular, com retração de pele é carcinoma ductal invasivo até prova em contrário.|q-tp20261-063,q-usprp2026-029]] [[Eczema do mamilo que não cede é doença de Paget: biópsia e imagem das mamas, porque costuma esconder um carcinoma.|q-adap25-068]] [[Na gestante, o ultrassom é o primeiro exame do nódulo (a mama da gravidez é densa), mas a mamografia com proteção abdominal é segura e a investigação nunca se adia: o câncer na gestação é achado tarde porque o nódulo é atribuído às mudanças da mama.|q-usp2026-101]]`,
-          texto: `- 30 anos, nódulo fibroelástico móvel: **ultrassom**. {q-tp20232-081}
-- 17 anos com fibroadenoma típico: **seguimento**. {q-tp20241-081}
-- 40 anos, nódulo endurecido irregular: **mamografia**. {q-tp20222-081,q-tp20231-081}
-- Punção sem líquido: **mamografia bilateral**. {q-einstein2022-057}
-- Nódulo com linfonodo palpável: **mamografia** para orientar. {q-unicamp2023-061}
-- Nódulo e linfonodo suspeitos aos 46: **mastologista com prioridade**. {q-usprp2026-029}
-- Sólido com sombra acústica aos 34: **core biopsy**. {q-scmsp2023-065}
-- Nódulo de difícil delimitação: **biópsia guiada por ultrassom**. {q-unesp2023-036}
-- BI-RADS 4 aos 32: **biópsia**. {q-fmabc2026-077}
-- Nódulo duro com retração: **carcinoma ductal invasivo**. {q-tp20261-063}
-- Eczema do mamilo: **biópsia** e mamografia com ultrassom. {q-adap25-068}
-- Gestante de 39 anos com nódulo suspeito: **prosseguir com mamografia** (proteção abdominal), sem adiar. {q-usp2026-101}` },
+          texto: `- **A idade escolhe o exame do nódulo palpável:** abaixo de 30–35 anos a mama é densa, então **ultrassom primeiro** (30 anos, nódulo fibroelástico móvel). Acima disso, **mamografia** (40 anos, nódulo endurecido irregular; também quando a punção não tira líquido ou há linfonodo palpável). {q-tp20232-081,q-tp20222-081,q-tp20231-081,q-einstein2022-057,q-unicamp2023-061}
+- **Clínica e imagem precisam concordar:** fibroadenoma típico na adolescente (17 anos) = **seguimento**. Qualquer achado suspeito vai à **biópsia guiada**, mesmo em mulher jovem: sólido com sombra acústica aos 34, nódulo de limites difíceis, BI-RADS 4 aos 32. Com nódulo e linfonodo suspeitos, encaminhar ao **mastologista com prioridade**. {q-tp20241-081,q-scmsp2023-065,q-unesp2023-036,q-fmabc2026-077,q-usprp2026-029}
+- **Sinais de câncer ao exame:** nódulo **duro, irregular, com retração de pele** = **carcinoma ductal invasivo** até prova em contrário. Eczema do mamilo que não cede = **doença de Paget**, que costuma esconder um carcinoma: **biópsia**, mamografia e ultrassom. {q-tp20261-063,q-adap25-068}
+- **Gestante:** o nódulo costuma ser atribuído às mudanças da mama, e o diagnóstico atrasa. O ultrassom é o 1º exame, mas a **mamografia com proteção abdominal** é segura: **prosseguir sem adiar**. {q-usp2026-101}` },
       ],
     },
     {
@@ -131,29 +91,15 @@ Veja também: **Climatério** (terapia hormonal e risco), **Câncer de endométr
         { id: "tra-patologia", titulo: "In situ, invasão, subtipos e prognóstico",
           questoes: ["q-iamspe2021-054","q-tp20232-100","q-tp20261-078","q-tp20241-100","q-unesp2025-033","q-sessp2022-068","q-uspsp5-035"],
           casos: ["q-tp20232-100"],
-          texto: `- Malignidade na peça: **ruptura da membrana basal**. {q-tp20232-100,q-tp20261-078}
-- Na biópsia: **mitoses frequentes**. {q-tp20241-100}
-- CDIS grau 3: **maior chance** de evoluir a invasivo. {q-iamspe2021-054}
-- Luminal A: **receptores altos e Ki-67 baixo**. {q-unesp2025-033}
-- Alto risco de recidiva: **Ki-67 elevado**. {q-sessp2022-068}
-- Pior prognóstico: **triplo negativo**. {q-uspsp5-035}` },
+          texto: `- **O que separa in situ de invasor é a membrana basal:** malignidade invasiva é a **ruptura da membrana basal** (na biópsia, **mitoses frequentes** e atipia). O **CDIS** ainda não rompeu, e o de **grau 3** é o de maior chance de evoluir para invasivo. {q-tp20232-100,q-tp20261-078,q-tp20241-100,q-iamspe2021-054}
+- **Subtipos moleculares, do melhor para o pior prognóstico:** **luminal A** (receptores hormonais altos, **Ki-67 baixo**: cresce devagar e responde a hormônio); luminal B (receptores positivos com Ki-67 alto ou HER2+); **HER2** superexpresso (agressivo, mas tem alvo); **triplo negativo** (sem receptores nem HER2: **pior prognóstico** e só quimioterapia). Ki-67 elevado indica **alto risco de recidiva**. {q-unesp2025-033,q-sessp2022-068,q-uspsp5-035}` },
         { id: "tra-conduta", titulo: "Cirurgia, axila e terapia sistêmica", conferir: true, diretrizes: ["nccn"],
           questoes: ["q-scmsp2026-080","q-didepm-033","q-unesp2026-037","q-sirio2025-033","q-einstein2021-036","q-usprp2021-069","q-adap21-069","q-unesp2022-030","q-einstein2024-052","q-einstein2025-056","q-usp2022-085","q-scmsp2025-074","q-usp2025-007","q-unicampdis2024-047"],
           casos: ["q-usp2022-085"],
           prosa: `[[Na gestante, a quimioterapia é possível no segundo e terceiro trimestres, mas perto do termo se antecipa o parto e se trata no puerpério.|q-scmsp2025-074]] [[Fogachos com inibidor de aromatase se tratam sem hormônio: gabapentina ou antidepressivo.|q-usp2025-007]] [[Derrame pleural anos depois é metástase até prova em contrário.|q-unicampdis2024-047]]`,
-          texto: `- CDIS de 1 cm: **cirurgia conservadora e radioterapia**. {q-scmsp2026-080}
-- Tumor inicial, axila negativa: **conservadora, sentinela e radioterapia**. {q-didepm-033}
-- Setorectomia T2N0: **radioterapia** adjuvante. {q-unesp2026-037}
-- Invasivo com axila clínica negativa: **linfonodo sentinela**. {q-sirio2025-033,q-einstein2021-036}
-- Novo tumor na outra mama aos 68: **setorectomia, sentinela e radioterapia**. {q-usprp2021-069}
-- Luminal de baixo risco na pós-menopausa: **inibidor de aromatase**. {q-adap21-069}
-- 44 anos com receptores positivos: **tamoxifeno**. {q-unesp2022-030}
-- Triplo negativo aos 30: **quimioterapia neoadjuvante**. {q-einstein2024-052}
-- HER2 3+: cirurgia, quimio e **anti-HER2** (banca). {q-einstein2025-056}
-- Axila e supraclavicular comprometidas: **quimioterapia primária**. {q-usp2022-085}
-- Mastectomia com 34 semanas: quimio **no pós-parto**, antecipando o parto. {q-scmsp2025-074}
-- Fogachos com inibidor de aromatase: **gabapentina**. {q-usp2025-007}
-- Derrame pleural anos depois: **metástase**. {q-unicampdis2024-047}` },
+          texto: `- **Local: tirar o tumor e tratar o que fica.** **Cirurgia conservadora** (setorectomia) sempre com **radioterapia** depois, que trata a mama restante (vale para CDIS de 1 cm, tumor inicial e T2N0). Axila clinicamente negativa: **linfonodo sentinela**, que evita o esvaziamento. Um novo tumor na outra mama recebe o mesmo tratamento. {q-scmsp2026-080,q-didepm-033,q-unesp2026-037,q-sirio2025-033,q-einstein2021-036,q-usprp2021-069}
+- **Sistêmico: pelo subtipo.** Receptor positivo recebe **hormonioterapia**: **tamoxifeno** na pré-menopausa (44 anos), porque o ovário ainda produz estrogênio, e **inibidor de aromatase** na pós-menopausa. HER2+ recebe **anti-HER2** com quimio (tumor de 2 cm ou mais costuma começar pela neoadjuvância; a banca operou primeiro). Triplo negativo recebe **quimioterapia neoadjuvante**. Doença localmente avançada (axila e supraclavicular comprometidas) recebe **quimioterapia primária**. {q-unesp2022-030,q-adap21-069,q-einstein2025-056,q-einstein2024-052,q-usp2022-085}
+- **Situações especiais:** na gestante, a quimio é possível no 2º e 3º trimestres; perto do termo (mastectomia com 34 semanas), **antecipar o parto e fazer a quimio no puerpério**. Fogachos com inibidor de aromatase: **sem hormônio** (**gabapentina** ou antidepressivo). Derrame pleural anos depois = **metástase** até prova em contrário. {q-scmsp2025-074,q-usp2025-007,q-unicampdis2024-047}` },
       ],
     },
     {

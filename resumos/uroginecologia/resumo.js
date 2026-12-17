@@ -26,11 +26,9 @@ Veja também: **Climatério** (síndrome geniturinária e estrogênio vaginal), 
           questoes: ["q-usp2022-083","q-unesp2021-034","q-sirio2023-068","q-amrigs2023-057","q-usp2022-084"],
           casos: ["q-amrigs2023-057"],
           prosa: `[[Ao fechar a cúpula na histerectomia, os ligamentos uterossacros se fixam a ela para prevenir o prolapso de cúpula.|q-usp2022-084]] [[No toque bimanual, o útero que aponta para a frente sobre a bexiga é antevertido.|q-amrigs2023-057]]`,
-          texto: `- Exercício de Kegel: **pubococcígeo**. {q-usp2022-083}
-- Diafragma pélvico: **levantador do ânus e coccígeo**. {q-unesp2021-034}
-- Esvaziar: **detrusor colinérgico e assoalho relaxado**. {q-sirio2023-068}
-- Útero da figura: **antevertido**. {q-amrigs2023-057}
-- Após fechar a cúpula: **fixar os uterossacros**. {q-usp2022-084}` },
+          texto: `- **Diafragma pélvico:** **levantador do ânus** (cujo feixe principal, o **pubococcígeo**, é o que o exercício de Kegel treina) e **coccígeo**. Ele sustenta os órgãos e fecha a uretra no esforço. {q-unesp2021-034,q-usp2022-083}
+- **Dois sistemas comandam a bexiga:** no **enchimento**, o simpático relaxa o detrusor (receptor beta-3) e fecha o colo vesical (alfa). No **esvaziamento**, o parassimpático contrai o **detrusor** (muscarínico, **colinérgico**) e o assoalho **relaxa**. Essa é a base dos remédios da urgência: antimuscarínico bloqueia a contração; mirabegrona (agonista beta-3) relaxa. {q-sirio2023-068}
+- **Suspensão do útero:** o útero normal é **antevertido** (aponta para a frente, sobre a bexiga). Os **ligamentos uterossacros** são o suporte apical, por isso, ao fechar a cúpula na histerectomia, eles são **fixados a ela**, para prevenir o prolapso de cúpula. {q-amrigs2023-057,q-usp2022-084}` },
       ],
     },
     {
@@ -41,26 +39,16 @@ Veja também: **Climatério** (síndrome geniturinária e estrogênio vaginal), 
       fragmentos: [
         { id: "esf-diagnostico", titulo: "Diagnóstico e tipos", conferir: false, diretrizes: ["nice-ng123"],
           questoes: ["q-unesp2022-033","q-sirio2027-078","q-sirio2021-067","q-tp20241-096","q-tp20261-087","q-scmsp2022-047","q-einstein2026-060","q-fmabc2025-061"],
-          texto: `- Perda ao tossir e espirrar: **incontinência de esforço**. {q-sirio2021-067}
-- Perda aos pequenos esforços: **deficiência esfincteriana intrínseca**. {q-unesp2022-033}
-- Pressão de perda 40 cmH2O sem hipermobilidade: **deficiência esfincteriana**. {q-sirio2027-078}
-- Fatores de risco: **obesidade e multiparidade**. {q-fmabc2025-061}
-- Idosas: atenção à **incontinência mista**. {q-einstein2026-060}
-- Urgência com esforço positivo: banca, **urodinâmica, fisioterapia e antimuscarínico**. {q-scmsp2022-047}
-- Jovem obesa multípara com esforço: banca, **exame urodinâmico**. {q-tp20241-096,q-tp20261-087}` },
+          texto: `- **Os tipos de incontinência, pela causa:** **esforço** (perda ao tossir e espirrar, quando a pressão abdominal vence a uretra); **urgência** (contração involuntária do detrusor, chega o desejo e não dá tempo); **mista** (as duas, comum nas **idosas**); **transbordamento** (bexiga cheia que não esvazia); **funcional** (não consegue chegar ao banheiro); **fístula** (perda contínua). {q-sirio2021-067,q-einstein2026-060}
+- **Dentro do esforço, dois mecanismos:** **hipermobilidade uretral** (o suporte cede e a uretra desce) e **deficiência esfincteriana intrínseca** (o esfíncter é fraco). Esta perde **aos pequenos esforços**, com pressão de perda baixa (40 cmH2O) **sem hipermobilidade**. {q-unesp2022-033,q-sirio2027-078}
+- **Fatores de risco:** o que lesa ou sobrecarrega o assoalho, como **obesidade e multiparidade**. {q-fmabc2025-061}
+- **Urodinâmica:** não é obrigatória na esforço pura com teste positivo antes do tratamento conservador. Algumas bancas a pediram mesmo assim (na jovem obesa multípara; no quadro misto, junto com fisioterapia e antimuscarínico). {q-tp20241-096,q-tp20261-087,q-scmsp2022-047}` },
         { id: "esf-tratamento", titulo: "Fisioterapia e sling", conferir: false, diretrizes: ["nice-ng123"],
           figuras: [{ arquivo: "figuras/incontinencia.svg", legenda: "Esquema autoral: esforço × urgência, o mecanismo e o tratamento de cada uma." }],
           questoes: ["q-unifesp2022-026","q-unifesp2023-047","q-unifesp2024-046","q-unifesp2025-066","q-unifesp2026-048","q-scmsp2026-067","q-sessp2024-064","q-tp20222-098","q-tp20232-097","q-uspsp4-031","q-unicampdis2024-046","q-usprp2026-066","q-adap26-048","q-adap24-032","q-usp2025-023","q-famerp2025-029","q-usprp2025-054"],
           casos: ["q-usp2025-023"],
-          texto: `- Primeira linha: **fisioterapia do assoalho pélvico**. {q-unifesp2022-026,q-unifesp2024-046,q-unifesp2025-066,q-unifesp2026-048,q-uspsp4-031,q-sessp2024-064}
-- Puérpera com incontinência: **fisioterapia**. {q-unifesp2023-047,q-tp20232-097}
-- Avaliação funcional baixa: **medidas comportamentais e fisioterapia**. {q-scmsp2026-067}
-- Atrofia com cistocele grau I: **estrogênio vaginal e fisioterapia**. {q-tp20222-098}
-- Valsalva negativa: **fisioterapia** como conduta inicial. {q-unicampdis2024-046}
-- Obesa com urgência e esforço: **perda de peso e fisioterapia**. {q-usprp2026-066}
-- Falhou o conservador: **sling de uretra média**. {q-adap26-048,q-usprp2025-054}
-- Recusa tela, com cistocele III: **sling autólogo e correção da cistocele**. {q-adap24-032}
-- Mecanismo do sling: **sustentação da uretra** (apoio suburetral). {q-usp2025-023,q-famerp2025-029}` },
+          texto: `- **1ª linha é fortalecer o que falhou:** a **fisioterapia do assoalho pélvico** trata a incontinência de esforço, inclusive na puérpera e quando o Valsalva é negativo. Soma-se o que reduz a carga e melhora o tecido: medidas comportamentais (com avaliação funcional baixa), **perda de peso** na obesa e **estrogênio vaginal** na atrofia (cistocele grau I). {q-unifesp2022-026,q-unifesp2024-046,q-unifesp2025-066,q-unifesp2026-048,q-uspsp4-031,q-sessp2024-064,q-unifesp2023-047,q-tp20232-097,q-unicampdis2024-046,q-scmsp2026-067,q-usprp2026-066,q-tp20222-098}
+- **Se o conservador falhar: sling de uretra média.** Ele cria um **apoio suburetral** que segura a uretra no esforço. Quem recusa tela pode receber **sling autólogo** (fáscia), corrigindo junto um prolapso grande (cistocele III). {q-adap26-048,q-usprp2025-054,q-usp2025-023,q-famerp2025-029,q-adap24-032}` },
       ],
     },
     {
@@ -72,22 +60,10 @@ Veja também: **Climatério** (síndrome geniturinária e estrogênio vaginal), 
         { id: "urg-tratamento", titulo: "Diagnóstico e tratamento da urgência", conferir: false, diretrizes: ["nice-ng123"],
           questoes: ["q-adap25-066","q-adap21-067","q-amrigs2020-058","q-sessp2022-067","q-usp2026-117","q-usprp2021-067","q-usprp2024-083","q-unicamp2023-059","q-unicampdis2025-034","q-uspsp5-029","q-uspsp3-072","q-simepm89-031","q-sirio2025-024","q-fmabc2021-030","q-fmabc2022-066","q-einstein2023-053","q-tp20251-115","q-tp20261-054","q-scmsp2023-063","q-iamspe2026-050","q-didepm-098","q-usp2024-107"],
           prosa: `[[Úlceras de Hunner na cistoscopia caracterizam a síndrome da bexiga dolorosa (cistite intersticial).|q-iamspe2026-050]] [[Massa pélvica que comprime a uretra causa retenção com perda por transbordamento: primeiro, sondar.|q-usp2024-107]] [[Na idosa que não chega a tempo por limitação de mobilidade, treino vesical e do assoalho são a base.|q-tp20251-115,q-tp20261-054]]`,
-          texto: `- Primeiro: **treino vesical e menos cafeína**. {q-adap25-066}
-- Pesquisar **diabetes, insuficiência cardíaca, hipotireoidismo**. {q-amrigs2020-058}
-- Urgência sem perda aos esforços: **bexiga hiperativa**. {q-uspsp3-072,q-fmabc2021-030}
-- Fisiopatologia: modelo **neurogênico** (e miogênico). {q-simepm89-031}
-- Primeira linha farmacológica: **antimuscarínico**. {q-sirio2025-024,q-uspsp5-029,q-fmabc2022-066,q-scmsp2023-063}
-- Contração involuntária do detrusor: **tolterodina**. {q-sessp2022-067}
-- Urodinâmica confirma: **anticolinérgico**. {q-usp2026-117,q-unicampdis2025-034}
-- Idosa com Alzheimer: **mirabegrona**. {q-adap21-067}
-- 80 anos: **trospium ou mirabegrona**. {q-einstein2023-053}
-- Além de fisioterapia: **mirabegrona**. {q-usprp2024-083}
-- Banca: **eletroestimulação e oxibutinina**. {q-usprp2021-067}
-- Perda no orgasmo: **bexiga hiperativa**, oxibutinina. {q-unicamp2023-059}
-- Idosa sem mobilidade: **treino vesical e do assoalho**. {q-tp20251-115,q-tp20261-054}
-- Úlceras de Hunner: **bexiga dolorosa**. {q-iamspe2026-050}
-- Cistite de repetição na atrofia: **estrogênio vaginal**. {q-didepm-098}
-- Massa pélvica e perda: **sondagem vesical**. {q-usp2024-107}` },
+          texto: `- **Bexiga hiperativa** é urgência (com ou sem perda) **sem perda aos esforços**, por contração involuntária do detrusor (modelos **neurogênico** e miogênico). Antes, excluir o que aumenta a urina ou irrita a bexiga: **diabetes, insuficiência cardíaca, hipotireoidismo**, infecção. Até perda no orgasmo pode ser bexiga hiperativa (oxibutinina). {q-uspsp3-072,q-fmabc2021-030,q-simepm89-031,q-amrigs2020-058,q-unicamp2023-059}
+- **Degraus do tratamento:** **1º comportamental**: treino vesical, menos cafeína, fisioterapia (na idosa com pouca mobilidade, treino vesical e do assoalho). **2º remédio**: **antimuscarínico** (oxibutinina, **tolterodina**) bloqueia a contração do detrusor e é a 1ª linha farmacológica, inclusive quando a urodinâmica confirma a hiperatividade. A banca já incluiu eletroestimulação com oxibutinina. {q-adap25-066,q-tp20251-115,q-tp20261-054,q-sirio2025-024,q-uspsp5-029,q-fmabc2022-066,q-scmsp2023-063,q-sessp2022-067,q-usp2026-117,q-unicampdis2025-034,q-usprp2021-067}
+- **Idosa e demência mudam a escolha:** o antimuscarínico que passa ao cérebro piora a cognição. Por isso, com Alzheimer ou aos 80 anos, usa-se **mirabegrona** (beta-3, sem efeito anticolinérgico) ou **trospium** (não atravessa a barreira); a mirabegrona também se soma à fisioterapia. {q-adap21-067,q-einstein2023-053,q-usprp2024-083}
+- **Outras queixas urinárias:** úlceras de Hunner na cistoscopia = **bexiga dolorosa** (cistite intersticial); cistite de repetição na atrofia = **estrogênio vaginal**; massa pélvica que comprime a uretra dá retenção com transbordamento = **sondagem vesical** primeiro. {q-iamspe2026-050,q-didepm-098,q-usp2024-107}` },
       ],
     },
     {
@@ -102,29 +78,18 @@ Veja também: **Climatério** (síndrome geniturinária e estrogênio vaginal), 
           figuras: [{ arquivo: "figuras/popq.svg", legenda: "Esquema autoral: os estádios do POP-Q pela posição do ponto mais baixo em relação ao hímen." }],
           questoes: ["q-usprp2023-037","q-tp20252-084","q-unesp2026-036","q-uspsp2-027","q-sirio2022-078","q-fmabc2024-067","q-amrigs2024-051","q-sirio2023-065","q-iamspe2021-049"],
           casos: ["q-tp20252-084","q-amrigs2024-051"],
-          texto: `- Fatores de risco: **constipação, multiparidade e DPOC**. {q-iamspe2021-049}
-- Esvaziamento difícil e urgência após parto: **prolapso de parede anterior**. {q-sirio2023-065}
-- Bp em +2 e C em +1: **estádio III**. {q-uspsp2-027,q-unesp2026-036}
-- C = +8 com CVT 8 sem colo: **prolapso de cúpula**. {q-sirio2022-078}
-- Ap +3 e Bp +5: **parede posterior**. {q-fmabc2024-067}
-- Anotações do POP-Q: **posterior, rotura perineal, histerectomia**. {q-usprp2023-037}
-- Figura: **uterino grau 3**. {q-tp20252-084}
-- Cistocele: tratar **se sintomática**. {q-amrigs2024-051}` },
+          texto: `- **Prolapso é falha de suporte, por compartimento:** **anterior** (bexiga, cistocele: esvaziamento difícil e urgência), **apical** (útero ou **cúpula**, quando o útero já saiu) e **posterior** (reto, retocele). Os fatores de risco são o que lesa o assoalho ou aumenta a pressão abdominal: **multiparidade, constipação e DPOC**. {q-sirio2023-065,q-iamspe2021-049}
+- **POP-Q mede cada ponto em cm em relação ao hímen** (− acima, + abaixo): Aa e Ba (anterior), **C** (colo ou cúpula) e D (fundo de saco), Ap e **Bp** (posterior), além do hiato genital, do corpo perineal e do **comprimento vaginal total (CVT)**. Também se anotam achados como rotura perineal e histerectomia prévia. Ex.: C = +8 com CVT 8 e sem colo = **prolapso de cúpula**; Ap +3 e Bp +5 = **parede posterior**. {q-usprp2023-037,q-sirio2022-078,q-fmabc2024-067}
+- **O estádio é dado pelo ponto mais baixo:** **0**, sem prolapso; **I**, acima de −1; **II**, entre −1 e +1; **III**, além de +1, mas sem eversão total (Bp em +2 e C em +1 = **estádio III**; na figura, **uterino grau 3**); **IV**, eversão total. {q-uspsp2-027,q-unesp2026-036,q-tp20252-084}
+- **Trata-se o sintoma, não o número:** cistocele se trata **se sintomática**. {q-amrigs2024-051}` },
         { id: "pro-tratamento", titulo: "Pessário e cirurgia", conferir: false, diretrizes: ["nice-ng123"],
           questoes: ["q-adap22-026","q-scmsp2021-070","q-scmsp2025-066","q-usp2023-026","q-usp2026-098","q-usprp2022-060","q-sessp2023-049","q-tp20212-099","q-uspsp5-033","q-uspsp3-067","q-simepm89-033","q-sirio2024-064","q-fmabc2022-064","q-fmabc2023-075","q-einstein2022-054","q-einstein2024-057"],
           casos: ["q-usprp2022-060"],
           prosa: `[[Colo alongado com desejo de gestar: cirurgia de Manchester (amputação do colo e fixação dos paramétrios).|q-uspsp5-033,q-fmabc2023-075]] [[Corrigir um prolapso anterior grande pode desmascarar incontinência de esforço, que a paciente deve conhecer antes.|q-scmsp2025-066]]`,
-          texto: `- Idosa que prefere não operar: **pessário** com estrogênio tópico. {q-adap22-026,q-usprp2022-060,q-einstein2022-054}
-- Idosa cadeirante sem vida sexual: **colpocleise**. {q-sessp2023-049}
-- Sem queixa: **expectante**. {q-sirio2024-064}
-- Cistocele sintomática: **colporrafia anterior**. {q-scmsp2021-070}
-- Retocele: **colporrafia da fáscia retovaginal**. {q-usp2023-026}
-- Prolapso uterino com colo além do hímen: **histerectomia vaginal e perineocolporrafia**. {q-usp2026-098,q-simepm89-033,q-fmabc2022-064}
-- Prolapso total aos 75: histerectomia vaginal e colporrafias, avisando da **incontinência oculta**. {q-scmsp2025-066}
-- Sexualmente ativa, preserva útero: **histeropexia sacral**. {q-tp20212-099}
-- Prolapso de cúpula: **suspensão ao promontório** com tela. {q-uspsp3-067}
-- Apical grande com urgência aos 76: **colpossacrofixação e mirabegrona**. {q-einstein2024-057}
-- Colo alongado querendo filhos: **Manchester**. {q-uspsp5-033,q-fmabc2023-075}` },
+          texto: `- **Sem queixa: expectante.** Com queixa, a escolha segue o desejo e a saúde da mulher: quem prefere não operar recebe **pessário** com estrogênio tópico; a idosa sem vida sexual e sem condição cirúrgica (cadeirante) pode fazer **colpocleise**, que fecha a vagina e é curta e definitiva. {q-sirio2024-064,q-adap22-026,q-usprp2022-060,q-einstein2022-054,q-sessp2023-049}
+- **Cirurgia pelo compartimento que caiu:** anterior = **colporrafia anterior**; posterior = **colporrafia da fáscia retovaginal**; uterino com colo além do hímen = **histerectomia vaginal com perineocolporrafia**; cúpula = **suspensão ao promontório com tela** (colpossacrofixação, que pode ir junto com mirabegrona se há urgência). {q-scmsp2021-070,q-usp2023-026,q-usp2026-098,q-simepm89-033,q-fmabc2022-064,q-uspsp3-067,q-einstein2024-057}
+- **Preservar o útero:** sexualmente ativa que quer manter o útero = **histeropexia sacral**; colo alongado com desejo de gestar = **Manchester** (amputação do colo e fixação dos paramétrios). {q-tp20212-099,q-uspsp5-033,q-fmabc2023-075}
+- **Incontinência oculta:** o prolapso anterior grande dobra a uretra e esconde a perda; corrigido, ela aparece. A paciente deve ser **avisada** antes (prolapso total aos 75). {q-scmsp2025-066}` },
       ],
     },
     {
@@ -133,9 +98,7 @@ Veja também: **Climatério** (síndrome geniturinária e estrogênio vaginal), 
       fragmentos: [
         { id: "fis-diagnostico", titulo: "Vesicovaginal × ureterovaginal",
           questoes: ["q-adap23-047","q-famerp2026-018","q-einstein2022-047"],
-          texto: `- Diferenciar: **azul de metileno na bexiga e índigo carmim venoso**. {q-adap23-047}
-- Perda contínua após histerectomia: **azul de metileno intravesical**. {q-famerp2026-018}
-- Azul não sai, urina amarela na vagina: **fístula ureterovaginal**. {q-einstein2022-047}` },
+          texto: `- **Fístula = perda contínua**, que não depende de esforço nem de urgência, típica depois de histerectomia. Para achar a origem, **azul de metileno na bexiga**: sai azul na vagina = **vesicovaginal**. Azul não sai, mas a vagina se molha de urina amarela = vem do ureter, **ureterovaginal**, confirmada com **índigo carmim venoso** (que o rim excreta). {q-famerp2026-018,q-adap23-047,q-einstein2022-047}` },
       ],
     },
     {

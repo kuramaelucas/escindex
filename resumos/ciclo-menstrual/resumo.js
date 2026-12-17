@@ -32,18 +32,12 @@ Veja também: **Climatério** (falência ovariana fisiológica), **Endometriose*
           questoes: ["q-scmsp2022-046","q-scmsp2026-076","q-unesp2023-037","q-unesp2022-031","q-sirio2023-067","q-sirio2026-063","q-sirio2027-080","q-sirio2021-064","q-fmabc2024-068","q-fmabc2022-065","q-fmabc2023-077","q-tp20212-010","q-unesp2025-034","q-einstein2027-057","q-iamspe2026-049","q-sirio2023-073"],
           casos: ["q-sirio2021-064"],
           prosa: `[[A di-hidrotestosterona nasce só da conversão periférica da testosterona pela 5-alfa-redutase, no folículo piloso; por isso a finasterida atua no hirsutismo.|q-sirio2023-073]] [[A veia ovariana esquerda drena para a veia renal esquerda; a direita, direto para a cava.|q-iamspe2026-049]]`,
-          texto: `- FSH induz a **aromatase** na granulosa. {q-scmsp2022-046,q-sirio2026-063}
-- Predomínio de LH: a **teca** faz mais androgênio (androstenediona). {q-einstein2027-057}
-- Pico de LH no **meio do ciclo**. {q-scmsp2026-076}
-- Ovulação **10–12 h após o pico de LH** e 24–36 h após o de estradiol. {q-fmabc2022-065,q-fmabc2023-077,q-sirio2023-067}
-- Fase folicular: GnRH **frequente**, progesterona baixa, estrogênio subindo. {q-sirio2027-080}
-- Recrutamento inicial **independente** de gonadotrofinas; depois seleção e dominância. {q-unesp2023-037,q-unesp2022-031}
-- Na figura: **inibina, estradiol, progesterona, FSH, GnRH**. {q-sirio2021-064}
-- Ovulação no ovário implantado: **FSH e LH** (hipófise) e **estrogênios** (ovário). {q-tp20212-010}
-- Progesterona: para a proliferação e **diferencia as glândulas**. {q-fmabc2024-068}
-- Ciclo normal exige eixo íntegro, tireoide e adrenal normais e **trato pérvio**. {q-unesp2025-034}
-- Androgênio só periférico: **di-hidrotestosterona**. {q-sirio2023-073}
-- Veia ovariana esquerda → **renal esquerda**. {q-iamspe2026-049}` },
+          texto: `- **Duas células, dois hormônios** (teoria das duas células): o **LH** estimula a **teca** a fazer androgênio (androstenediona); o **FSH** induz a **aromatase** da granulosa, que converte esse androgênio em estradiol. Quando o LH predomina (como na SOP), sobra androgênio. {q-scmsp2022-046,q-sirio2026-063,q-einstein2027-057}
+- **Fase folicular:** o recrutamento inicial dos folículos é **independente** de gonadotrofinas; depois o FSH seleciona um, que fica **dominante**. O GnRH pulsa com **frequência** alta, a progesterona está baixa e o estrogênio sobe. {q-unesp2023-037,q-unesp2022-031,q-sirio2027-080}
+- **Ovulação:** o estradiol alto vira o sinal de retroalimentação de negativo para **positivo** e dispara o **pico de LH no meio do ciclo**. A ovulação vem **10–12 h após o pico de LH** (24–36 h após o pico de estradiol). Na figura de retroalimentação: **inibina, estradiol, progesterona, FSH, GnRH**. Se o ovário for implantado em outro lugar, ele continua ovulando, porque depende de **FSH e LH** (hipófise) e de **estrogênios** (ovário), não do local. {q-scmsp2026-076,q-fmabc2022-065,q-fmabc2023-077,q-sirio2023-067,q-sirio2021-064,q-tp20212-010}
+- **Fase lútea:** o corpo lúteo faz progesterona, que **para a proliferação e diferencia as glândulas** (endométrio secretor). Sem gravidez ele regride, a progesterona cai e o endométrio descama. {q-fmabc2024-068}
+- **Para menstruar são necessários os quatro andares:** hipotálamo, hipófise, ovário e útero com **trato pérvio**, além de tireoide e adrenal normais. Essa lista é a mesma que organiza a investigação da amenorreia. {q-unesp2025-034}
+- **Anatomia e androgênio que caem:** a **di-hidrotestosterona** só se forma na periferia (5-alfa-redutase do folículo piloso), por isso a finasterida trata o hirsutismo. A veia ovariana esquerda drena para a **renal esquerda**; a direita, direto para a cava. {q-sirio2023-073,q-iamspe2026-049}` },
       ],
     },
     {
@@ -57,35 +51,23 @@ Veja também: **Climatério** (falência ovariana fisiológica), **Endometriose*
         { id: "ame-primaria", titulo: "Amenorreia primária",
           questoes: ["q-adap26-047","q-iamspe2021-052","q-iamspe2025-042","q-unesp2023-034","q-tp20232-093","q-tp20212-095","q-unesp2024-030","q-iamspe2023-053"],
           prosa: `[[Sem mamas e com FSH alto, a gônada não funciona: disgenesia gonadal, e o cariótipo é obrigatório (Turner; com Y, a gônada sai pelo risco de tumor).|q-tp20212-095]] [[Sem mamas e com FSH e LH baixos, o centro falha; com anosmia, é Kallmann (hipogonadismo hipogonadotrófico).|q-unesp2024-030]] [[A histeroscopia vê a cavidade, mas não o fundo externo: separar útero septado de bicorno pede ressonância ou ultrassom 3D.|q-iamspe2023-053]]`,
-          texto: `- Mama normal, sem útero, ovários normais: **Rokitansky** (ductos **paramesonéfricos**). {q-iamspe2021-052,q-iamspe2025-042,q-unesp2023-034,q-tp20232-093}
-- Testosterona masculina e gônadas inguinais: **insensibilidade completa aos androgênios**. {q-adap26-047}
-- M1P1 com FSH muito alto: **disgenesia gonadal**, cariótipo. {q-tp20212-095}
-- M1P1, anosmia, FSH e LH baixos: **hipogonadismo hipogonadotrófico**. {q-unesp2024-030}
-- Septado × bicorno: a histeroscopia **não diferencia**. {q-iamspe2023-053}` },
+          texto: `**Amenorreia primária:** sem menstruar aos 15 anos (ou 13 sem nenhum caractere sexual). Classifica-se com duas perguntas: **tem mama?** (mostra se houve estrogênio) e **tem útero?** **Mama normal, sem útero:** o ovário funciona e o defeito é do trato. Com **ovários e pelos normais** e cariótipo 46,XX: **Rokitansky** (falha dos ductos **paramesonéfricos**). Com **testosterona masculina, gônadas inguinais** e pelos escassos (46,XY): **insensibilidade completa aos androgênios**. {q-iamspe2021-052,q-iamspe2025-042,q-unesp2023-034,q-tp20232-093,q-adap26-047}
+- **Sem mama (M1P1):** não houve estrogênio, e o FSH diz onde está a falha. **FSH muito alto** = a gônada não responde: **disgenesia gonadal**, e o **cariótipo** é obrigatório (Turner; com Y, a gônada sai pelo risco de tumor). **FSH e LH baixos** = o centro não manda o sinal: **hipogonadismo hipogonadotrófico**; com **anosmia**, Kallmann. {q-tp20212-095,q-unesp2024-030}
+- **Malformação uterina:** a histeroscopia vê só a cavidade, então **não diferencia** útero septado de bicorno; para ver o contorno externo é preciso ressonância ou ultrassom 3D. {q-iamspe2023-053}` },
         { id: "ame-investigar", titulo: "Investigar a amenorreia secundária", conferir: true, diretrizes: ["febrasgo-amenorreia"],
           questoes: ["q-famema2021-055","q-amrigs2022-053","q-tp20202-082","q-famema2023-044","q-uspsp1-084","q-uspsp5-032","q-amrigs2024-045","q-scmsp2025-067","q-unesp2021-030","q-einstein2024-050","q-usp2022-081"],
           prosa: `[[Perto dos 45 anos, sem queixas, alguns meses sem menstruar podem ser só a transição menopausal.|q-unesp2021-030,q-usp2022-081]]`,
-          texto: `- Primeiro passo: **β-hCG**, inclusive no homem trans sem testosterona. {q-famema2021-055,q-einstein2024-050}
-- Depois: **TSH e prolactina**. {q-amrigs2022-053}
-- Aos 48 anos: **FSH, prolactina e hCG**. {q-tp20202-082}
-- Teste da progesterona positivo: **estrogênio presente** e trato pérvio. {q-famema2023-044,q-uspsp5-032}
-- Sangrou com progestina, ciclos irregulares: **anovulação/SOP**, progestagênio cíclico. {q-amrigs2024-045,q-uspsp5-032}
-- Obesa com acantose: a progesterona **vai fazer sangrar**. {q-scmsp2025-067}
-- Causas secundárias: **anovulação crônica, falência ovariana, Sheehan**. {q-uspsp1-084}
-- 45 anos sem queixas: **expectante**. {q-unesp2021-030}
-- 43 anos com 60 dias de atraso e teste negativo: banca, **bloqueio de gonadotrofinas**. {q-usp2022-081}` },
+          texto: `- **Investigar a amenorreia secundária em degraus**, do mais comum ao compartimento. 1º **β-hCG** (inclusive no homem trans sem testosterona); 2º **TSH e prolactina**; perto da menopausa (48 anos), **FSH, prolactina e hCG**. {q-famema2021-055,q-einstein2024-050,q-amrigs2022-053,q-tp20202-082}
+- **Teste da progesterona:** se **sangrar**, há estrogênio e o trato é pérvio, então a falha é de **anovulação** (como na SOP, ou na obesa com acantose, que **vai sangrar**); trata-se com **progestagênio cíclico**. As causas secundárias somam **anovulação crônica, falência ovariana e Sheehan**. {q-famema2023-044,q-uspsp5-032,q-amrigs2024-045,q-scmsp2025-067,q-uspsp1-084}
+- **Perto dos 45 anos**, sem queixas, alguns meses sem menstruar podem ser só a transição menopausal: **expectante**. Aos 43 anos com 60 dias de atraso e teste negativo, a banca escolheu **bloqueio de gonadotrofinas**. {q-unesp2021-030,q-usp2022-081}` },
         { id: "ame-causas", titulo: "Prolactina, hipotálamo, falência ovariana e Asherman", conferir: true, diretrizes: ["eshre-iop"],
           questoes: ["q-scmsp2021-061","q-adap22-022","q-unicampdis2024-107","q-unicampdis2025-083","q-usprp2025-057","q-usp2022-089","q-sirio2027-074","q-fmabc2022-063","q-usp2022-086","q-famerp2025-027","q-simepm89-035"],
           casos: ["q-usp2022-086"],
           prosa: `[[A prolactina alta inibe o GnRH: amenorreia, às vezes galactorreia.|q-scmsp2021-061]] [[Estresse, perda de peso e exercício intenso cortam os pulsos de GnRH: FSH e LH baixos, estrogênio baixo e perda óssea, por isso a densitometria.|q-unicampdis2025-083,q-usprp2025-057,q-sirio2027-074,q-fmabc2022-063,q-usp2022-089]] [[Antes dos 40 anos, alteração menstrual por 4 meses ou mais com FSH acima de 25 UI/L é insuficiência ovariana prematura (a ESHRE 2024 pede uma dosagem e só repete em 4–6 semanas na dúvida; as provas cobram duas): pede cariótipo e pré-mutação do FMR1 e terapia hormonal até a idade da menopausa.|q-adap22-022,q-unicampdis2024-107]] [[Curetagem agressiva destrói a camada basal e cola as paredes (Asherman): o teste com estrogênio e progestina não sangra, e a histeroscopia faz o diagnóstico e libera as aderências.|q-famerp2025-027,q-simepm89-035,q-usp2022-086]]`,
-          texto: `- Amenorreia com prolactina alta: **hiperprolactinemia**. {q-scmsp2021-061}
-- FSH muito baixo, sem outras causas: **amenorreia hipotalâmica funcional**. {q-unicampdis2025-083,q-sirio2027-074}
-- FSH e LH baixos, vagina hipotrófica: **hipogonadismo hipogonadotrófico**. {q-fmabc2022-063}
-- Hipotalâmica: pedir **densitometria**. {q-usprp2025-057}
-- FSH 62 repetido aos 32 anos: **insuficiência ovariana prematura**, cariótipo, FMR1 e terapia hormonal até 50. {q-adap22-022,q-unicampdis2024-107}
-- Atleta com fratura de estresse: além de dieta, a banca escolheu **contraceptivo combinado**. {q-usp2022-089}
-- Amenorreia após curetagem: **Asherman**. {q-famerp2025-027,q-usp2022-086}
-- Asherman: histerossalpingografia e **histeroscopia com lise de aderências**. {q-simepm89-035}` },
+          texto: `- **Cada compartimento tem sua causa típica.** **Hipófise:** a **prolactina alta** inibe o GnRH, com amenorreia e às vezes galactorreia (**hiperprolactinemia**). {q-scmsp2021-061}
+- **Hipotálamo:** estresse, perda de peso e exercício intenso cortam os pulsos de GnRH. O resultado é **FSH e LH baixos**, estrogênio baixo e vagina hipotrófica (**amenorreia hipotalâmica funcional**, um hipogonadismo hipogonadotrófico) e perda óssea, por isso se pede **densitometria**. Na atleta com fratura de estresse, além da dieta, a banca escolheu **contraceptivo combinado**. {q-unicampdis2025-083,q-sirio2027-074,q-fmabc2022-063,q-usprp2025-057,q-usp2022-089}
+- **Ovário:** antes dos 40 anos, **FSH alto repetido** (ex. 62 aos 32 anos) = **insuficiência ovariana prematura**: pede **cariótipo e FMR1** e **terapia hormonal até ~50 anos**, para proteger osso e coração. {q-adap22-022,q-unicampdis2024-107}
+- **Útero:** curetagem agressiva destrói a camada basal e cola as paredes (**Asherman**). Nem o estrogênio com progestina faz sangrar; diagnostica-se por histerossalpingografia ou histeroscopia, e a **histeroscopia libera as aderências**. {q-famerp2025-027,q-usp2022-086,q-simepm89-035}` },
       ],
     },
     {
@@ -98,33 +80,22 @@ Veja também: **Climatério** (falência ovariana fisiológica), **Endometriose*
           questoes: ["q-adap25-069","q-unifesp2022-022","q-scmsp2021-069","q-usp2023-024","q-usp2025-001","q-famema2021-047","q-sessp2023-048","q-tp20241-089","q-tp20252-009","q-famerp2025-032","q-einstein2023-055","q-einstein2025-060","q-sirio2022-058","q-unesp2023-035","q-sessp2025-064","q-sirio2027-073"],
           casos: ["q-usp2025-001"],
           prosa: `[[Os fenótipos combinam os critérios: A tem os três; B, anovulação e hiperandrogenismo sem ovário policístico; C, hiperandrogenismo e ovário policístico com ciclos regulares; D, anovulação e ovário policístico sem hiperandrogenismo.|q-unifesp2022-022,q-sessp2023-048]] [[A SOP traz risco de pré-diabetes, apneia do sono e, na gestação, pré-eclâmpsia e diabetes.|q-unesp2023-035]]`,
-          texto: `- Antes de fechar SOP: **TSH, prolactina e 17-OH-progesterona**. {q-adap25-069,q-einstein2025-060}
-- Investigação completa: **β-hCG, FSH, TSH, PRL, testosterona, 17OHP, DHEAS**. {q-tp20241-089}
-- Rotterdam: **2 de 3**. {q-famema2021-047,q-famerp2025-032}
-- Ciclos irregulares, hiperandrogenismo, ovários normais: **fenótipo B**. {q-unifesp2022-022,q-sessp2023-048}
-- Laboratório típico: **LH alto em relação ao FSH**. {q-usp2023-024}
-- Imagem ovariana: muitos folículos periféricos. {q-usp2025-001}
-- Hormônio dos sintomas: **testosterona**. {q-sirio2022-058}
-- Amenorreia pós-pílula com exames normais: **SOP**. {q-tp20252-009}
-- Associação mais frequente: **resistência insulínica**. {q-scmsp2021-069,q-einstein2023-055}
-- Acantose: **resistência à insulina, hiperinsulinemia**. {q-sessp2025-064,q-sirio2027-073}
-- Riscos: **apneia do sono, pré-diabetes, pré-eclâmpsia**. {q-unesp2023-035}` },
+          texto: `- **O mecanismo:** o LH alto (**LH alto em relação ao FSH**) e a **resistência insulínica** (a associação mais frequente; a insulina alta também estimula a teca) fazem o ovário produzir androgênio demais (**testosterona**, o hormônio dos sintomas). Sem a seleção de um folículo dominante, acumulam-se **muitos folículos periféricos** e a mulher não ovula. A **acantose** é a marca da hiperinsulinemia na pele. {q-usp2023-024,q-scmsp2021-069,q-einstein2023-055,q-sirio2022-058,q-usp2025-001,q-sessp2025-064,q-sirio2027-073}
+- **Diagnóstico de exclusão:** Rotterdam pede **2 de 3** critérios (anovulação, hiperandrogenismo, ovário policístico), **depois de excluir** o que imita a SOP: gravidez, tireoide, prolactina e hiperplasia adrenal (**TSH, prolactina e 17-OH-progesterona**; completa: β-hCG, FSH, TSH, PRL, testosterona, 17OHP, DHEAS). Amenorreia ao parar a pílula com exames normais costuma ser a **SOP** que a pílula escondia. {q-famema2021-047,q-famerp2025-032,q-adap25-069,q-einstein2025-060,q-tp20241-089,q-tp20252-009}
+- **Quatro fenótipos:** **A**, os três critérios; **B**, anovulação + hiperandrogenismo, com ovários normais; **C**, hiperandrogenismo + ovário policístico, com ciclos regulares; **D**, anovulação + ovário policístico, sem hiperandrogenismo. Os que têm hiperandrogenismo (A e B) são os de maior risco metabólico. {q-unifesp2022-022,q-sessp2023-048}
+- **Riscos por trás:** pré-diabetes, **apneia do sono** e, na gestação, pré-eclâmpsia e diabetes; a anovulação mantém o endométrio sob estrogênio sem progesterona (hiperplasia). {q-unesp2023-035}` },
         { id: "sop-tratamento", titulo: "Tratamento da SOP", conferir: true, diretrizes: ["sop-2023"],
           questoes: ["q-adap24-034","q-scmsp2023-062","q-usp2025-002","q-usp2025-003","q-usprp2024-084","q-usprp2026-070","q-amrigs2025-049","q-famema2022-054","q-fmabc2021-048"],
           prosa: `[[A base é perder peso e se exercitar: 5 a 10% de perda já faz voltar a ovular.|q-fmabc2021-048]] [[O contraceptivo combinado suprime o LH (menos androgênio na teca), aumenta a SHBG e protege o endométrio da hiperplasia; é a primeira linha para ciclo e hirsutismo.|q-usp2025-002,q-amrigs2025-049,q-famema2022-054,q-scmsp2023-062]] [[Antiandrogênios (espironolactona, finasterida) entram com contracepção segura.|q-usp2025-003]] [[A metformina trata o metabolismo (pré-diabetes) e o letrozol é a primeira escolha para induzir ovulação.|q-usprp2024-084,q-usprp2026-070,q-adap24-034]]`,
-          texto: `- Primeira conduta: **perder peso e atividade física**. {q-fmabc2021-048}
-- Contraceptivo combinado: **reduz o efeito do LH na teca**. {q-usp2025-002}
-- Primeira linha para hirsutismo e ciclo: **contraceptivo combinado**. {q-amrigs2025-049,q-famema2022-054,q-scmsp2023-062}
-- Acne androgênica (com contracepção): **finasterida**. {q-usp2025-003}
-- Glicemia alterada: **metformina**. {q-usprp2024-084,q-usprp2026-070}
-- Quer engravidar, trompas e sêmen normais: **inibidor de aromatase** (letrozol). {q-adap24-034}` },
+          texto: `- **Tratar pelo objetivo da mulher, sempre a partir do peso:** perder **5–10%** do peso com atividade física já reduz a insulina e faz voltar a ovular. É a **primeira conduta** em qualquer objetivo. {q-fmabc2021-048}
+- **Quer regular o ciclo ou tratar o hirsutismo:** **contraceptivo combinado** em 1ª linha. Ele suprime o LH (**reduz o efeito do LH na teca**), aumenta a SHBG (menos testosterona livre) e protege o endométrio. Antiandrogênio (espironolactona, **finasterida** na acne androgênica) só **com contracepção segura**, porque feminiza um feto masculino. {q-usp2025-002,q-amrigs2025-049,q-famema2022-054,q-scmsp2023-062,q-usp2025-003}
+- **Glicemia alterada:** **metformina**. {q-usprp2024-084,q-usprp2026-070}
+- **Quer engravidar** (com trompas e sêmen normais): **letrozol** (inibidor de aromatase), que baixa o estrogênio, eleva o FSH e induz a ovulação. {q-adap24-034}` },
         { id: "sop-outros", titulo: "Outras causas de hiperandrogenismo",
           questoes: ["q-adap23-050","q-unifesp2023-050","q-unifesp2025-069","q-famema2025-056"],
           prosa: `[[Virilização rápida (voz grossa, clitoromegalia) com testosterona acima de cerca de 200 ng/dL é tumor até prova em contrário: ovário e adrenal se examinam por imagem.|q-adap23-050]] [[Na pós-menopausa, virilização progressiva sugere hipertecose ovariana.|q-unifesp2025-069]] [[A hiperplasia adrenal não clássica (deficiência de 21-hidroxilase) imita a SOP e se reconhece pela 17-OH-progesterona alta.|q-famema2025-056]] [[Hirsutismo com ciclos e androgênios normais é idiopático.|q-unifesp2023-050]]`,
-          texto: `- Virilização rápida com testosterona 280: **tumor**, imagem de ovário e adrenais. {q-adap23-050}
-- 61 anos, virilização em 6 meses: **hipertecose**. {q-unifesp2025-069}
-- 17-OHP de 800: **hiperplasia adrenal congênita**. {q-famema2025-056}
-- Hirsutismo com ciclos e exames normais: **idiopático**. {q-unifesp2023-050}` },
+          texto: `- **O que separa SOP de tumor é a velocidade e a intensidade.** A SOP é lenta e leve. **Virilização rápida** (voz grossa, clitoromegalia) com testosterona acima de ~200 ng/dL (ex. 280) = **tumor** até prova em contrário: imagem de **ovário e adrenais**. Na pós-menopausa, virilização progressiva em meses (61 anos) = **hipertecose** ovariana. {q-adap23-050,q-unifesp2025-069}
+- **Hiperplasia adrenal não clássica** (falta da 21-hidroxilase): o precursor acumula e vira androgênio; imita a SOP e se reconhece pela **17-OH-progesterona alta** (ex. 800). **Hirsutismo com ciclos e androgênios normais** é **idiopático** (sensibilidade do folículo piloso). {q-famema2025-056,q-unifesp2023-050}` },
       ],
     },
     {
@@ -137,27 +108,15 @@ Veja também: **Climatério** (falência ovariana fisiológica), **Endometriose*
           questoes: ["q-amrigs2024-041","q-amrigs2020-054","q-usprp2023-031","q-amrigs2024-042","q-sessp2023-044","q-tp20222-092","q-tp20222-093","q-tp20252-094","q-uspsp4-032","q-einstein2021-038","q-einstein2022-048","q-einstein2025-058","q-fmabc2025-066","q-fmabc2024-069","q-unesp2024-019","q-unesp2025-039","q-sirio2026-065","q-tp20231-093"],
           casos: ["q-tp20252-094","q-uspsp4-032"],
           prosa: `[[A adenomiose, endométrio dentro do miométrio, dá útero globoso, miométrio heterogêneo e zona juncional espessa, com sangramento e dismenorreia.|q-einstein2021-038,q-fmabc2025-066]] [[Pólipo aparece como imagem ecogênica com pedículo vascular; mesmo benigno, a histeroscopia diagnostica e retira.|q-sessp2023-044,q-tp20252-094,q-fmabc2024-069]] [[Endométrio espesso com anovulação de longa data pede biópsia, pela hiperplasia.|q-tp20222-093]] [[Útero aumentado na perimenopausa pede ultrassom transvaginal antes do tratamento.|q-tp20222-092]]`,
-          texto: `- Sempre **excluir gravidez**. {q-amrigs2024-041}
-- Imediato na adolescente que sangra: **β-hCG e hemograma**. {q-unesp2024-019,q-unesp2025-039}
-- Vaginite **não** é causa de SUA; endometriose também não. {q-amrigs2020-054,q-einstein2025-058}
-- Na figura FIGO: **SUA-P e SUA-L**. {q-uspsp4-032}
-- Miométrio heterogêneo e zona juncional aumentada: **SUA-A**. {q-einstein2021-038}
-- Sangramento + dismenorreia: **adenomiose**. {q-fmabc2025-066}
-- Imagem com pedículo: **pólipo**, histeroscopia. {q-sessp2023-044,q-tp20252-094,q-fmabc2024-069}
-- Endométrio de 14 mm aos 40 anos: **hiperplasia**, biópsia. {q-tp20222-093}
-- Útero globoso aos 48 anos: **ultrassom transvaginal**. {q-tp20222-092}
-- Pólipo cervical saindo pelo colo: **encaminhar**. {q-amrigs2024-042}
-- Endometrial: ciclos **regulares**, ultrassom normal. {q-usprp2023-031}
-- Aos 47 anos com exames normais: **ovulatória**. {q-einstein2022-048}
-- Adolescente com hemorragia: **anovulação** (disfunção ovulatória). {q-tp20231-093,q-sirio2026-065}` },
+          texto: `- **Primeiro: é gravidez? é grave?** Sempre **excluir gravidez**; na adolescente que sangra, de imediato, **β-hCG e hemograma**. Sangramento vaginal de outra origem (vaginite) não é SUA, e a endometriose também não está no PALM-COEIN. {q-amrigs2024-041,q-unesp2024-019,q-unesp2025-039,q-amrigs2020-054,q-einstein2025-058}
+- **PALM-COEIN separa o que se vê do que não se vê.** **PALM** são as causas estruturais, vistas no exame de imagem ou na histologia: **P**ólipo, **A**denomiose, **L**eiomioma, **M**alignidade/hiperplasia (na figura FIGO: SUA-P e SUA-L). **COEIN** são as não estruturais: **C**oagulopatia, disfunção **O**vulatória, **E**ndometrial, **I**atrogênica, **N**ão classificada. {q-uspsp4-032}
+- **Estruturais pela imagem:** **adenomiose** (útero globoso, miométrio heterogêneo, zona juncional espessa, com sangramento + **dismenorreia**: **SUA-A**); **pólipo** (imagem ecogênica com pedículo vascular: **histeroscopia**, que diagnostica e retira; pólipo saindo pelo colo: **encaminhar**); útero aumentado na perimenopausa (48 anos) = **ultrassom transvaginal** antes de tratar; endométrio espesso (14 mm aos 40 anos) com anovulação longa = **biópsia**, pela hiperplasia. {q-einstein2021-038,q-fmabc2025-066,q-sessp2023-044,q-tp20252-094,q-fmabc2024-069,q-amrigs2024-042,q-tp20222-092,q-tp20222-093}
+- **Não estruturais pelo padrão do ciclo:** **irregular** = disfunção **ovulatória** (a da adolescente com hemorragia, eixo imaturo; e a da perimenopausa, 47 anos com exames normais); **regular** com ultrassom normal = **endometrial** (falha local da hemostasia). {q-tp20231-093,q-sirio2026-065,q-einstein2022-048,q-usprp2023-031}` },
         { id: "sua-tratamento", titulo: "Tratar o sangramento", conferir: true, diretrizes: ["figo-palm-coein"],
           questoes: ["q-usp2024-098","q-famerp2022-034","q-udisc20262-092","q-unicampdis2022-045","q-sirio2024-080","q-fmabc2023-071"],
           prosa: `[[O ácido tranexâmico bloqueia a fibrinólise do endométrio e reduz o volume sem hormônio; no sangramento grave, estabiliza-se primeiro (transfusão se preciso).|q-usp2024-098,q-famerp2022-034,q-udisc20262-092]] [[O progestagênio (oral, injetável, DIU ou implante) atrofia o endométrio e é a terapia hormonal da causa endometrial; o contraceptivo combinado também serve, e a escolha respeita o desejo de gestar.|q-unicampdis2022-045,q-sirio2024-080,q-fmabc2023-071]]`,
-          texto: `- Via oral sem hormônio: **ácido tranexâmico**. {q-usp2024-098,q-famerp2022-034}
-- Sangramento com anemia grave: **transfusão e tranexâmico** EV. {q-udisc20262-092}
-- Endometrial: **progestagênio** (oral, injetável, DIU ou implante). {q-unicampdis2022-045}
-- Útero bicorno com miométrio heterogêneo: **etinilestradiol + drospirenona**. {q-sirio2024-080}
-- Conduta conforme o **desejo reprodutivo**. {q-fmabc2023-071}` },
+          texto: `- **Estabilizar e reduzir o volume:** no sangramento grave com anemia, **transfusão e ácido tranexâmico EV**; fora disso, o **tranexâmico oral** reduz o volume **sem hormônio** (bloqueia a fibrinólise do endométrio). {q-udisc20262-092,q-usp2024-098,q-famerp2022-034}
+- **Hormônio pela causa e pelo desejo de gestar:** o **progestagênio** (oral, injetável, DIU ou implante) atrofia o endométrio e é a terapia da causa endometrial e da anovulatória. O **contraceptivo combinado** também regula, por exemplo na adenomiose com útero bicorno (**etinilestradiol + drospirenona**). Quem quer engravidar não pode receber método que impeça a gestação: a conduta segue o **desejo reprodutivo**. {q-unicampdis2022-045,q-sirio2024-080,q-fmabc2023-071}` },
       ],
     },
     {
@@ -168,17 +127,14 @@ Veja também: **Climatério** (falência ovariana fisiológica), **Endometriose*
       fragmentos: [
         { id: "dor-dismenorreia", titulo: "Dismenorreia",
           questoes: ["q-unifesp2026-047","q-usp2022-088","q-amrigs2025-042","q-uspsp5-034"],
-          texto: `- Cólica desde as primeiras menstruações, exame normal: **AINE** (ácido mefenâmico). {q-usp2022-088,q-amrigs2025-042}
-- Sem melhora, virgem com ultrassom normal: **contraceptivo combinado**. {q-uspsp5-034}
-- Dismenorreia incapacitante com ultrassom normal: **progestagênio contínuo**. {q-unifesp2026-047}` },
+          texto: `- **Primária × secundária:** a **primária** começa nas primeiras menstruações ovulatórias, com exame normal, e vem das **prostaglandinas** do endométrio que descama (contração e isquemia). A **secundária** aparece depois, por doença (endometriose, adenomiose) e tem exame ou imagem alterados. {q-usp2022-088}
+- **Tratar a primária em degraus:** 1º **AINE** (ácido mefenâmico), que bloqueia a prostaglandina; sem melhora, **contraceptivo combinado**, que afina o endométrio (mesmo na virgem com ultrassom normal); dor incapacitante, **progestagênio contínuo**, que tira a menstruação. Se nada melhora, pensar na secundária. {q-amrigs2025-042,q-uspsp5-034,q-unifesp2026-047}` },
         { id: "dor-tdpm", titulo: "Transtorno disfórico pré-menstrual", conferir: true, diretrizes: ["dsm5"],
           questoes: ["q-amrigs2025-060","q-amrigs2020-060","q-amrigs2021-060","q-uspsp1-049","q-uspsp4-025","q-sirio2023-071"],
           prosa: `[[O DSM-5 pede cinco ou mais sintomas na última semana da fase lútea, na maioria dos ciclos, com pelo menos um afetivo (labilidade, irritabilidade, humor deprimido ou ansiedade), e prejuízo funcional.|q-amrigs2020-060,q-sirio2023-071]] [[O inibidor seletivo de recaptação de serotonina funciona em dias, contínuo ou só na fase lútea, e é a primeira linha.|q-uspsp1-049,q-uspsp4-025]]`,
-          texto: `- Fase em que ocorre: **lútea**. {q-amrigs2025-060}
-- Sintomas que somem com a menstruação: **disfórico pré-menstrual**. {q-amrigs2021-060}
-- Critério obrigatório: um sintoma **afetivo** (humor, ansiedade, irritabilidade). {q-sirio2023-071}
-- Critério do DSM-5: **labilidade afetiva**. {q-amrigs2020-060}
-- Primeira linha: **sertralina**, contínua ou na fase lútea. {q-uspsp1-049,q-uspsp4-025}` },
+          texto: `- **O que define é o momento:** sintomas na fase **lútea** que **somem com a menstruação**. Leve, é tensão pré-menstrual; com prejuízo funcional, é **transtorno disfórico pré-menstrual**. {q-amrigs2025-060,q-amrigs2021-060}
+- **DSM-5:** 5 ou mais sintomas na última semana lútea, na maioria dos ciclos, com pelo menos **um afetivo** (**labilidade**, irritabilidade, humor deprimido ou ansiedade) e prejuízo funcional. {q-sirio2023-071,q-amrigs2020-060}
+- **Tratamento:** o ISRS age em dias nessa doença (diferente da depressão), por isso a **sertralina** pode ser **contínua ou só na fase lútea**. {q-uspsp1-049,q-uspsp4-025}` },
       ],
     },
     {

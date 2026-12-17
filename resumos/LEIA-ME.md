@@ -90,6 +90,7 @@ Marcações dentro do texto:
 23. **Fonte lida antes de publicar.** Leia o texto oficial (`npm run texto-oficial`) das diretrizes das seções de conduta e preencha `lidoEm`; só então tire o `conferir: true` daquelas seções. Sem a leitura, a seção continua "a conferir".
 
 24. **Assunto vizinho pequeno vai para dentro de um resumo existente** quando o resumo já trata do tema (capítulo ou seção nova, ligando as questões dele). Ligue **pelo menos metade** das questões do assunto (é o que faz a ferramenta considerá-lo coberto), acrescente o id em `assuntos: [...]` no `catalogo.js` e rode `npm run conjuntos-por-tema -- --gravar`: as questões dele entram além das 20 do tema e vêm primeiro (`docs/PROJETO-INTEGRACAO-RESUMOS.md`, seção 4).
+25. **Construtivo, não gabarito** (pedido de 17/12/2026; modelo: `trabalho-de-parto`). Ponto-chave = **uma regra** que responde a várias questões, com o porquê numa linha ("o occipício vai pelo caminho mais curto: 45°/90°/135°"), nunca uma linha por questão ("OEP: 135°", "ODP: 135°"). Progressão base → classificação → consequência → conduta. Quando a questão cobra um item de uma classificação (tipos de pelve, de pélvica, de desaceleração, de fórcipe), a seção ensina **o conjunto**: os itens não cobrados entram como frase curta e explicada na `prosa` (condição 20). Nada de "o método da figura 3": descreva o caso. Teste da seção: quem a leu acertaria uma variação da questão?
 
 Antes do commit: `npm run resumo -- <tema> --exigir` (os avisos das condições 16 a 21 viram erro) e `node --test testes/resumos.test.mjs`.
 

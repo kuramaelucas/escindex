@@ -30,17 +30,15 @@ Veja também: **Doença trofoblástica gestacional**, **Pré-natal** (imunoglobu
           casos: ["q-uspsp3-056","q-amrigs2024-055","q-amrigs2023-051","q-usprp2021-055"],
           questoes: ["q-unesp2023-025","q-fmabc2024-080","q-unifesp2022-039","q-scmsp2025-072","q-uspsp3-056","q-tp20252-072","q-einstein2025-055","q-amrigs2024-055","q-fmabc2025-075","q-sirio2027-066","q-unicamp2022-057","q-usprp2021-055","q-amrigs2023-051","q-einstein2022-053"],
           prosa: `[[**Ameaça de abortamento**: sangramento discreto, colo fechado, útero compatível e embrião com batimentos. Um pequeno descolamento ovular não muda a conduta: observação, analgésico para cólica, repouso relativo e seguimento do pré-natal; nenhum remédio evita a perda. Se a mulher é Rh negativo não sensibilizada, recebe **imunoglobulina anti-D**.|q-fmabc2024-080,q-unifesp2022-039,q-scmsp2025-072,q-uspsp3-056,q-tp20252-072,q-einstein2025-055]] [[**Inevitável (em curso)**: colo pérvio, cólica forte e sangramento maior; o saco já desceu ou está descendo — não há como segurar. **Incompleto**: colo pérvio ou entreaberto, sangramento e restos na cavidade (eco endometrial espesso e heterogêneo, acima de cerca de 15 mm). Com instabilidade hemodinâmica, esvaziar sem esperar exame.|q-amrigs2024-055,q-fmabc2025-075,q-sirio2027-066,q-unicamp2022-057,q-usprp2021-055]] [[**Completo**: o conteúdo saiu, o colo fecha, a dor e o sangramento cedem, o endométrio fica fino e o hCG cai rápido (mais de 50% em 48 horas) até zerar, sem tratamento. Vilosidades coriônicas no anatomopatológico com hCG negativando confirmam abortamento, mesmo com cariótipo alterado.|q-amrigs2023-051,q-einstein2022-053]]`,
-          texto: `- Ameaça: colo **fechado**, embrião vivo → **expectante**; anti-D se Rh−. {q-fmabc2024-080,q-unifesp2022-039,q-scmsp2025-072,q-uspsp3-056,q-tp20252-072,q-einstein2025-055}
-- Inevitável/incompleto: colo **pérvio**, restos. {q-amrigs2024-055,q-fmabc2025-075,q-sirio2027-066,q-unicamp2022-057,q-usprp2021-055}
-- Completo: hCG **cai rápido**, endométrio fino. {q-amrigs2023-051,q-einstein2022-053}
-- Exame especular e toque primeiro. {q-unesp2023-025}` },
+          texto: `- **O colo separa as formas:** fechado com embrião vivo é **ameaça** (pode seguir); **pérvio** quer dizer que o útero já está expulsando: **inevitável** se o saco está descendo, **incompleto** se há restos (eco endometrial espesso e heterogêneo). {q-amrigs2024-055,q-fmabc2025-075,q-sirio2027-066,q-unicamp2022-057,q-usprp2021-055}
+- **Completo:** o conteúdo saiu, então o colo fecha, a dor cede, o **endométrio fica fino** e o hCG **cai rápido** (mais de 50% em 48 h) sem tratamento. {q-amrigs2023-051,q-einstein2022-053}
+- **Primeiro passo é o exame:** especular (origem do sangue, colo) e toque (colo aberto ou fechado) classificam antes da ultrassonografia. {q-unesp2023-025}` },
         { id: "for-inviavel", titulo: "Quando a ultrassonografia fecha inviabilidade", conferir: true, diretrizes: ["srue-viabilidade"],
           casos: ["q-uspsp1-086"],
           questoes: ["q-famema2022-047","q-famema2025-061","q-uspsp1-086","q-uspsp2-039","q-adap22-039","q-sessp2024-071","q-usprp2021-068"],
           prosa: `[[Os critérios foram feitos para **nunca** interromper uma gestação viável, por isso são exigentes. Fecham inviabilidade: embrião com **CCN ≥ 7 mm sem batimento**; saco gestacional com **diâmetro médio ≥ 25 mm sem embrião** (gestação anembrionada); ausência de embrião com batimento 2 semanas depois de um saco sem vesícula, ou 11 dias depois de saco com vesícula.|q-famema2025-061,q-adap22-039,q-usprp2021-068]] [[Abaixo disso, a resposta é **repetir a ultrassonografia** em 7–14 dias: saco de 15–18 mm com vesícula e sem embrião, ou embrião pequeno sem batimento, pode ser apenas uma gestação mais nova que a data da menstruação faz crer.|q-famema2022-047,q-uspsp1-086,q-uspsp2-039]] [[Embrião com CCN de 10 mm (cerca de 7 semanas) e hCG de 28.000 com batimento é gestação normal.|q-sessp2024-071]]`,
-          texto: `- **CCN ≥ 7 mm sem BCF** ou **saco ≥ 25 mm sem embrião**: inviável. {q-famema2025-061,q-adap22-039,q-usprp2021-068}
-- Abaixo disso: **repetir** em 7–14 dias. {q-famema2022-047,q-uspsp1-086,q-uspsp2-039}
-- CCN 10 mm com BCF: normal. {q-sessp2024-071}` },
+          texto: `- **Abaixo dos critérios, repetir:** como o critério existe para nunca interromper gestação viável, saco ou embrião pequeno sem batimento pede **nova ultrassonografia em 7–14 dias** (pode ser só uma gestação mais nova). {q-famema2022-047,q-uspsp1-086,q-uspsp2-039}
+- **Normal:** CCN de 10 mm (cerca de 7 semanas) com batimento é gestação viável. {q-sessp2024-071}` },
       ],
     },
     {
@@ -51,10 +49,9 @@ Veja também: **Doença trofoblástica gestacional**, **Pré-natal** (imunoglobu
           casos: ["q-usprp2021-068"],
           questoes: ["q-adap22-039","q-usprp2021-068","q-usprp2021-055","q-unicamp2022-057","q-famerp2026-027","q-usprp2026-064"],
           prosa: `[[Útero até 12 semanas: a **aspiração** (manual intrauterina ou elétrica) é o método de escolha, mais segura que a curetagem, com menos perfuração e sinéquia; o misoprostol 800 mcg vaginal é a alternativa para quem prefere evitar procedimento.|q-adap22-039,q-usprp2021-068,q-usprp2021-055]] [[Sangramento ativo com taquicardia e hipotensão pede esvaziamento imediato; onde não há aspiração, a prova aceitou **curetagem**.|q-unicamp2022-057]] [[Acima de 12 semanas há ossos fetais: primeiro o **misoprostol** para expulsar o feto, depois curetagem dos restos.|q-famerp2026-027]] [[Depois de uma perda única, não há intervalo obrigatório nem investigação: se a mulher está bem e deseja, está **liberada para nova gestação**.|q-usprp2026-064]]`,
-          texto: `- Até 12 semanas: **aspiração** ou misoprostol. {q-adap22-039,q-usprp2021-068,q-usprp2021-055}
-- Instável: esvaziar já. {q-unicamp2022-057}
-- Acima de 12 semanas: **misoprostol, depois curetagem**. {q-famerp2026-027}
-- Uma perda: **liberar** nova gestação. {q-usprp2026-064}` },
+          texto: `- **Instável, esvaziar já:** o sangramento vem dos restos; sem tirá-los, não para. {q-unicamp2022-057}
+- **Acima de 12 semanas:** há ossos fetais, que a aspiração não retira com segurança: **misoprostol** para expulsar, depois **curetagem** dos restos. {q-famerp2026-027}
+- **Depois de uma perda única:** não há investigação nem intervalo obrigatório; se ela deseja, está **liberada** para nova gestação. {q-usprp2026-064}` },
         { id: "con-infectado", titulo: "Aborto infectado", conferir: true, diretrizes: ["ms-abortamento"],
           questoes: ["q-adap26-049","q-unesp2024-027"],
           prosa: `[[Febre, útero doloroso, secreção purulenta pelo colo e leucocitose depois de manipulação ou perda: os restos são meio de cultura para germes polimicrobianos (anaeróbios, gram-negativos). Tratamento: **antibiótico venoso de amplo espectro** (clindamicina com gentamicina) e **esvaziamento uterino** precoce — sem tirar a fonte, a infecção não cede. Mesmo com feto ainda com batimento, a gestação é interrompida.|q-adap26-049,q-unesp2024-027]]`,
@@ -68,10 +65,9 @@ Veja também: **Doença trofoblástica gestacional**, **Pré-natal** (imunoglobu
         { id: "ect-diagnostico", titulo: "Diagnóstico e conduta", conferir: true, diretrizes: ["acog-ectopica"],
           questoes: ["q-fmabc2026-063","q-famema2021-044","q-udisc20262-086","q-unifesp2026-049","q-einstein2025-055","q-adap21-055","q-sessp2026-066","q-tp20251-089","q-didepm-018"],
           prosa: `[[Com beta-hCG positivo e sangramento, o próximo passo é a **ultrassonografia transvaginal** para localizar a gestação.|q-fmabc2026-063,q-einstein2025-055]] [[Útero vazio sem massa anexial é **gestação de localização desconhecida**: hCG de 1.000 sozinho não fecha ectópica. Repete-se o hCG em 48 horas: numa gestação intrauterina viável ele sobe pelo menos 35–50% (o mínimo depende do valor inicial); subida menor ou platô indicam gestação inviável, com forte suspeita de ectópica; queda indica aborto em resolução.|q-famema2021-044,q-udisc20262-086,q-unifesp2026-049]] [[Ectópica íntegra, estável, sem batimento, massa pequena e hCG baixo (abaixo de cerca de 5.000) com função hepática, renal e hematológica normais: **metotrexato** intramuscular e hCG seriado.|q-adap21-055]] [[Choque, dor à descompressão, fundo de saco abaulado e líquido livre: **ectópica rota** — reposição com sangue e cirurgia de urgência, sem esperar exame.|q-sessp2026-066,q-tp20251-089,q-didepm-018]]`,
-          texto: `- hCG positivo com sangramento: **USG transvaginal**. {q-fmabc2026-063,q-einstein2025-055}
-- Útero vazio: localização desconhecida; **hCG em 48 h**. {q-famema2021-044,q-udisc20262-086,q-unifesp2026-049}
-- Íntegra, estável, hCG baixo: **metotrexato**. {q-adap21-055}
-- Instável: **cirurgia já**. {q-sessp2026-066,q-tp20251-089,q-didepm-018}` },
+          texto: `- **Útero vazio sem massa:** é **localização desconhecida**, não ectópica; repete-se o **hCG em 48 h** (sobe ≥ 35–50% na viável; subida menor ou platô sugere ectópica; queda, aborto em resolução). {q-famema2021-044,q-udisc20262-086,q-unifesp2026-049}
+- **Metotrexato:** só quando a tuba está **íntegra**, a mulher **estável**, sem batimento, massa pequena e **hCG baixo** (até cerca de 5.000), porque o remédio age sobre trofoblasto pouco ativo. {q-adap21-055}
+- **Instável ou rota:** choque e líquido livre vão para **cirurgia já**, sem esperar exame. {q-sessp2026-066,q-tp20251-089,q-didepm-018}` },
       ],
     },
     {
@@ -81,14 +77,12 @@ Veja também: **Doença trofoblástica gestacional**, **Pré-natal** (imunoglobu
         { id: "rep-causas", titulo: "SAF, trombofilias e investigação", conferir: true, diretrizes: ["eshre-rpl"],
           questoes: ["q-sessp2024-079","q-usprp2026-073","q-adap25-078","q-einstein2027-047","q-iamspe2023-059","q-sirio2024-074"],
           prosa: `[[Com investigação negativa (anticorpos antifosfolípides, glicemia, TSH, útero normais), a conduta é **acompanhamento regular com apoio psicológico**; não há remédio empírico que aumente a chance de nascido vivo.|q-sessp2024-079,q-usprp2026-073]] [[**Síndrome antifosfolípide obstétrica**: critério clínico (perdas) e anticorpo em título moderado ou alto, confirmado após 12 semanas. Confirmada, trata-se com **AAS em dose baixa e heparina de baixo peso molecular profilática**; sem confirmação, não se inicia, porque anticorpos transitórios aparecem após infecções e na própria gestação.|q-adap25-078,q-einstein2027-047,q-iamspe2023-059]] [[As trombofilias hereditárias não têm relação comprovada com perda precoce; quando se pesquisa, são fator V de Leiden, mutação da protrombina e deficiências de antitrombina e proteínas C e S — **MTHFR não** se pesquisa.|q-sirio2024-074]]`,
-          texto: `- Investigação negativa: **apoio e acompanhamento**. {q-sessp2024-079,q-usprp2026-073}
-- SAF confirmada: **AAS + HBPM profilática**; sem confirmação, aguardar. {q-adap25-078,q-einstein2027-047,q-iamspe2023-059}
-- MTHFR **não** se pesquisa. {q-sirio2024-074}` },
+          texto: `- **SAF:** anticorpo em título moderado/alto **confirmado após 12 semanas** + perdas → **AAS em dose baixa + HBPM profilática**; sem confirmação não se trata, porque anticorpos transitórios surgem após infecção. {q-adap25-078,q-einstein2027-047,q-iamspe2023-059}
+- **Trombofilias hereditárias:** se pesquisadas, são fator V de Leiden, protrombina, antitrombina e proteínas C e S; **MTHFR não** entra (não tem relação com perda). {q-sirio2024-074}` },
         { id: "rep-iic", titulo: "Insuficiência istmocervical", conferir: true, diretrizes: ["eshre-rpl"],
           questoes: ["q-tp20212-087","q-amrigs2022-057","q-amrigs2023-053","q-adap21-068"],
           prosa: `[[O colo se dilata **sem dor**, no **segundo trimestre**, e expulsa um feto vivo, muitas vezes com bolsa rota antes de contração: é a fraqueza do colo, congênita ou adquirida (conização, dilatações e curetagens).|q-tp20212-087,q-amrigs2022-057]] [[Com história típica, **cerclagem eletiva (McDonald) entre 12 e 14 semanas**; a via transabdominal fica para quando a vaginal falhou ou o colo é curto demais, e cerclagem com bolsa prolapsada é situação de exceção, não indicação principal.|q-adap21-068,q-amrigs2023-053]]`,
-          texto: `- Perda **indolor no 2.º trimestre**: insuficiência istmocervical. {q-tp20212-087,q-amrigs2022-057}
-- **Cerclagem** 12–14 semanas. {q-adap21-068,q-amrigs2023-053}` },
+          texto: `- **Cerclagem eletiva entre 12 e 14 semanas:** depois do risco de perda do primeiro trimestre e antes de o colo fraco ceder, na mulher com história típica (perda indolor no 2.º trimestre). {q-adap21-068,q-amrigs2023-053}` },
       ],
     },
     {
@@ -98,10 +92,9 @@ Veja também: **Doença trofoblástica gestacional**, **Pré-natal** (imunoglobu
         { id: "leg-situacoes", titulo: "Estupro, anencefalia e o que exigir", conferir: true, diretrizes: ["ms-abortamento","stf-adpf54"],
           questoes: ["q-adap24-077","q-unifesp2024-066","q-unifesp2026-071","q-adap26-071","q-uspsp1-097","q-uspsp5-095"],
           prosa: `[[Na gravidez por estupro, **não se exige boletim de ocorrência, laudo do IML nem autorização judicial**: basta a palavra da mulher, registrada em termo de consentimento livre e esclarecido e termo de responsabilidade, com o parecer da equipe.|q-adap24-077,q-unifesp2024-066]] [[Relação sexual com menor de 14 anos é **estupro de vulnerável**, mesmo consentida; a lei não fixa limite de idade gestacional para a interrupção nesse caso.|q-unifesp2026-071]] [[Anencefalia diagnosticada por ultrassonografia (laudo com duas imagens, assinado por dois médicos): a interrupção é permitida por decisão da gestante, **sem autorização judicial**.|q-adap26-071]] [[Quando a situação não está prevista em lei, acolher, esclarecer os impedimentos legais e as alternativas (adoção), informar os riscos do aborto inseguro e os sinais de alarme; com adolescente, ouvir o contexto, oferecer apoio psicológico e social qualquer que seja a decisão.|q-uspsp1-097,q-uspsp5-095]]`,
-          texto: `- Estupro: **sem BO**, sem laudo, sem juiz; termos assinados. {q-adap24-077,q-unifesp2024-066}
-- Menor de 14 anos: estupro de vulnerável, **qualquer idade gestacional**. {q-unifesp2026-071}
-- Anencefalia: decisão da gestante. {q-adap26-071}
-- Fora da lei: **acolher e reduzir danos**. {q-uspsp1-097,q-uspsp5-095}` },
+          texto: `- **Menor de 14 anos:** é **estupro de vulnerável** mesmo consentido, e a lei não fixa limite de **idade gestacional** para a interrupção. {q-unifesp2026-071}
+- **Anencefalia:** com laudo de ultrassonografia, a interrupção é **decisão da gestante**, sem autorização judicial. {q-adap26-071}
+- **Fora da lei:** não se faz, mas se **acolhe**: explicar impedimentos e alternativas, riscos do aborto inseguro e sinais de alarme (**redução de danos**). {q-uspsp1-097,q-uspsp5-095}` },
       ],
     },
     {

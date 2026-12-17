@@ -9,6 +9,7 @@
   assunto: "ass-prenatal",
   criadoEm: "2026-11-19",
   fontes: [
+    { id: "caderneta-gestante", texto: "Ministério da Saúde — Caderneta da Gestante (curvas brasileiras de ganho de peso gestacional, desde a 6ª ed., 2022), gov.br/saude: ganho até 40 semanas por IMC pré-gestacional", lidoEm: "2026-12-17" },
     { id: "calendario-vacinal", texto: "Ministério da Saúde — Calendário Nacional de Vacinação 2026, ciclo de vida: gestante (PNI, gov.br)", lidoEm: "2026-11-19" },
     { id: "ms-prenatal", texto: "Ministério da Saúde — Cadernos de Atenção Básica nº 32: Atenção ao Pré-natal de Baixo Risco (2012) e Caderneta da Gestante", lidoEm: null },
     { id: "ms-alto-risco", texto: "Ministério da Saúde — Manual de Gestação de Alto Risco (2022)", lidoEm: null },
@@ -30,40 +31,27 @@ Veja também: **Trabalho de parto e parto**, **Diabetes gestacional**, **Hiperte
       fragmentos: [
         { id: "fis-diagnostico", titulo: "Diagnóstico da gravidez",
           questoes: ["q-scmsp2023-071","q-scmsp2026-071","q-usprp2024-096","q-iamspe2021-057","q-sessp2026-069","q-sirio2023-062","q-sirio2021-069","q-unifesp2023-055"],
-          prosa: `[[No ultrassom transvaginal, a sequência de aparecimento é reação decidual, saco gestacional, vesícula vitelínica, embrião e batimentos.|q-sessp2026-069]] [[Os sinais de presunção (mamas doloridas, náusea) vêm antes; os de probabilidade, ao toque, depois: o amolecimento do istmo (Hegar) aparece por volta de 6 a 8 semanas.|q-sirio2021-069,q-iamspe2021-057]] [[Teste de urina negativo com atraso curto pode ser cedo demais: repete-se em 15 dias.|q-usprp2024-096]]`,
-          texto: `- Função principal do hCG: **sustentar o corpo lúteo**. {q-scmsp2023-071}
-- Atraso, mamas doloridas e náusea: **teste imunológico de urina** para β-hCG. {q-scmsp2026-071}
-- Teste negativo com atraso de 1 semana: **repetir em 15 dias**. {q-usprp2024-096}
-- **Sinal de Hegar** (istmo amolecido): surge por volta de **6 a 8 semanas** e com 10 semanas já está presente. {q-iamspe2021-057}
-- Atraso de 3 dias: espera-se só **sensibilidade mamária**. {q-sirio2021-069}
-- Sequência no ultrassom: **decídua, saco, vesícula, embrião, batimentos**. {q-sessp2026-069}
-- Falso-positivo: **hipotireoidismo, anticonvulsivantes**. {q-sirio2023-062}
-- Cisto de 6 cm com vascularização periférica no 1º trimestre (corpo lúteo): **expectante**. {q-unifesp2023-055}` },
+          prosa: `Os sinais de gravidez se dividem em três grupos, pela origem: **presunção** (o que a mulher sente: atraso, náusea, mamas doloridas, polaciúria), **probabilidade** (o que o examinador acha no útero e na vagina: amolecimento do istmo de Hegar, assimetria de Piskacek, colo amolecido de Goodell, mucosa violácea de Chadwick/Jacquemier, aumento do útero) e **certeza** (o que vem do feto: batimentos, movimentos palpados pelo examinador, imagem no ultrassom). [[Os sinais de presunção (mamas doloridas, náusea) vêm antes; os de probabilidade, ao toque, depois: o amolecimento do istmo (Hegar) aparece por volta de 6 a 8 semanas.|q-sirio2021-069,q-iamspe2021-057]] [[No ultrassom transvaginal, a sequência de aparecimento é reação decidual, saco gestacional, vesícula vitelínica, embrião e batimentos.|q-sessp2026-069]] [[Teste de urina negativo com atraso curto pode ser cedo demais: repete-se em 15 dias.|q-usprp2024-096]]`,
+          texto: `- **O hCG existe para manter o corpo lúteo** produzindo progesterona até a placenta assumir essa função (entre ~7 e 10 semanas). Por isso ele é o marcador do diagnóstico: **teste imunológico de urina** diante de atraso, mamas doloridas e náusea; negativo com atraso curto (1 semana) pode ser cedo, **repetir em 15 dias**. Falso-positivo raro: **hipotireoidismo, anticonvulsivantes**. O corpo lúteo pode formar cisto (até ~6 cm, vascularização periférica) que regride sozinho: **expectante**. {q-scmsp2023-071,q-scmsp2026-071,q-usprp2024-096,q-sirio2023-062,q-unifesp2023-055}
+- **Os sinais aparecem na ordem presunção → probabilidade → certeza:** com 3 dias de atraso espera-se só **sensibilidade mamária**; o **Hegar** (istmo amolecido) surge por volta de **6–8 semanas** e com 10 já está presente. {q-sirio2021-069,q-iamspe2021-057}
+- **No ultrassom transvaginal, o que se forma primeiro aparece primeiro:** **decídua → saco → vesícula vitelínica → embrião → batimentos** (estes por volta de 6 semanas). {q-sessp2026-069}` },
         { id: "fis-modificacoes", titulo: "Modificações maternas e queixas comuns",
           questoes: ["q-scmsp2021-071","q-amrigs2020-043","q-iamspe2021-059","q-einstein2027-049","q-tp20251-082","q-usp2024-108","q-usp2023-036","q-famema2025-063","q-fmabc2022-070"],
           casos: ["q-usp2023-036"],
           prosa: `[[O estrogênio e a progesterona fazem a mama crescer por hiperplasia glandular.|q-tp20251-082]] [[Dor no baixo ventre e no ligamento inguinal com colo fechado é estiramento do ligamento redondo, não trabalho de parto.|q-usp2024-108]] [[A gengiva fica hiperemiada e sangra (gengivite gravídica, às vezes com granuloma piogênico); trata-se com higiene e dentista, porque a doença periodontal se associa a prematuridade.|q-usp2023-036,q-famema2025-063]] [[A frequência cardíaca fetal normal é 110 a 160 bpm e sobe com a movimentação.|q-fmabc2022-070]]`,
-          texto: `- Volemia aumenta à custa do **plasma**. {q-iamspe2021-059}
-- Respiratório: **volume residual diminui**. {q-amrigs2020-043}
-- Metabolismo lipídico **anabólico** no início e **catabólico** no fim. {q-scmsp2021-071,q-einstein2027-049}
-- Mamas maiores: **hiperplasia glandular** por estrogênio e progesterona. {q-tp20251-082}
-- Dor inguinal no 3º trimestre: **ligamento redondo**. {q-usp2024-108}
-- Lesão gengival vermelha que sangra: **higiene bucal**. {q-usp2023-036}
-- Gengivite: **encaminhar ao dentista** (risco de prematuridade). {q-famema2025-063}
-- FCF de **110 a 160 bpm**. {q-fmabc2022-070}` },
+          texto: `- **O corpo se adapta para nutrir o feto e aguentar a perda do parto.** A **volemia sobe à custa do plasma** (mais que das hemácias, daí a anemia dilucional); o débito cardíaco aumenta e a PA cai no 2º trimestre. {q-iamspe2021-059}
+- **Respiração:** o útero eleva o diafragma, então **o volume residual e a capacidade residual funcional caem**; a progesterona aumenta o volume corrente (alcalose respiratória leve). {q-amrigs2020-043}
+- **Metabolismo em duas metades:** no início, **anabólico** (a mãe estoca gordura); no fim, **catabólico**, com resistência à insulina pelos hormônios placentários, para desviar glicose ao feto (é a base do diabetes gestacional). {q-scmsp2021-071,q-einstein2027-049}
+- **Queixas benignas que a prova testa:** mama cresce por **hiperplasia glandular** (estrogênio e progesterona); dor inguinal no 3º trimestre com colo fechado = **ligamento redondo**; gengiva vermelha que sangra = gengivite gravídica, **higiene e dentista** (a doença periodontal se associa a prematuridade). {q-tp20251-082,q-usp2024-108,q-usp2023-036,q-famema2025-063}
+- **FCF normal: 110 a 160 bpm**, subindo com a movimentação. {q-fmabc2022-070}` },
         { id: "fis-placenta", titulo: "Placenta e líquido amniótico",
           questoes: ["q-scmsp2023-072","q-amrigs2024-053","q-amrigs2024-058","q-sessp2025-071","q-sessp2025-072","q-sirio2021-068","q-amrigs2022-044","q-amrigs2022-045","q-iamspe2026-058","q-amrigs2025-057"],
           casos: ["q-amrigs2024-058"],
           prosa: `[[A placenta troca por difusão simples (gases), transporte ativo (aminoácidos) e pinocitose (imunoglobulina G e albumina).|q-amrigs2024-053,q-sessp2025-072]] [[Na segunda metade, o líquido amniótico é sobretudo urina fetal e sai pela deglutição; por isso agenesia renal ou insuficiência placentária reduzem o líquido, e obstrução digestiva ou diabetes o aumentam.|q-scmsp2023-072,q-amrigs2022-045,q-iamspe2026-058]] [[O índice de líquido abaixo de 5 cm é oligodrâmnio; ausência de líquido no termo é indicação de interromper a gestação.|q-amrigs2022-044,q-amrigs2025-057]]`,
-          texto: `- Transporte placentário: **difusão, transporte ativo e pinocitose**. {q-amrigs2024-053}
-- Imunoglobulinas e albumina: **pinocitose**. {q-sessp2025-072}
-- Estrutura da figura: **córion frondoso** (futura placenta). {q-amrigs2024-058}
-- Células de Hofbauer no âmnio: camada **fibroblástica**. {q-sessp2025-071}
-- Volume regulado por **diurese e deglutição fetal**. {q-scmsp2023-072}
-- Líquido **turvo** perto do termo, por células descamadas. {q-sirio2021-068}
-- Oligodrâmnio: ILA **< 5**. {q-amrigs2022-044}
-- Polidrâmnio: causa mais comum **idiopática**; pós-datismo **não** causa. {q-amrigs2022-045,q-iamspe2026-058}
-- Adramnia com 41 semanas: **interromper**. {q-amrigs2025-057}` },
+          texto: `- **Cada molécula atravessa a placenta pelo mecanismo do seu tamanho:** gases por **difusão simples**, glicose por difusão facilitada, aminoácidos por **transporte ativo**, moléculas grandes (**IgG, albumina**) por **pinocitose**. {q-amrigs2024-053,q-sessp2025-072}
+- **Anexos:** o córion em contato com a decídua basal fica viloso e vira a placenta (**córion frondoso**); o resto alisa (córion liso). O âmnio tem camadas, e as células de **Hofbauer** (macrófagos) ficam na **fibroblástica**. {q-amrigs2024-058,q-sessp2025-071}
+- **O líquido é urina fetal que sai pela deglutição** (na 2ª metade): por isso ele se regula por **diurese e deglutição**; o que tira urina (agenesia renal, insuficiência placentária) **reduz**, e o que impede engolir (atresia, malformação neurológica) ou aumenta a diurese (diabetes) **aumenta**. Perto do termo fica **turvo** por células descamadas. {q-scmsp2023-072,q-sirio2021-068}
+- **Medir:** **oligodrâmnio = ILA < 5 cm** (ou maior bolsão < 2 cm); polidrâmnio = ILA ≥ 25 (ou bolsão ≥ 8), cuja causa mais comum é **idiopática** (o pós-datismo reduz, não aumenta). Adramnia a termo (41 semanas): **interromper**. {q-amrigs2022-044,q-amrigs2022-045,q-iamspe2026-058,q-amrigs2025-057}` },
       ],
     },
     {
@@ -76,31 +64,18 @@ Veja também: **Trabalho de parto e parto**, **Diabetes gestacional**, **Hiperte
           questoes: ["q-famema2021-050","q-unesp2025-021","q-fmabc2025-073","q-fmabc2022-069","q-sirio2021-073","q-tp20261-035","q-fmabc2023-061","q-amrigs2024-060","q-amrigs2024-050"],
           casos: ["q-amrigs2024-060"],
           prosa: `[[O ultrassom de 11 a 14 semanas mede a translucência nucal e faz a primeira avaliação morfológica.|q-amrigs2024-050]] [[A fecundação acontece cerca de 14 dias após a DUM no ciclo de 28 dias; a relação dessa data aponta a paternidade.|q-sirio2021-073]]`,
-          texto: `- DUM 10/08/2024: DPP **17/05/2025** (Nägele). {q-fmabc2025-073}
-- DUM 26/01/24 em 12/03/24: **6 semanas e 4 dias**, DPP **01/11/24**. {q-unesp2025-021}
-- Ultrassom de 10 semanas: DUM e DPP calculadas de trás para frente. {q-famema2021-050}
-- 6 4/7 semanas: batimentos **já visíveis** ao transvaginal. {q-fmabc2022-069}
-- DUM 28/10 com relações em 10/11 e 20/11: DPP **04/08**, pai **A**. {q-sirio2021-073}
-- Ultrassom de 8 semanas prevalece: **25 semanas e 2 dias**. {q-tp20261-035}
-- Troca pela ultrassonografia precoce se diferença **> 7 dias**. {q-fmabc2023-061}
-- Erro da datação **cresce** com a idade gestacional. {q-amrigs2024-060}
-- Com 11 semanas: **morfológico de 1º trimestre** (translucência nucal). {q-amrigs2024-050}` },
+          texto: `- **Nägele:** DUM **+ 7 dias − 3 meses** (+1 ano se passar de março). Ex.: DUM 10/08/2024 → DPP **17/05/2025**; DUM 26/01/24 → DPP **01/11/24**, e em 12/03/24 a IG é **6 semanas e 4 dias**, quando os batimentos **já são visíveis** ao transvaginal. {q-fmabc2025-073,q-unesp2025-021,q-fmabc2022-069}
+- **DUM ou ultrassom?** No 1º trimestre todos os embriões têm quase o mesmo tamanho, então o ultrassom precoce data com erro pequeno, que **cresce com a IG** (no 3º trimestre o tamanho já reflete o crescimento de cada feto). Por isso o **ultrassom precoce prevalece** e substitui a DUM se a diferença passa de **7 dias**; dele se calcula a IG de hoje (ex.: **25 semanas e 2 dias**) e a DPP. {q-famema2021-050,q-tp20261-035,q-fmabc2023-061,q-amrigs2024-060}
+- **Fecundação ~14 dias após a DUM** (ciclo de 28): a relação perto dessa data aponta a paternidade (DUM 28/10, DPP **04/08**, pai **A**). {q-sirio2021-073}
+- **Entre 11 e 14 semanas:** **morfológico de 1º trimestre**, com translucência nucal. {q-amrigs2024-050}` },
         { id: "aco-consultas", titulo: "Consultas, risco e cuidado", conferir: true, diretrizes: ["ms-prenatal","ms-alto-risco"],
           questoes: ["q-scmsp2026-087","q-amrigs2023-043","q-uspsp4-048","q-sessp2024-072","q-unesp2025-099","q-usp2023-109","q-usp2026-074","q-sirio2024-084","q-unicamp2022-054","q-scmsp2025-062","q-fmabc2021-052","q-usp2024-109","q-amrigs2023-054"],
           casos: ["q-amrigs2023-054"],
           prosa: `[[Epilepsia, óbito fetal anterior e doenças crônicas levam ao pré-natal de alto risco, que investiga a causa e antecipa a vigilância.|q-sirio2024-084,q-unicamp2022-054,q-scmsp2025-062]] [[Para a gestante que falta, a pergunta aberta sobre as barreiras funciona melhor que a cobrança; a gestante tem estabilidade no emprego.|q-usp2023-109,q-usp2026-074]] [[O cinto de três pontos passa abaixo do abdome, sobre a pelve, e a faixa diagonal entre as mamas.|q-amrigs2023-054]] Altura uterina maior que o esperado no termo pede ultrassom para estimar o peso.`,
-          texto: `- Consultas **mensais até 28**, **quinzenais até 36**, **semanais** depois. {q-scmsp2026-087,q-uspsp4-048}
-- Com 22 semanas, sem queixa: retorno em **30 dias**. {q-amrigs2023-043}
-- Mínimo de **6 consultas**, com consulta odontológica e puerperal. {q-sessp2024-072}
-- Humanização: 1ª consulta **até o 4º mês** e risco em toda consulta. {q-unesp2025-099}
-- Adesão: perguntar **o que impede** a vinda. {q-usp2023-109}
-- Primeiro trimestre com vômitos e risco psicossocial: orientar **direitos trabalhistas**. {q-usp2026-074}
-- **Epilepsia**: pré-natal de alto risco. {q-sirio2024-084}
-- Antecedente de óbito fetal: **alto risco**; banca: investigar trombofilias. {q-unicamp2022-054}
-- Óbito fetal anterior com 37 sem: ácido fólico, **vitalidade após 32 sem**, parto com **39 sem**. {q-scmsp2025-062}
-- 42 anos, com antecedentes: **ecocardiograma fetal** com 28 semanas. {q-fmabc2021-052}
-- Altura uterina grande a termo: **ultrassom para peso fetal**. {q-usp2024-109}
-- Cinto: **abaixo do abdome**, diagonal entre as mamas. {q-amrigs2023-054}` },
+          texto: `- **Ritmo das consultas acompanha o risco, que cresce no fim:** **mensais até 28** semanas, **quinzenais até 36**, **semanais** depois (com 22 semanas sem queixa: retorno em **30 dias**); mínimo de **6 consultas** (MS), com odontológica e puerperal; primeira **até o 4º mês** e reavaliação do risco em toda consulta. {q-scmsp2026-087,q-uspsp4-048,q-amrigs2023-043,q-sessp2024-072,q-unesp2025-099}
+- **Alto risco é quem tem doença ou história que muda a vigilância:** **epilepsia**, doenças crônicas, **óbito fetal anterior** (investigar a causa; banca: trombofilias; ácido fólico, vitalidade **após 32 semanas**, parto com **39**). Idade avançada com antecedentes: **ecocardiograma fetal** por volta de 28 semanas. {q-sirio2024-084,q-unicamp2022-054,q-scmsp2025-062,q-fmabc2021-052}
+- **Cuidado é também vínculo e direitos:** para quem falta, perguntar **o que impede** a vinda (cobrança afasta); com risco psicossocial, orientar **direitos trabalhistas** (estabilidade no emprego). {q-usp2023-109,q-usp2026-074}
+- **Detalhes práticos:** altura uterina grande a termo, **ultrassom para peso fetal**; cinto de três pontos **abaixo do abdome**, diagonal entre as mamas. {q-usp2024-109,q-amrigs2023-054}` },
       ],
     },
     {
@@ -122,20 +97,15 @@ Veja também: **Trabalho de parto e parto**, **Diabetes gestacional**, **Hiperte
 - TOTG com 24–28 sem; toxo IgG+ é **imune**; HTLV positivo: **sem aleitamento**. {q-unesp2026-022}` },
         { id: "exa-urina", titulo: "Bacteriúria e infecção urinária",
           questoes: ["q-uspsp2-048","q-einstein2022-060","q-unesp2025-028","q-uspsp1-085"],
-          texto: `- Bacteriúria assintomática: **antibiótico oral** e urocultura de controle. {q-uspsp2-048}
-- Opção em dose única: **fosfomicina**. {q-einstein2022-060}
-- *E. coli* ESBL: **carbapenêmico** no hospital. {q-unesp2025-028}
-- Segunda infecção na gestação: **profilaxia** até o fim da gestação. {q-uspsp1-085}` },
+          texto: `- **Por que tratar mesmo sem sintoma:** a progesterona relaxa o ureter e o útero o comprime, a urina para e a bactéria sobe; sem tratamento, parte das bacteriúrias vira **pielonefrite**, que desencadeia parto prematuro. Bacteriúria assintomática ou cistite: **antibiótico oral** guiado pela cultura (a **fosfomicina** é opção em dose única) e **urocultura de controle**, porque a recidiva é comum. {q-uspsp2-048,q-einstein2022-060}
+- **Germe resistente** (*E. coli* ESBL): **carbapenêmico** no hospital. **Segunda infecção** na gestação: **profilaxia** até o fim da gestação. {q-unesp2025-028,q-uspsp1-085}` },
         { id: "exa-anemia", titulo: "Anemia e suplementação de ferro", conferir: true, diretrizes: ["ms-ferro"],
           questoes: ["q-unifesp2025-076","q-tp20202-091-ia","q-unicamp2023-055","q-uspsp4-038","q-sirio2025-069","q-uspsp5-045","q-unesp2026-031","q-usp2026-097"],
           prosa: `[[Toda gestante recebe 40 mg de ferro elementar ao dia da primeira consulta até o fim da gestação; hemoglobina abaixo de 11 g/dL é anemia e pede dose de tratamento (160–200 mg).|q-tp20202-091-ia,q-unicamp2023-055,q-unifesp2025-076,q-uspsp4-038]] [[O cálcio do leite atrapalha a absorção do ferro.|q-uspsp5-045]] [[Anemia macrocítica aponta folato ou B12; plaquetas um pouco baixas no fim da gestação, com o resto normal, são plaquetopenia gestacional.|q-sirio2025-069,q-unesp2026-031]] [[Sopro e cansaço na gestante anêmica, com sopro sistólico funcional, são da anemia, não da valva.|q-usp2026-097]]`,
-          texto: `- Profilaxia: **40 mg** de ferro elementar até o fim da gestação. {q-tp20202-091-ia,q-unicamp2023-055}
-- Ferropriva (ferritina 10): **160–200 mg/dia**, reavaliar em 4 semanas. {q-unifesp2025-076}
-- Hb 10 com sintomas: **dose terapêutica** e investigar. {q-uspsp4-038}
-- Normocítica? Não: **macrocítica** = folato ou B12. {q-sirio2025-069}
-- Ferro **sem leite**. {q-uspsp5-045}
-- Plaquetas 98 mil com 35 sem, resto normal: **observação**. {q-unesp2026-031}
-- Prolapso mitral, cansaço e sopro: **anemia sintomática**. {q-usp2026-097}` },
+          texto: `- **Por que todas recebem ferro:** o feto e a expansão das hemácias maternas consomem o estoque. Toda gestante toma **40 mg de ferro elementar** da 1ª consulta até o fim; **Hb < 11 g/dL** é anemia e pede **dose de tratamento (160–200 mg/dia)**, com investigação e reavaliação em 4 semanas (ferritina 10 = ferropriva). Ferro **sem leite**: o cálcio bloqueia a absorção. {q-tp20202-091-ia,q-unicamp2023-055,q-unifesp2025-076,q-uspsp4-038,q-uspsp5-045}
+- **Classificar pelo VCM:** microcítica = ferro (a mais comum); **macrocítica = folato ou B12**. {q-sirio2025-069}
+- **A anemia explica sintomas que parecem de outra coisa:** cansaço e sopro sistólico funcional na anêmica (mesmo com prolapso mitral) = **anemia sintomática**. {q-usp2026-097}
+- **Plaquetas:** queda leve no fim da gestação (ex. 98 mil com 35 semanas), com o resto normal, é **plaquetopenia gestacional**, por hemodiluição e consumo: **observação**. {q-unesp2026-031}` },
       ],
     },
     {
@@ -149,37 +119,26 @@ Veja também: **Trabalho de parto e parto**, **Diabetes gestacional**, **Hiperte
           casos: ["q-unesp2023-027"],
           figuras: [{ arquivo: "figuras/toxoplasmose.svg", legenda: "Esquema autoral: a sorologia de toxoplasmose no primeiro trimestre e o que fazer com cada resultado." }],
           prosa: `[[IgG e IgM negativas é gestante suscetível: orienta-se a prevenção (carne bem passada, lavar frutas e verduras, luvas para terra e areia de gato) e se repete a sorologia.|q-uspsp3-053,q-famema2021-048]]`,
-          texto: `- IgG+ e IgM− no 1º trimestre: **imune**, sem conduta. {q-famema2021-048}
-- IgM e IgG+ no 1º trimestre: **avidez e espiramicina**. {q-tp20241-088,q-tp20261-075,q-fmabc2025-069,q-usprp2022-046,q-unicampdis2022-039}
-- Avidez **alta** antes de 16 semanas: infecção prévia, **não tratar**. {q-adap21-049}
-- Avidez **< 30%**: espiramicina. {q-uspsp3-060}
-- IgG− e IgM+: pode ser inicial; **repetir em 2 semanas**. {q-uspsp3-053}
-- IgM e IgG+ após 16–26 sem: **espiramicina e amniocentese** (PCR). {q-scmsp2021-075,q-scmsp2022-057}
-- Soroconversão com 30 semanas: **sulfadiazina, pirimetamina e ácido folínico**, sem amniocentese. {q-unesp2023-027}
-- No esquema tríplice: ultrassom com Doppler da cerebral média (anemia fetal). {q-iamspe2023-058}
-- Transmissão **proporcional** à idade gestacional. {q-sessp2022-071,q-amrigs2021-049}` },
+          texto: `- **A regra que organiza tudo:** quanto mais tarde a infecção, **maior a chance de passar** ao feto (a placenta fica mais permeável) e **menor a gravidade** (o feto já se formou). {q-sessp2022-071,q-amrigs2021-049}
+- **Ler a sorologia:** IgG+ IgM− = **imune**, sem conduta; IgG− IgM− = **suscetível**, prevenção e repetir; IgG− IgM+ = pode ser início ou falso positivo, **repetir em 2 semanas**. {q-famema2021-048,q-uspsp3-053}
+- **IgG+ e IgM+ no 1º trimestre:** pode ser infecção antiga com IgM que persiste. A **avidez** data: **alta** antes de 16 semanas = infecção anterior à gestação, **não tratar**; **baixa (< 30%)** = recente, **espiramicina** (age na placenta e reduz a transmissão). {q-tp20241-088,q-tp20261-075,q-fmabc2025-069,q-usprp2022-046,q-unicampdis2022-039,q-adap21-049,q-uspsp3-060}
+- **Já pode ter passado ao feto?** Após 16 semanas, **amniocentese (PCR)** decide; feto infectado, ou soroconversão tardia (30 semanas, quando a transmissão é muito provável), troca-se para o esquema que trata o feto: **sulfadiazina, pirimetamina e ácido folínico** (a pirimetamina antagoniza o folato e deprime a medula, daí o folínico e a vigilância, inclusive da anemia fetal pelo Doppler da cerebral média). {q-scmsp2021-075,q-scmsp2022-057,q-unesp2023-027,q-iamspe2023-058}` },
         { id: "inf-sifilis", titulo: "Sífilis e hepatites", conferir: false, diretrizes: ["pcdt-tv"],
           questoes: ["q-iamspe2025-054","q-famerp2023-039","q-famerp2024-039","q-udisc20262-089","q-fmabc2024-078","q-fmabc2022-073","q-tp20252-047","q-unicamp2023-050","q-sirio2023-079"],
           casos: ["q-tp20252-047"],
           prosa: `[[Teste rápido treponêmico reagente na gestante já dispara a penicilina, sem esperar o confirmatório, porque cada semana conta para o feto; VDRL baixo isolado pede o treponêmico.|q-fmabc2022-073,q-fmabc2024-078]] [[O seguimento é com VDRL mensal na gestação; tratamento adequado é penicilina completa iniciada até 30 dias antes do parto, e a parceria não entra mais no critério.|q-famerp2024-039,q-udisc20262-089]] [[Hepatite B com HBeAg positivo ou carga viral alta recebe tenofovir no terceiro trimestre, e o recém-nascido, vacina e imunoglobulina; anti-HBs e anti-HBc positivos são infecção passada.|q-unicamp2023-050,q-sirio2023-079]] O detalhe da sífilis está em **IST**.`,
-          texto: `- Única opção eficaz: **benzilpenicilina**. {q-iamspe2025-054}
-- Alérgica: **dessensibilizar** e penicilina 2,4 milhões/semana × 3. {q-famerp2023-039}
-- Seguimento: VDRL **mensal** na gestação. {q-famerp2024-039}
-- Penicilina correta, título caindo, > 30 dias antes do parto: **adequadamente tratada**. {q-udisc20262-089}
-- Teste rápido positivo: **penicilina já**, gestante e parceria. {q-fmabc2022-073}
-- VDRL 1/2 isolado: **teste treponêmico**. {q-fmabc2024-078}
-- Pior diagnóstico tardio no gráfico: **Nordeste**. {q-tp20252-047}
-- HBeAg+: **tenofovir**; RN com vacina e imunoglobulina. {q-unicamp2023-050}
-- Anti-HBs+ e anti-HBc+: **hepatite B resolvida**. {q-sirio2023-079}` },
+          texto: `- **Só a penicilina trata o feto**, porque atravessa a placenta: **benzilpenicilina**; na alérgica, **dessensibilizar** e dar 2,4 milhões/semana × 3. {q-iamspe2025-054,q-famerp2023-039}
+- **Não esperar confirmação:** teste rápido (treponêmico) reagente = **penicilina já**, gestante e parceria; VDRL baixo isolado (1/2) = pedir o **treponêmico**, porque pode ser falso positivo ou cicatriz. {q-fmabc2022-073,q-fmabc2024-078}
+- **Adequadamente tratada:** penicilina completa, iniciada **mais de 30 dias antes do parto**, com título caindo; seguimento com **VDRL mensal**. O diagnóstico tardio é pior no **Nordeste**. {q-udisc20262-089,q-famerp2024-039,q-tp20252-047}
+- **Hepatite B — ler o perfil:** HBsAg+ é infecção; HBeAg+ ou carga alta = muito vírus, **tenofovir** no 3º trimestre e RN com **vacina e imunoglobulina**; **anti-HBs+ e anti-HBc+** = infecção passada e curada (só vacina dá anti-HBs isolado). {q-unicamp2023-050,q-sirio2023-079}` },
         { id: "inf-outras", titulo: "Citomegalovírus, parvovírus, varicela, influenza e estreptococo", conferir: true, diretrizes: ["ms-alto-risco"],
           questoes: ["q-adap24-076","q-unifesp2024-061","q-iamspe2023-061","q-sessp2026-084","q-sirio2024-067","q-usprp2021-049","q-simepm89-025","q-didepm-038"],
           prosa: `[[No citomegalovírus, IgG antes da gestação significa infecção passada; IgM nova com IgG antiga indica infecção não primária (reativação ou reinfecção), de risco fetal menor e sem tratamento a oferecer — a IgM isolada engana (persiste, dá falso positivo), e o rastreio não é universal; soroconversão com avidez baixa pede amniocentese a partir de 21 semanas e 6 semanas após a infecção.|q-adap24-076,q-unifesp2024-061]] [[O parvovírus destrói precursores de hemácias e pode causar anemia e hidropisia fetal.|q-iamspe2023-061]] [[Gestante suscetível exposta à varicela recebe imunoglobulina, porque a vacina é de vírus vivo.|q-sessp2026-084,q-sirio2024-067]] [[A gestante com síndrome gripal grave recebe oseltamivir sem esperar o teste.|q-usprp2021-049]] [[Cultura positiva para estreptococo do grupo B ou bacteriúria por ele indicam penicilina cristalina no trabalho de parto.|q-simepm89-025,q-didepm-038]]`,
-          texto: `- CMV com soroconversão e avidez baixa: **amniocentese** após 21 semanas e 6 semanas da infecção. {q-adap24-076}
-- IgG prévia positiva e IgM nova: **observação**. {q-unifesp2024-061}
-- Febre, exantema e artralgia após viagem: **parvovírus B19**, sorologia. {q-iamspe2023-061}
-- Contato com varicela, sem imunidade: **imunoglobulina** (CRIE). {q-sessp2026-084,q-sirio2024-067}
-- Gestante obesa com síndrome respiratória grave: **oseltamivir**, heparina profilática e antibiótico. {q-usprp2021-049}
-- Estreptococo: **penicilina cristalina** 5 milhões + 2,5–3 milhões a cada 4 h. {q-simepm89-025,q-didepm-038}` },
+          texto: `- **CMV:** a **primoinfecção** é a que mais lesa o feto; IgG prévia com IgM nova é infecção não primária, de risco menor e sem tratamento: **observação**. Soroconversão com avidez baixa: **amniocentese** após 21 semanas e 6 semanas da infecção (antes disso o feto ainda não excretou o vírus na urina). {q-adap24-076,q-unifesp2024-061}
+- **Parvovírus B19** (febre, exantema, artralgia): destrói os precursores de hemácias e pode dar **anemia e hidropisia fetal**; confirmar com **sorologia**. {q-iamspe2023-061}
+- **Vacina de vírus vivo é proibida na gestação**, por isso a suscetível exposta à **varicela** recebe **imunoglobulina** (CRIE). {q-sessp2026-084,q-sirio2024-067}
+- **Influenza:** a gestante é grupo de risco; síndrome gripal grave = **oseltamivir sem esperar o teste** (obesa e acamada: também heparina profilática e antibiótico). {q-usprp2021-049}
+- **Estreptococo do grupo B** (cultura positiva ou bacteriúria): **penicilina cristalina** no trabalho de parto, 5 milhões e depois 2,5–3 milhões a cada 4 h. {q-simepm89-025,q-didepm-038}` },
       ],
     },
     {
@@ -192,30 +151,19 @@ Veja também: **Trabalho de parto e parto**, **Diabetes gestacional**, **Hiperte
           questoes: ["q-adap24-072","q-adap25-076","q-unifesp2024-052","q-scmsp2023-073-ia","q-scmsp2026-061","q-usp2024-115","q-amrigs2021-042","q-unesp2023-024","q-unesp2021-023","q-unesp2025-022","q-sessp2026-062","q-sirio2027-065","q-fmabc2025-077","q-fmabc2021-051","q-famema2025-062"],
           casos: ["q-unesp2025-022"],
           prosa: `[[O esquema contra tétano se completa na gestação: sem doses, três; com uma, mais uma dT e a dTpa a partir de 20 semanas; com duas ou mais, só a dTpa.|q-scmsp2023-073-ia,q-unesp2021-023]] [[Hepatite B sem registro de vacina e HBsAg não reagente: iniciar ou completar o esquema.|q-unesp2023-024,q-unesp2025-022]] [[Cardiopata crônica tem indicação de pneumocócica no CRIE.|q-scmsp2026-061]]`,
-          texto: `- Contraindicada: **tríplice viral** (sarampo, rubéola). {q-adap24-072,q-amrigs2021-042,q-fmabc2025-077,q-fmabc2021-051}
-- Rubéola IgG negativa: **tríplice viral no puerpério**. {q-sessp2026-062,q-sirio2027-065}
-- dTpa **em toda gestação**, a partir de 20 semanas. {q-adap25-076,q-unifesp2024-052,q-famema2025-062}
-- Duas doses de dT antes: **uma dTpa** a partir de 20 sem. {q-unesp2021-023}
-- Uma dose antes, com 21 semanas: **dT e dTpa**, a dTpa já. {q-scmsp2023-073-ia}
-- Carteira incompleta: **influenza, covid, hepatite B** e dTpa com 20 sem. {q-unesp2025-022,q-usp2024-115}
-- HBsAg negativo sem vacina: **iniciar esquema**. {q-unesp2023-024}
-- Cardiopata: **pneumocócica**. {q-scmsp2026-061}` },
+          texto: `- **A regra que decide tudo:** vacina **inativada pode** na gestação; vacina de **vírus vivo atenuado não** (risco teórico de infectar o feto). Por isso a **tríplice viral** (sarampo, caxumba, rubéola) é contraindicada, e a gestante com rubéola IgG negativa a recebe **no puerpério**. Varicela e febre amarela seguem a mesma lógica. {q-adap24-072,q-amrigs2021-042,q-fmabc2025-077,q-fmabc2021-051,q-sessp2026-062,q-sirio2027-065}
+- **dTpa em toda gestação, a partir de 20 semanas:** a mãe produz anticorpos contra coqueluche que atravessam a placenta e protegem o recém-nascido antes da vacina dele. {q-adap25-076,q-unifesp2024-052,q-famema2025-062}
+- **Completar o tétano conforme as doses prévias:** nenhuma dose = 3 doses (a última como dTpa); **uma** dose = **dT + dTpa** (dTpa já, se passou de 20 semanas); **duas ou mais** = só **a dTpa**. {q-unesp2021-023,q-scmsp2023-073-ia}
+- **As outras inativadas da carteira:** **influenza, covid, hepatite B** (HBsAg negativo sem registro: **iniciar ou completar**); **pneumocócica** para doenças crônicas como a cardiopatia (CRIE). {q-unesp2025-022,q-usp2024-115,q-unesp2023-024,q-scmsp2026-061}` },
         { id: "pre-nutricao", titulo: "Ácido fólico, nutrição, álcool e ganho de peso", conferir: true, diretrizes: ["ms-prenatal"],
           questoes: ["q-adap25-098","q-amrigs2023-055","q-famema2025-064","q-fmabc2023-062","q-sirio2024-075","q-fmabc2024-075","q-usprp2021-060","q-tp20222-082","q-tp20232-082","q-tp20252-053","q-tp20231-082","q-tp20241-109","q-unifesp2025-098"],
           casos: ["q-tp20252-053"],
           prosa: `[[Filho anterior com defeito de tubo neural pede 4 mg de ácido fólico; para as demais, 0,4 mg.|q-adap25-098]] [[O ganho de peso se mede pela curva de IMC por semana: a inclinação deve acompanhar a faixa do estado nutricional inicial; quem começa com sobrepeso ganha menos (7 a 11,5 kg), e quem começa obesa ainda menos.|q-usprp2021-060,q-tp20222-082,q-tp20232-082,q-tp20252-053,q-tp20231-082]] [[Não há dose segura de álcool: a exposição causa o espectro alcoólico fetal.|q-unifesp2025-098]] [[Atividade física moderada, como caminhar, vale do início ao fim sem contraindicação.|q-tp20241-109]]`,
-          texto: `- Filho com mielomeningocele: **4 mg/dia** um mês antes até 12 sem. {q-adap25-098}
-- Tubo neural fecha **21–28 dias** após a concepção. {q-amrigs2023-055}
-- Ácido fólico para **toda** mulher que pode engravidar. {q-famema2025-064}
-- Banca: **metilfolato** desde a pré-concepção. {q-fmabc2023-062}
-- Cálcio igual em **não grávida, grávida e lactante**. {q-sirio2024-075}
-- Suplementos isolados **não mudam** o peso ao nascer. {q-fmabc2024-075}
-- IMC 25,6: mínimo **230 g/semana**, **7 kg** no total. {q-usprp2021-060}
-- Curva acompanhando a faixa: ganho **adequado**. {q-tp20222-082,q-tp20232-082}
-- Curva acima da faixa: **reorientar dieta e atividade**. {q-tp20252-053}
-- Ganho de 0,5 kg em 10 semanas: **reavaliar e orientar dieta**. {q-tp20231-082}
-- **Caminhada** do início ao fim. {q-tp20241-109}
-- Álcool: **abstinência**. {q-unifesp2025-098}` },
+          texto: `- **Ácido fólico antes de engravidar:** o tubo neural fecha **21–28 dias após a concepção**, antes de muitas saberem da gestação. Por isso **toda mulher que pode engravidar** toma **0,4 mg/dia** (~1 mês antes até 12 semanas), e quem teve filho com defeito do tubo neural toma **4 mg/dia**. Banca: **metilfolato** desde a pré-concepção. {q-amrigs2023-055,q-famema2025-064,q-adap25-098,q-fmabc2023-062}
+- **Outros nutrientes:** a necessidade de **cálcio é igual** em não grávida, grávida e lactante (a absorção aumenta); suplementos isolados **não mudam** o peso ao nascer. {q-sirio2024-075,q-fmabc2024-075}
+- **Ganho de peso pelo IMC inicial:** quem já começa com reserva precisa ganhar menos. Na **Caderneta da Gestante do MS** (curvas brasileiras, desde 2022), o ganho até 40 semanas é: baixo peso **9,7–12,2 kg**, eutrofia **8–12**, sobrepeso **7–9**, obesidade **5–7,2**. As questões mais antigas usam as faixas do IOM norte-americano (2009): adequado 11,5–16, **sobrepeso 7–11,5** (ex. IMC 25,6: mínimo ~230 g/semana, **7 kg** no total), obesa 5–9. {q-usprp2021-060}
+- **Ler a curva:** se acompanha a faixa = **adequado**; se sobe acima ou fica parada (0,5 kg em 10 semanas) = **reavaliar e orientar dieta e atividade**. {q-tp20222-082,q-tp20232-082,q-tp20252-053,q-tp20231-082}
+- **Hábitos:** **caminhada** do início ao fim; álcool, **abstinência** (não há dose segura). {q-tp20241-109,q-unifesp2025-098}` },
       ],
     },
     {
@@ -227,30 +175,23 @@ Veja também: **Trabalho de parto e parto**, **Diabetes gestacional**, **Hiperte
         { id: "int-hiperemese", titulo: "Náuseas e hiperêmese",
           questoes: ["q-adap21-060","q-usp2022-091","q-usp2026-102","q-unesp2024-025"],
           casos: ["q-usp2022-091"],
-          texto: `- Hiperêmese com K 2,9: **internar, hidratar, potássio, tiamina antes da glicose**, antiemético. {q-adap21-060}
-- ECG de hipocalemia: **potássio endovenoso**. {q-usp2022-091}
-- TSH suprimido com T4 livre normal: **hipertiroidismo transitório**, só suporte. {q-usp2026-102}
-- Vômitos que pioram: **internação e suporte**. {q-unesp2024-025}` },
+          texto: `- **Náusea comum × hiperêmese:** a náusea do 1º trimestre acompanha o pico de hCG e é benigna; **hiperêmese** é quando os vômitos causam desidratação, perda de peso e distúrbio eletrolítico. Vômitos que pioram: **internação e suporte**. {q-unesp2024-025}
+- **Tratar o que os vômitos tiraram:** **hidratar**, repor **potássio** (hipocalemia no ECG = potássio **endovenoso**), antiemético e **tiamina antes da glicose** (a glicose consome a tiamina restante e precipita Wernicke). {q-adap21-060,q-usp2022-091}
+- **TSH suprimido com T4 livre normal ou pouco alto:** o hCG se parece com o TSH e estimula a tireoide; é o **hipertiroidismo transitório gestacional**, que passa com o hCG: **só suporte**, sem antitireoidiano. {q-usp2026-102}` },
         { id: "int-cronicas", titulo: "Tireoide, Rh, cardiopatia, trombose e remédios", conferir: true, diretrizes: ["ms-alto-risco"],
           questoes: ["q-adap21-057","q-einstein2027-050","q-adap22-037","q-sirio2026-075","q-adap23-055","q-uspsp5-043","q-amrigs2022-041","q-usprp2023-023","q-sirio2023-084","q-uspsp4-039"],
           prosa: `[[O ácido acetilsalicílico em baixa dose, de 12 a 16 semanas, reduz a pré-eclâmpsia nas de alto risco (hipertensa crônica, gemelar).|q-adap22-037,q-sirio2026-075]] [[A hipertensão pulmonar é a cardiopatia que mais mata na gestação, porque o ventrículo direito não suporta o aumento do volume.|q-amrigs2022-041]] [[Varfarina é teratogênica no primeiro trimestre e se troca por enoxaparina; IECA e espironolactona também se suspendem antes de engravidar.|q-usprp2023-023,q-uspsp4-039]] [[TEV prévio é o maior fator de risco de trombose na gestação.|q-sirio2023-084]]`,
-          texto: `- Hashimoto controlado que engravida: **aumentar levotiroxina 25–30%**, TSH a cada 4 sem. {q-adap21-057}
-- Hipotireoidismo diagnosticado na gestação: levotiroxina **~2 µg/kg/dia**. {q-einstein2027-050}
-- Hipertensa e obesa: **AAS 81–150 mg** à noite, de 12 a 16 sem. {q-adap22-037}
-- Principal motivo para AAS: **gemelar**. {q-sirio2026-075}
-- Rh negativo, Coombs indireto negativo: **anti-D 300 µg com 28 sem** e após o parto. {q-adap23-055}
-- Anti-D recebida na amniocentese: **anti-D no puerpério** se RN Rh+. {q-uspsp5-043}
-- Maior mortalidade: **hipertensão pulmonar**. {q-amrigs2022-041}
-- Varfarina com 16 sem: **trocar por enoxaparina terapêutica**. {q-usprp2023-023}
-- TEV prévio com hormônio: **alto risco** de trombose. {q-sirio2023-084}
-- Antes de engravidar: suspender **enalapril e espironolactona**, usar metildopa. {q-uspsp4-039}` },
+          texto: `- **Tireoide:** a gestação aumenta a necessidade de hormônio (mais proteína carreadora, o feto depende do T4 materno no começo). Hipotireoidea que engravida: **aumentar a levotiroxina 25–30%** e TSH a cada 4 semanas; diagnosticada na gestação: **~2 µg/kg/dia**. {q-adap21-057,q-einstein2027-050}
+- **AAS contra a pré-eclâmpsia:** a pré-eclâmpsia nasce da placentação ruim no começo da gestação, então o **AAS 81–150 mg à noite** entra **de 12 a 16 semanas** nas de alto risco (hipertensa crônica, obesa, **gemelar**). {q-adap22-037,q-sirio2026-075}
+- **Rh negativo não sensibilizada:** **anti-D 300 µg com 28 semanas** e após o parto se o RN for Rh+ (também se já recebeu na amniocentese). O detalhe está em **Aloimunização**. {q-adap23-055,q-uspsp5-043}
+- **Cardiopatia:** a volemia sobe ~50%; quem não tolera volume sofre. **Hipertensão pulmonar** é a de maior mortalidade (o ventrículo direito não aguenta). {q-amrigs2022-041}
+- **Remédios a trocar antes ou cedo:** **varfarina** é teratogênica no 1º trimestre → **enoxaparina** (com 16 semanas, em dose terapêutica); **IECA e espironolactona** se suspendem antes de engravidar (metildopa no lugar). {q-usprp2023-023,q-uspsp4-039}
+- **Trombose:** a gestação já é pró-trombótica; **TEV prévio** (sobretudo ligado a hormônio) é o maior fator de risco: **alto risco**. {q-sirio2023-084}` },
         { id: "int-colo", titulo: "Colo curto",
           questoes: ["q-usp2026-111","q-usprp2022-041","q-usprp2026-072"],
           casos: ["q-usp2026-111"],
           prosa: `[[O colo que encurta no segundo trimestre antecipa o parto prematuro: progesterona vaginal reduz o risco, e a cerclagem entra no colo que já dilata ou encurta muito com prematuro anterior.|q-usp2026-111,q-usprp2022-041,q-usprp2026-072]] O detalhe está em **Parto pré-termo e rotura de membranas**.`,
-          texto: `- Colo dilatando com prematuro anterior: **cerclagem de emergência**. {q-usp2026-111}
-- Em uso de progesterona, colo de 2,6 cm: **manter a progesterona**. {q-usprp2022-041}
-- Colo normal: **pré-natal de risco habitual**. {q-usprp2026-072}` },
+          texto: `- **O colo curto avisa o parto prematuro antes do sintoma.** No 2º trimestre, colo < 25 mm pede **progesterona vaginal** (se já usa e o colo está em 2,6 cm: **manter**); colo normal segue no **risco habitual**; colo que já **dilata**, com prematuro anterior: **cerclagem de emergência**. {q-usp2026-111,q-usprp2022-041,q-usprp2026-072}` },
       ],
     },
     {
@@ -284,15 +225,14 @@ Veja também: **Trabalho de parto e parto**, **Diabetes gestacional**, **Hiperte
         { id: "gem-corionicidade", titulo: "Corionicidade e as complicações da placenta única", conferir: true,
           questoes: ["q-scmsp2023-078","q-sessp2026-068","q-iamspe2025-051","q-didepm-073","q-einstein2027-052"],
           prosa: `[[A corionicidade é o dado que mais muda o risco e se determina pela **ultrassonografia do 1º trimestre** (entre 11 e 14 semanas): **sinal do lambda** (o córion entra entre as membranas) = **dicoriônica**; **sinal do T** (membrana fina, sem córion) = **monocoriônica**. Depois, as placentas se fundem e o sinal some.|q-scmsp2023-078,q-sessp2026-068]] [[Na placenta única os fetos dividem vasos (anastomoses). Desequilíbrio do fluxo é a **síndrome de transfusão feto-fetal**, **só das monocoriônicas**: o **doador** fica com oligoâmnio e **bexiga não visível**, o **receptor** com polidrâmnio e sobrecarga. Tratamento: **fotocoagulação a laser** das anastomoses por fetoscopia, em centro de medicina fetal. A divisão desigual da placenta dá **restrição seletiva** de um gêmeo, com morbimortalidade maior pela resistência placentária do menor.|q-iamspe2025-051,q-didepm-073,q-einstein2027-052]]`,
-          texto: `- Corionicidade: **ultrassom do 1º trimestre**; lambda = dicoriônica, T = monocoriônica. {q-scmsp2023-078,q-sessp2026-068}
-- Transfusão feto-fetal: **só monocoriônica**; doador sem bexiga → **laser**. {q-iamspe2025-051,q-didepm-073}
-- Discordância de 30% na monocoriônica: risco por **resistência placentária** do menor. {q-einstein2027-052}` },
+          texto: `- **Os tipos nascem do dia em que o embrião se divide** (nos monozigóticos): até ~3 dias, duas placentas e duas bolsas (**dicoriônica diamniótica**, igual às dizigóticas); 4–8 dias, uma placenta e duas bolsas (**monocoriônica diamniótica**, a mais comum entre os monozigóticos); 8–13 dias, uma placenta e uma bolsa (**monoamniótica**, com risco de enovelar o cordão); depois disso, gêmeos unidos. Quanto mais tarde a divisão, mais se divide e maior o risco. **Diagnóstico no 1º trimestre** (11–14 semanas, antes de as placentas se fundirem): **sinal do lambda** (o córion entra entre as membranas) = **dicoriônica**; **sinal do T** (membrana fina, sem córion) = **monocoriônica**. {q-scmsp2023-078,q-sessp2026-068}
+- **Placenta única = vasos compartilhados:** o desequilíbrio do fluxo é a **transfusão feto-fetal**, **só das monocoriônicas**: o doador fica com oligoâmnio e **bexiga não visível**, o receptor com polidrâmnio e sobrecarga; tratamento: **laser** das anastomoses por fetoscopia. A divisão desigual da placenta dá **restrição seletiva** (ex. discordância de 30%), com risco pela **resistência placentária** do menor. {q-iamspe2025-051,q-didepm-073,q-einstein2027-052}` },
         { id: "gem-conduta", titulo: "Pré-natal, momento e via de parto", conferir: true,
           questoes: ["q-amrigs2024-054","q-usprp2025-050","q-scmsp2026-074","q-unifesp2025-079","q-adap25-079","q-sirio2023-061","q-usp2023-033"],
           prosa: `[[Gemelaridade é fator de risco para pré-eclâmpsia: **AAS em dose baixa (e cálcio) de 12 a 16 semanas até 36**; começado depois de 20 semanas, **não se prescreve** (perde o efeito sobre a placentação).|q-amrigs2024-054,q-usprp2025-050]] [[Momento do parto da gestação sem complicações: **dicoriônica, 37–38 semanas**; monocoriônica diamniótica, 36–37; monoamniótica, 32–34 por cesárea. Dicoriônica a termo com diabetes controlado: **induzir**.|q-scmsp2026-074,q-unifesp2025-079]] [[A via depende do **primeiro gemelar**: **cefálico** → **parto vaginal** possível (o segundo, mesmo pélvico, com equipe treinada); **primeiro pélvico** → **cesárea**.|q-adap25-079,q-sirio2023-061,q-usp2023-033]]`,
-          texto: `- AAS de 12 a 16 semanas; iniciado tarde (> 20 sem): **não prescrever**. {q-amrigs2024-054,q-usprp2025-050}
-- Dicoriônica sem complicação: **até 37–38 semanas**; com DMG controlado a termo, **induzir**. {q-scmsp2026-074,q-unifesp2025-079}
-- 1º cefálico: **vaginal**; 1º pélvico: **cesárea**. {q-adap25-079,q-sirio2023-061,q-usp2023-033}` },
+          texto: `- **Mais placenta, mais pré-eclâmpsia:** gemelar recebe **AAS (e cálcio) de 12 a 16 semanas até 36**; iniciado depois de 20 semanas **não se prescreve**, porque a placentação já terminou. {q-amrigs2024-054,q-usprp2025-050}
+- **Momento do parto pelo tipo de placenta (risco crescente):** **dicoriônica 37–38 semanas** (com diabetes controlado a termo: **induzir**); monocoriônica diamniótica 36–37; monoamniótica 32–34, por cesárea. {q-scmsp2026-074,q-unifesp2025-079}
+- **A via depende do primeiro gemelar**, que abre o caminho: **cefálico → vaginal** possível (o segundo, mesmo pélvico, com equipe treinada); **primeiro pélvico → cesárea**. {q-adap25-079,q-sirio2023-061,q-usp2023-033}` },
       ],
     },
     {
@@ -302,20 +242,15 @@ Veja também: **Trabalho de parto e parto**, **Diabetes gestacional**, **Hiperte
         { id: "vit-anteparto", titulo: "Cardiotocografia e perfil biofísico", conferir: true, diretrizes: ["ms-alto-risco"],
           questoes: ["q-usp2022-097","q-usp2023-037","q-usprp2021-057","q-usprp2023-026","q-usprp2024-093","q-usprp2026-071","q-iamspe2025-058","q-usp2023-107"],
           casos: ["q-iamspe2025-058","q-usprp2024-093"],
-          texto: `- Sem movimentos percebidos: **auscultar após estímulo**. {q-usprp2021-057}
-- Traçado não reativo a termo: **perfil biofísico**. {q-usprp2023-026}
-- Traçado tranquilizador: **bem-estar fetal**. {q-usp2023-037}
-- Gestante febril com taquicardia fetal: **oxigênio e manter monitorização**. {q-usp2022-097}
-- Traçado patológico em hipertensa com 33 sem: **cesárea imediata**. {q-usprp2024-093}
-- Perfil alterado com 37 sem: **indução**. {q-usprp2026-071}
-- Padrão **sinusoidal**: alto risco de óbito. {q-iamspe2025-058}
-- Hipertensa com feto pequeno a termo: **não aguardar** o trabalho espontâneo. {q-usp2023-107}` },
+          texto: `- **A lógica dos testes:** o feto bem oxigenado se mexe, acelera o coração quando se mexe e tem variabilidade. A hipóxia tira essas respostas aos poucos. **Cardiotocografia reativa** (acelerações, boa variabilidade) = **bem-estar fetal**. Se a mãe não sente o feto: **auscultar após estímulo**. {q-usp2023-037,q-usprp2021-057}
+- **Não reativo não é sofrimento:** pode ser sono fetal. Complementa-se com o **perfil biofísico**: cardiotocografia, movimentos respiratórios, movimentos corporais, tônus e líquido, 2 pontos cada. Perfil alterado a termo (37 semanas) = **indução**. {q-usprp2023-026,q-usprp2026-071}
+- **Traçado de alerta:** **sinusoidal** (ondas regulares, sem variabilidade) = anemia ou hipóxia grave, **alto risco de óbito**; patológico em hipertensa com 33 semanas = **cesárea imediata**. Taquicardia fetal com mãe febril: a causa é a febre, então **oxigênio, tratar a febre e manter a monitorização**. {q-iamspe2025-058,q-usprp2024-093,q-usp2022-097}
+- **Placenta doente e feto pequeno a termo:** não há o que ganhar esperando: **não aguardar** o trabalho espontâneo. {q-usp2023-107}` },
         { id: "vit-crescimento", titulo: "Feto pequeno e restrição de crescimento", conferir: true, diretrizes: ["ms-alto-risco"],
           questoes: ["q-amrigs2022-042","q-iamspe2021-062","q-unesp2023-030","q-usp2025-018"],
-          texto: `- Placentação inadequada: **resistência aumentada** na umbilical. {q-iamspe2021-062}
-- Percentil 8 com Doppler normal: **pequeno para a idade gestacional**. {q-unesp2023-030}
-- Percentil 3–10 sem comprometimento: parto **a partir de 39 sem**. {q-amrigs2022-042}
-- Adolescente com Doppler normal: **parto com 40 sem**. {q-usp2025-018}` },
+          texto: `- **Pequeno não é sinônimo de doente.** Feto abaixo do percentil 10 pode ser **constitucionalmente pequeno** (PIG, Doppler normal) ou ter **restrição de crescimento** (placenta que falha: abaixo do p3, ou p10 com Doppler alterado). Ex.: p8 com Doppler normal = **PIG**. {q-unesp2023-030}
+- **O Doppler mostra a placenta:** a placentação inadequada (vilosidades mal formadas) **aumenta a resistência na artéria umbilical**; a piora segue umbilical → cerebral média (centralização) → ducto venoso. {q-iamspe2021-062}
+- **Quando nascer:** p3–10 sem comprometimento, parto **a partir de 39 semanas** (fontes de 37 a 39); Doppler normal (ex. adolescente com feto pequeno): **40 semanas**. {q-amrigs2022-042,q-usp2025-018}` },
       ],
     },
     {

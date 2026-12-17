@@ -8,6 +8,7 @@
   assunto: "ass-caendometrio",
   criadoEm: "2026-11-19",
   fontes: [
+    { id: "figo-2023-endometrio", texto: "Berek JS et al. FIGO staging of endometrial cancer: 2023. Int J Gynaecol Obstet 2023;162(2):383-394 (resumo PubMed 37593813)", lidoEm: "2026-12-17" },
     { id: "esgo-endometrio", texto: "ESGO/ESTRO/ESP — Guidelines for the management of patients with endometrial carcinoma (2025)", lidoEm: null },
     { id: "figo-endometrio", texto: "FIGO — estadiamento do câncer do endométrio (2023), com classificação molecular", lidoEm: null },
     { id: "acog-spm", texto: "ACOG — Committee Opinion nº 734: The role of transvaginal ultrasonography in evaluating the endometrium of women with postmenopausal bleeding (2018)", lidoEm: null },
@@ -26,11 +27,8 @@ Veja também: **Climatério** (terapia hormonal e sangramento com eco fino), **C
       fragmentos: [
         { id: "ris-fatores", titulo: "Fatores de risco e de proteção",
           questoes: ["q-amrigs2020-052","q-iamspe2022-054","q-iamspe2023-050","q-uspsp1-079","q-sirio2021-076"],
-          texto: `- Estrogênio sem oposição: **SOP** antes e **obesidade** depois da menopausa. {q-amrigs2020-052}
-- Riscos: **estrogênio isolado, diabetes, anovulação crônica**. {q-uspsp1-079}
-- **Tamoxifeno, SOP**, história de câncer de mama ou cólon (Lynch). {q-iamspe2022-054}
-- Protegem: **contraceptivo, tabagismo, atividade física**. {q-iamspe2023-050}
-- O contraceptivo hormonal **protege** o endométrio. {q-sirio2021-076}` },
+          texto: `- **Quase todo fator de risco é estrogênio sem a oposição da progesterona,** que faz o endométrio proliferar sem descamar. Isso acontece na **anovulação crônica** (**SOP**, antes da menopausa), na **obesidade** (a gordura faz estrona, depois da menopausa), no **estrogênio isolado** com útero e no **tamoxifeno** (antagonista na mama, agonista no endométrio); o **diabetes** também aumenta o risco. O componente genético é a **síndrome de Lynch** (câncer de cólon e de endométrio na família; também história de câncer de mama). {q-amrigs2020-052,q-uspsp1-079,q-iamspe2022-054}
+- **O que protege tira estrogênio ou dá progesterona:** o **contraceptivo hormonal** (o progestagênio atrofia o endométrio, com proteção que dura anos), a **atividade física** e, paradoxalmente, o **tabagismo** (antiestrogênico, sem ser recomendação). {q-iamspe2023-050,q-sirio2021-076}` },
       ],
     },
     {
@@ -43,23 +41,10 @@ Veja também: **Climatério** (terapia hormonal e sangramento com eco fino), **C
           figuras: [{ arquivo: "figuras/sangramento.svg", legenda: "Esquema autoral: a investigação do sangramento pós-menopausa." }],
           questoes: ["q-unifesp2024-054","q-scmsp2023-066","q-usp2023-029","q-usprp2021-063","q-usprp2026-068","q-amrigs2023-041","q-iamspe2021-051","q-iamspe2025-045","q-sessp2023-045","q-sessp2024-061","q-sessp2024-063","q-sessp2025-061","q-tp20222-099","q-tp20252-111","q-unicamp2022-062","q-unicampdis2024-108","q-uspsp5-025","q-uspsp3-062","q-sirio2026-066","q-sirio2027-079","q-fmabc2025-064","q-fmabc2026-080","q-unifesp2024-043","q-unicampdis2023-047"],
           casos: ["q-usprp2021-063","q-uspsp5-025"],
-          texto: `- Causa mais provável: **atrofia**. {q-sessp2025-061,q-iamspe2025-045}
-- Incomuns (< 12%): **pólipo e câncer**. {q-amrigs2023-041}
-- Eco de 3 mm, primeiro episódio: **observação**. {q-unifesp2024-054}
-- Histeroscopia normal com atrofia: **seguimento habitual**. {q-usp2023-029}
-- Eco de 8–11 mm: **histeroscopia com biópsia**. {q-scmsp2023-066,q-iamspe2021-051,q-fmabc2025-064,q-unicamp2022-062}
-- Eco de 5–6 mm com sangramento: **histeroscopia com biópsia**. {q-sessp2024-061,q-sirio2027-079}
-- Eco 3,5 mm com sangramento que persiste e riscos: **biópsia ambulatorial**. {q-usprp2026-068}
-- Obesa com ultrassom normal e sangramento: **biópsia endometrial**. {q-tp20252-111,q-unicampdis2024-108}
-- Imagem endometrial sem cânula: **histeroscopia com biópsia**. {q-sessp2023-045}
-- Melhor acurácia na banca: **cureta de Novak**. {q-sirio2026-066}
-- Eco de 20 mm: **curetagem diagnóstica**. {q-tp20222-099}
-- Eco de 2 cm: **histeroscopia**. {q-uspsp5-025}
-- Achados das figuras: **biópsia ambulatorial**. {q-usprp2021-063}
-- Diabética obesa com sangramento: **câncer**, histeroscopia com biópsia. {q-fmabc2026-080}
-- Tamoxifeno com sangramento e eco de 8 mm: **histeroscopia**. {q-uspsp3-062}
-- Tamoxifeno, eco de 8 mm, sem sangramento: **observação**. {q-sessp2024-063}
-- Piometra na idosa: investigar **câncer de endométrio**. {q-unifesp2024-043,q-unicampdis2023-047}` },
+          texto: `- **Sangramento pós-menopausa:** a causa **mais provável é a atrofia**; **pólipo e câncer** são incomuns (< 12%), mas é o câncer que se precisa excluir. {q-sessp2025-061,q-iamspe2025-045,q-amrigs2023-041}
+- **O eco endometrial transvaginal separa quem investigar:** **≤ 4 mm** = atrofia, baixo risco (3 mm no 1º episódio: **observar**; histeroscopia normal com atrofia: **seguimento habitual**). **Acima de 4 mm** (5–6, 8–11 mm), ou imagem focal = **histeroscopia com biópsia** dirigida. Eco muito espesso (2 cm) também vai à histeroscopia; uma banca indicou **curetagem diagnóstica** com 20 mm. {q-unifesp2024-054,q-usp2023-029,q-scmsp2023-066,q-iamspe2021-051,q-fmabc2025-064,q-unicamp2022-062,q-sessp2024-061,q-sirio2027-079,q-sessp2023-045,q-uspsp5-025,q-tp20222-099}
+- **O risco clínico vence o número:** sangramento que **persiste** com eco de 3,5 mm e fatores de risco, ou obesa (diabética) com ultrassom normal e sangramento = **biópsia**. Uma prova escolheu a **cureta de Novak** como a de melhor acurácia (a histeroscopia com biópsia dirigida é a melhor); nos achados das figuras, **biópsia ambulatorial**. {q-usprp2026-068,q-tp20252-111,q-unicampdis2024-108,q-fmabc2026-080,q-sirio2026-066,q-usprp2021-063}
+- **Tamoxifeno engrossa o endométrio sem doença:** eco de 8 mm **sem sangramento** = **observação**; **com sangramento**, **histeroscopia**. **Piometra** na idosa = investigar **câncer de endométrio** (o tumor obstrui o colo). {q-sessp2024-063,q-uspsp3-062,q-unifesp2024-043,q-unicampdis2023-047}` },
       ],
     },
     {
@@ -69,13 +54,8 @@ Veja também: **Climatério** (terapia hormonal e sangramento com eco fino), **C
         { id: "pre-tratamento", titulo: "Tratar pólipo e hiperplasia", conferir: true, diretrizes: ["esgo-endometrio"],
           questoes: ["q-adap21-063","q-scmsp2025-080","q-usprp2023-034","q-usprp2026-061","q-amrigs2021-057","q-tp20232-094","q-fmabc2021-041","q-einstein2022-055","q-didepm-028"],
           casos: ["q-usprp2026-061"],
-          texto: `- Hiperplasia sem atipia: **DIU de levonorgestrel**, perda de peso, biópsia em 6 meses. {q-adap21-063}
-- Na menacme, sem atipia, DIU-LNG: o ultrassom do eco **não era necessário**. {q-amrigs2021-057}
-- Atípica com tamoxifeno, sem desejo reprodutivo: **histerectomia e anexectomia**. {q-usprp2023-034}
-- Atípica querendo gestar: **DIU-LNG** e controle. {q-scmsp2025-080}
-- Pólipo: **histeroscopia com remoção**. {q-tp20232-094,q-fmabc2021-041,q-einstein2022-055}
-- Lesão da histeroscopia na idosa: **ressecção**. {q-usprp2026-061}
-- Biópsia por aspiração inconclusiva com pólipo: **polipectomia histeroscópica**. {q-didepm-028}` },
+          texto: `- **Hiperplasia: o que importa é a atipia** (OMS: **sem atipia** × **atípica**, ou neoplasia intraepitelial endometrial). Sem atipia, o risco de câncer é baixo: **DIU de levonorgestrel** (o progestagênio reverte), perda de peso e biópsia em 6 meses; na menacme com DIU-LNG, o ultrassom de controle do eco **não era necessário**. A **atípica** já convive com câncer em boa parte dos casos: **histerectomia e anexectomia** sem desejo reprodutivo (ex. em uso de tamoxifeno); quem quer gestar recebe **DIU-LNG** com controle. {q-adap21-063,q-amrigs2021-057,q-usprp2023-034,q-scmsp2025-080}
+- **Pólipo: ver e retirar.** **Histeroscopia com remoção** (inclusive da lesão na idosa), que trata e dá a histologia; biópsia por aspiração inconclusiva com pólipo = **polipectomia histeroscópica**. {q-tp20232-094,q-fmabc2021-041,q-einstein2022-055,q-usprp2026-061,q-didepm-028}` },
       ],
     },
     {
@@ -87,19 +67,10 @@ Veja também: **Climatério** (terapia hormonal e sangramento com eco fino), **C
         { id: "can-tratamento", titulo: "Prognóstico, cirurgia e preservação da fertilidade", conferir: true, diretrizes: ["esgo-endometrio","figo-endometrio"],
           questoes: ["q-adap25-065","q-adap23-045","q-unifesp2023-045","q-unifesp2025-065","q-usp2023-025","q-amrigs2022-049","q-famema2023-046","q-unesp2021-036","q-unesp2021-038","q-unesp2024-037","q-unesp2025-035","q-uspsp4-026","q-uspsp3-064","q-simepm89-040","q-einstein2023-046"],
           casos: ["q-uspsp3-064"],
-          texto: `- Mau prognóstico: **seroso, grau 3, estroma do colo, linfovascular, p53**. {q-unesp2024-037}
-- Seroso grau 3: **mais agressivo**. {q-simepm89-040}
-- Melhor prognóstico: **endometrioide**. {q-uspsp3-064}
-- POLE mutado: **observação**, sem adjuvância. {q-adap25-065}
-- Linfonodos extensos na idosa: **tipo II**. {q-unesp2021-038}
-- G1 com invasão < 50%: histerectomia, **anexectomia e lavado**. {q-einstein2023-046}
-- G1 restrito, na congelação: **sem linfadenectomia**. {q-famema2023-046,q-uspsp4-026}
-- G1 superficial, colo livre: **nenhum outro procedimento**. {q-unifesp2023-045}
-- Tipo de alto risco: histerectomia, anexos, **linfadenectomia pélvica e para-aórtica, omentectomia**. {q-unifesp2025-065}
-- Pré-tratamento **não** inclui colonoscopia. {q-amrigs2022-049}
-- IA G1 operada: **seguimento**. {q-unesp2021-036}
-- Jovem com tumor restrito, quer gestar: **progestagênio em dose alta**. {q-adap23-045,q-usp2023-025}
-- Tumor em pólipo com POLE, quer gestar: **progestágeno 6 meses** e estilo de vida. {q-unesp2025-035}` },
+          texto: `- **Dois tipos clássicos e quatro moleculares:** **tipo I** = **endometrioide**, ligado ao estrogênio, na obesa, de **melhor prognóstico**. **Tipo II** = **seroso** e células claras, na idosa, sem relação com estrogênio, **mais agressivo**, que se espalha cedo (linfonodos extensos). A classificação molecular afina o prognóstico: **POLE mutado** (o melhor: **observação, sem adjuvância**), deficiência de reparo (MMRd, Lynch), sem perfil específico e **p53 anormal** (o pior). Também são de mau prognóstico o **grau 3**, a invasão do **estroma do colo** e a **invasão linfovascular**. {q-uspsp3-064,q-simepm89-040,q-unesp2021-038,q-adap25-065,q-unesp2024-037}
+- **Estadiamento cirúrgico (FIGO):** **I** restrito ao corpo (IA invade < 50% do miométrio, IB ≥ 50%); **II** estroma do colo; **III** serosa, anexos, vagina ou linfonodos; **IV** bexiga, reto ou à distância. Esse é o estadiamento **FIGO 2009**, o que as provas cobram; a **FIGO 2023** subdivide I e II pelo tipo histológico e pela classe molecular (**p53 anormal** sobe o estádio, **POLE** mutado desce). O pré-tratamento **não** inclui colonoscopia de rotina. {q-amrigs2022-049}
+- **Cirurgia proporcional ao risco:** a base é **histerectomia + anexectomia + lavado**. **G1 com invasão < 50%**, colo livre (na congelação): **sem linfadenectomia** e nenhum outro procedimento; IA G1 operado: **seguimento**. **Tipo de alto risco**: somam-se **linfadenectomia pélvica e para-aórtica e omentectomia** (o seroso se comporta como o câncer de ovário). {q-einstein2023-046,q-famema2023-046,q-uspsp4-026,q-unifesp2023-045,q-unesp2021-036,q-unifesp2025-065}
+- **Preservar a fertilidade:** só na jovem com tumor endometrioide G1 restrito ao endométrio: **progestagênio em dose alta** (ou por 6 meses, com estilo de vida, mesmo no tumor em pólipo com POLE), com biópsias de controle. {q-adap23-045,q-usp2023-025,q-unesp2025-035}` },
       ],
     },
     {

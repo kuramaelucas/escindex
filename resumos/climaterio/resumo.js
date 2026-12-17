@@ -28,28 +28,14 @@ Veja também: **Ciclo menstrual** (insuficiência ovariana prematura em detalhe)
         { id: "tra-diagnostico", titulo: "Transição, sintomas e diagnóstico", conferir: true, diretrizes: ["ms-climaterio"],
           questoes: ["q-scmsp2022-050","q-amrigs2022-059","q-amrigs2020-056","q-amrigs2021-055","q-iamspe2022-049","q-famema2023-047","q-famema2025-049","q-tp20222-097","q-tp20232-096","q-tp20241-095","q-tp20251-098","q-sirio2026-064","q-sirio2026-067","q-sirio2022-062","q-fmabc2024-063","q-fmabc2022-079","q-usp2026-083","q-einstein2027-056"],
           prosa: `[[Antes de tratar, investiga-se a intensidade dos sintomas e se orienta o estilo de vida; sangramento irregular e volumoso na transição pede ultrassom transvaginal.|q-usp2026-083,q-famema2025-049,q-einstein2027-056]] [[Ovários resistentes às gonadotrofinas causam amenorreia primária ou secundária com FSH alto.|q-amrigs2020-056]]`,
-          texto: `- Primeiro sinal da transição: **ciclos mais curtos**. {q-sirio2026-064}
-- Atrasos de 60 dias aos 44 anos: **FSH e LH altos, estradiol baixo**. {q-sirio2026-067}
-- Final da transição: amenorreia > 60 dias, **FSH > 25**, AMH e inibina B baixos. {q-amrigs2022-059}
-- Estradiol < 20 e estrona 30–60: **climatério/pós-menopausa**. {q-fmabc2024-063}
-- Pós-menopausa: **> 45 anos e > 12 meses de amenorreia**. {q-tp20222-097}
-- Diagnóstico **clínico**, sem exame. {q-tp20232-096,q-tp20251-098}
-- Antes da TH, **não** se pede FSH. {q-tp20241-095}
-- Se precisar de hormônio para o diagnóstico: **FSH**. {q-scmsp2022-050,q-famema2023-047}
-- Fogacho: **hipoestrogenismo**. {q-iamspe2022-049}
-- Ligados ao hipoestrogenismo: **humor, cognição, fogachos** (ganho de peso não). {q-amrigs2021-055}
-- Mais ligado à depressão: **fogachos**. {q-fmabc2022-079}
-- Obesa sem sintomas: **estrona** do tecido adiposo. {q-sirio2022-062}
-- Abordagem inicial: **intensidade dos sintomas e estilo de vida**. {q-usp2026-083}
-- Sangramento irregular na transição: **ultrassom transvaginal**. {q-famema2025-049}
-- Ovário resistente a gonadotrofinas: amenorreia **primária ou secundária**. {q-amrigs2020-056}
-- Com medo da TH e história familiar: banca, **investigar antes** (gestação, tireoide, trombofilia). {q-einstein2027-056}` },
+          texto: `- **A sequência hormonal explica os sintomas:** os folículos acabam, e o 1º a cair é a **inibina B**, que deixa o **FSH subir**. O folículo é recrutado mais cedo e os **ciclos encurtam** (primeiro sinal). Depois vêm falhas de ovulação e atrasos (aos 44 anos, atrasos de 60 dias com **FSH e LH altos e estradiol baixo**). No **final da transição**: amenorreia > 60 dias, **FSH > 25**, AMH e inibina B baixos. {q-sirio2026-064,q-sirio2026-067,q-amrigs2022-059}
+- **Pós-menopausa:** **> 45 anos com 12 meses de amenorreia**. O diagnóstico é **clínico**, sem exame, e **não se pede FSH** antes da terapia hormonal; FSH só quando o hormônio é preciso para o diagnóstico (histerectomizada, idade atípica). Depois o estradiol cai (< 20), e o estrogênio que sobra é a **estrona**, feita no tecido adiposo; por isso a obesa pode ter poucos sintomas. {q-tp20222-097,q-tp20232-096,q-tp20251-098,q-tp20241-095,q-scmsp2022-050,q-famema2023-047,q-fmabc2024-063,q-sirio2022-062}
+- **O que é do hipoestrogenismo:** fogachos (instabilidade do termostato hipotalâmico), humor e cognição; o **ganho de peso não**. Os **fogachos** são o sintoma mais ligado à depressão (pioram o sono). Ovário resistente às gonadotrofinas dá FSH alto com amenorreia **primária ou secundária**. {q-iamspe2022-049,q-amrigs2021-055,q-fmabc2022-079,q-amrigs2020-056}
+- **Abordagem inicial:** medir a **intensidade dos sintomas** e orientar o **estilo de vida**; sangramento irregular e volumoso na transição pede **ultrassom transvaginal**. Com medo da TH e história familiar, a banca escolheu **investigar antes** (gestação, tireoide, trombofilia). {q-usp2026-083,q-famema2025-049,q-einstein2027-056}` },
         { id: "tra-iop", titulo: "Menopausa antes dos 40 anos",
           questoes: ["q-unifesp2024-049","q-unifesp2025-071","q-simepm89-038"],
           prosa: `[[Antes dos 40, FSH alto repetido com estradiol baixo é insuficiência ovariana prematura: a terapia hormonal vai até a idade natural da menopausa, para proteger osso e coração, e não para tratar sintoma.|q-unifesp2024-049,q-unifesp2025-071,q-simepm89-038]] O detalhe está em **Ciclo menstrual**.`,
-          texto: `- 33 anos, amenorreia de 6 meses: **terapia de reposição**. {q-unifesp2024-049}
-- FSH 87 e 61 aos 41: **estradiol e progesterona**. {q-unifesp2025-071}
-- Confirmar: **FSH, LH, estradiol, cariótipo, PRL, TSH**, repetir FSH em 4 sem. {q-simepm89-038}` },
+          texto: `- **Antes dos 40 anos é outra doença:** FSH alto repetido com estradiol baixo = **insuficiência ovariana prematura**. Confirmar com **FSH, LH, estradiol, cariótipo, PRL e TSH**, repetindo o FSH em 4 semanas. A **terapia hormonal** (estradiol e progesterona) vai até a idade natural da menopausa, para proteger osso e coração, não só para tratar sintoma (33 anos com 6 meses de amenorreia; FSH 87 e 61 aos 41). {q-simepm89-038,q-unifesp2024-049,q-unifesp2025-071}` },
       ],
     },
     {
@@ -64,44 +50,22 @@ Veja também: **Ciclo menstrual** (insuficiência ovariana prematura em detalhe)
           figuras: [{ arquivo: "figuras/terapia-hormonal.svg", legenda: "Esquema autoral: a decisão da terapia hormonal — janela, útero e via." }],
           questoes: ["q-022","q-scmsp2023-061","q-famema2022-060","q-famema2025-050","q-sirio2021-075","q-sirio2022-077","q-fmabc2023-072","q-unicamp2023-058","q-unesp2025-030","q-uspsp3-069","q-tp20212-098","q-unesp2026-034","q-tp20231-098"],
           prosa: `[[Antes de começar, mamografia em dia; no seguimento, perfil lipídico, glicemia e mamografia anual.|q-unicamp2023-058,q-unesp2026-034,q-famema2025-050]]`,
-          texto: `- Fogachos com 52 anos sem contraindicação: **terapia hormonal** na menor dose eficaz. {q-022,q-tp20212-098,q-uspsp3-069}
-- Abaixo de 60 anos, com sintomas ou risco de fratura: TH é **primeira linha** para prevenir osteoporose; não se prescreve só para prevenção na assintomática. {q-scmsp2023-061}
-- Iniciada antes de 10 anos da menopausa: pode **reduzir doença cardiovascular**. {q-famema2022-060,q-sirio2021-075}
-- Respeitar a **janela de oportunidade**. {q-fmabc2023-072}
-- Com 65 anos e mais de 10 de menopausa: **não iniciar TH sistêmica**. {q-sirio2022-077}
-- Exames normais: **estroprogestativa** após explicar riscos. {q-famema2025-050}
-- Antes de prescrever: **mamografia**. {q-unesp2026-034}
-- Seguimento: **lipídios, glicemia e mamografia**. {q-unicamp2023-058}
-- Trombose prévia: **contraindicada**. {q-unesp2025-030}
-- Obesa, exames da figura: combinada, **só transdérmica**. {q-tp20231-098}` },
+          texto: `- **Para que serve a TH:** tratar **fogachos** moderados a intensos, na **menor dose eficaz** (52 anos, sem contraindicação). Abaixo de 60 anos, com sintomas ou risco de fratura, é **1ª linha também para o osso**; não se prescreve só para prevenção na assintomática. {q-022,q-tp20212-098,q-uspsp3-069,q-scmsp2023-061}
+- **Janela de oportunidade:** o risco depende de **quando se começa**. Antes dos 60 anos ou com **menos de 10 anos de menopausa**, o vaso ainda é saudável e a TH pode **reduzir doença cardiovascular**. Depois disso (65 anos, mais de 10 de menopausa), a placa já existe e o estrogênio a desestabiliza: **não iniciar TH sistêmica**. {q-famema2022-060,q-sirio2021-075,q-fmabc2023-072,q-sirio2022-077}
+- **Contraindicações:** câncer de mama ou de endométrio, sangramento sem explicação, **trombose prévia**, doença hepática ativa, doença coronariana ou AVC. Obesidade e fatores de risco não contraindicam, mas pedem via **transdérmica**. {q-unesp2025-030,q-tp20231-098}
+- **Antes e durante:** **mamografia** em dia antes de começar, com exames normais e riscos explicados (**estroprogestativa**); no seguimento, **lipídios, glicemia e mamografia** anual. {q-unesp2026-034,q-famema2025-050,q-unicamp2023-058}` },
         { id: "ter-esquema", titulo: "Estrogênio isolado ou combinado, e a via", conferir: true, diretrizes: ["nams-2022"],
           questoes: ["q-adap24-038","q-adap25-071","q-adap22-023","q-adap26-042","q-sirio2027-075-ia","q-usp2024-105","q-sessp2022-064","q-sessp2025-065","q-sessp2026-076","q-tp20202-087","q-tp20252-045","q-tp20261-039","q-unesp2021-029","q-unesp2024-032","q-famerp2022-033","q-unicampdis2022-046","q-unicampdis2024-037","q-udisc20262-091","q-uspsp4-034","q-sirio2024-063","q-fmabc2025-063","q-einstein2023-054","q-einstein2024-055"],
           prosa: `[[A progesterona micronizada e a didrogesterona protegem o endométrio com menos efeito na mama; a tibolona é alternativa.|q-adap22-023,q-adap26-042,q-unicampdis2024-037]] [[Depois de câncer de ovário epitelial operado, a terapia hormonal é permitida (estrogênio isolado se o útero saiu); evita-se nos tipos hormoniossensíveis (seroso de baixo grau, tumor de células da granulosa).|q-unicampdis2022-046,q-sirio2024-063]] [[Desejo sexual hipoativo na pós-menopausa, já com estrogênio, pode receber testosterona transdérmica em dose baixa.|q-einstein2024-055]]`,
-          texto: `- Histerectomizada: **estrogênio isolado**. {q-adap24-038,q-adap25-071,q-famerp2022-033,q-sirio2027-075-ia}
-- Histerectomia **subtotal** ou vagina em fundo cego: estrogênio isolado (na subtotal, se sobrou endométrio funcionante — sangramento cíclico —, soma-se progestagênio). {q-sessp2025-065,q-unesp2024-032}
-- Com útero: **estradiol transdérmico + progesterona micronizada**. {q-adap22-023,q-adap26-042}
-- Obesa com FSH 80: **transdérmico + progesterona**. {q-sessp2026-076}
-- Tabagista hipertensa: **estroprogestativa não oral**. {q-tp20252-045,q-tp20261-039}
-- Transdérmica: **menos trombose**. {q-usp2024-105,q-fmabc2025-063}
-- Triglicérides altos: **transdérmica**. {q-sessp2022-064}
-- IMC 31 com hipotrofia: TH, **transdérmica primeiro**. {q-unesp2021-029,q-tp20202-087}
-- Útero presente aos 51: **combinada** (ou tibolona). {q-unicampdis2024-037}
-- 45 anos sem contraindicação: **estradiol + noretisterona**. {q-udisc20262-091}
-- 5 meses de amenorreia aos 53: **estradiol e noretisterona transdérmicos**. {q-uspsp4-034}
-- Após cirurgia por câncer de ovário: **estrogênio** (transdérmico). {q-unicampdis2022-046,q-sirio2024-063}
-- Fogachos com 8 episódios/dia: **combinada transdérmica**. {q-einstein2023-054}
-- Libido baixa com TH: **testosterona transdérmica** em dose baixa. {q-einstein2024-055}` },
+          texto: `- **Útero presente = estrogênio + progestagênio.** O estrogênio sozinho faz o endométrio proliferar (hiperplasia e câncer), e o progestagênio protege. **Sem útero** (histerectomia total, ou vagina em fundo cego), **estrogênio isolado**. Na histerectomia subtotal que deixou endométrio funcionante (sangramento cíclico), soma-se o progestagênio. {q-adap24-038,q-adap25-071,q-famerp2022-033,q-sirio2027-075-ia,q-sessp2025-065,q-unesp2024-032}
+- **Com útero, as opções:** estradiol + **progesterona micronizada** ou didrogesterona (menos efeito na mama), estradiol + noretisterona, ou **tibolona**. Exemplos: 45 anos sem contraindicação; 51 anos com útero; 53 anos com 5 meses de amenorreia, por via transdérmica. {q-adap22-023,q-adap26-042,q-unicampdis2024-037,q-udisc20262-091,q-uspsp4-034}
+- **A via muda o risco:** o estrogênio oral passa primeiro pelo fígado e aumenta fatores de coagulação e triglicérides. O **transdérmico** pula essa passagem: **menos trombose**, e é o preferido na **obesa**, na **tabagista hipertensa**, com **triglicérides altos** e com muitos fogachos (8 por dia). {q-usp2024-105,q-fmabc2025-063,q-sessp2026-076,q-tp20252-045,q-tp20261-039,q-sessp2022-064,q-unesp2021-029,q-tp20202-087,q-einstein2023-054}
+- **Situações especiais:** depois de câncer de ovário epitelial operado, a TH é **permitida** (estrogênio isolado, já que o útero saiu); evita-se nos tipos hormoniossensíveis (seroso de baixo grau, granulosa). Desejo sexual hipoativo apesar do estrogênio: **testosterona transdérmica** em dose baixa. {q-unicampdis2022-046,q-sirio2024-063,q-einstein2024-055}` },
         { id: "ter-nao-hormonal", titulo: "Tratamento não hormonal", conferir: true, diretrizes: ["nams-nao-hormonal"],
           questoes: ["q-scmsp2026-070","q-usp2026-113","q-usprp2024-086","q-amrigs2024-044","q-amrigs2025-047","q-unicampdis2025-087","q-uspsp2-036","q-didepm-058"],
           prosa: `[[Sem poder ou sem querer hormônio, ISRS e IRSN (paroxetina, venlafaxina, desvenlafaxina), gabapentina, fezolinetanto e terapia cognitivo-comportamental reduzem os fogachos.|q-usprp2024-086,q-amrigs2024-044,q-amrigs2025-047,q-unicampdis2025-087,q-uspsp2-036]] [[Com tamoxifeno, evitam-se paroxetina e fluoxetina, que inibem a enzima que ativa o tamoxifeno.|q-didepm-058]]`,
-          texto: `- Não hormonal mais efetivo entre as opções: **paroxetina**. {q-usprp2024-086}
-- Opções: estilo de vida, **TH**, **ISRS e IRSN**. {q-amrigs2024-044}
-- **Terapia cognitivo-comportamental** reduz fogachos. {q-amrigs2025-047}
-- TVP prévia: **ISRS**. {q-uspsp2-036}
-- 62 anos, longe da janela: **não hormonal** (ISRS, IRSN, gabapentina). {q-unicampdis2025-087}
-- Insônia e apetite: **sertralina**. {q-usp2026-113}
-- Sobrevivente de mama com anastrozol: **desvenlafaxina e promestrieno vaginal**. {q-scmsp2026-070}
-- Com tamoxifeno: **venlafaxina ou gabapentina**. {q-didepm-058}` },
+          texto: `- **Sem poder ou sem querer hormônio** (TVP prévia; 62 anos, longe da janela): **ISRS e IRSN** (paroxetina, a mais efetiva entre as opções; venlafaxina; desvenlafaxina), **gabapentina**, fezolinetanto e **terapia cognitivo-comportamental**, além do estilo de vida. Com insônia e falta de apetite: **sertralina**. {q-usprp2024-086,q-amrigs2024-044,q-amrigs2025-047,q-uspsp2-036,q-unicampdis2025-087,q-usp2026-113}
+- **Com câncer de mama:** com **tamoxifeno**, evitam-se paroxetina e fluoxetina, que inibem a enzima (CYP2D6) que ativa o tamoxifeno: **venlafaxina ou gabapentina**. Com inibidor de aromatase (anastrozol): **desvenlafaxina**, com **promestrieno** vaginal para o sintoma local. {q-didepm-058,q-scmsp2026-070}` },
       ],
     },
     {
@@ -111,14 +75,9 @@ Veja também: **Ciclo menstrual** (insuficiência ovariana prematura em detalhe)
         { id: "gen-tratamento", titulo: "Estrogênio vaginal e alternativas", conferir: true, diretrizes: ["nams-2022"],
           questoes: ["q-unifesp2026-042","q-usp2024-102","q-usprp2026-067","q-amrigs2022-054","q-unifesp2023-048-ia","q-unesp2023-039","q-uspsp5-028","q-fmabc2026-074","q-einstein2026-056"],
           prosa: `[[Após câncer de mama, começa-se por hidratante e lubrificante; o estrogênio vaginal em dose baixa fica para quem não melhora, combinado com o oncologista.|q-unifesp2023-048-ia]] [[Mesmo com contraindicação à terapia sistêmica (tabagismo, hipertensão, mãe com câncer de mama), o estrogênio vaginal pode ser usado.|q-unesp2023-039]]`,
-          texto: `- pH 5, células parabasais, ardor: **estradiol vaginal**. {q-usp2024-102}
-- Secura intensa aos 63: **estriol vaginal**. {q-unifesp2026-042,q-usprp2026-067}
-- Dispareunia aos 53: **creme vaginal**. {q-fmabc2026-074}
-- 74 anos com osteoporose: **estrogênio vaginal em baixa dose**. {q-uspsp5-028}
-- Estrogênio vaginal **sem progestina**; sangramento se investiga. {q-amrigs2022-054}
-- Uso prolongado: **sem vigilância endometrial** de rotina. {q-einstein2026-056}
-- Após carcinoma in situ: **hidratante e lubrificante** primeiro. {q-unifesp2023-048-ia}
-- Tabagista hipertensa com sintomas vaginais: **TH vaginal**. {q-unesp2023-039}` },
+          texto: `- **O que é:** sem estrogênio, o epitélio da vagina e da uretra afina, perde glicogênio e lactobacilos, e o **pH sobe** (> 5, com **células parabasais**). Daí secura, ardor, **dispareunia** e sintomas urinários. {q-usp2024-102,q-fmabc2026-074}
+- **Tratamento local:** **estrogênio vaginal em baixa dose** (estradiol, **estriol**, creme). Age no local, com absorção mínima, por isso **não precisa de progestina** nem de vigilância endometrial de rotina (sangramento se investiga), e pode ser usado mesmo com contraindicação à TH sistêmica (tabagista hipertensa) e aos 74 anos. {q-unifesp2026-042,q-usprp2026-067,q-uspsp5-028,q-amrigs2022-054,q-einstein2026-056,q-unesp2023-039}
+- **Depois de câncer de mama** (ou carcinoma in situ): **hidratante e lubrificante** primeiro; o estrogênio vaginal fica para quem não melhora, combinado com o oncologista. {q-unifesp2023-048-ia}` },
       ],
     },
     {
@@ -129,14 +88,11 @@ Veja também: **Ciclo menstrual** (insuficiência ovariana prematura em detalhe)
       fragmentos: [
         { id: "pos-sangramento", titulo: "Sangramento pós-menopausa",
           questoes: ["q-adap23-044","q-unifesp2022-023","q-unifesp2023-044","q-famerp2024-044","q-unicampdis2022-043"],
-          texto: `- Eco de 3 mm após sangramento único: **observar**. {q-adap23-044}
-- Causa mais comum: **atrofia endometrial**. {q-unicampdis2022-043}
-- Eco de 15 mm: **biópsia** (cureta de Novak). {q-unifesp2023-044}
-- Tamoxifeno e eco de 9 mm: **histeroscopia com biópsia**. {q-unifesp2022-023}
-- Assintomática com 4 mm: **seguimento de rotina**. {q-famerp2024-044}` },
+          texto: `- **Sangramento após a menopausa é câncer de endométrio até prova em contrário**, embora a causa mais comum seja a **atrofia endometrial**. O ultrassom transvaginal separa as duas: eco **≤ 4 mm** = atrofia, baixo risco (3 mm após sangramento único: **observar**); eco espesso (15 mm) = **biópsia** (cureta de Novak). Assintomática com 4 mm: **rotina**. {q-unicampdis2022-043,q-adap23-044,q-unifesp2023-044,q-famerp2024-044}
+- **Tamoxifeno engrossa o endométrio e dá pólipos:** eco de 9 mm em usuária = **histeroscopia com biópsia**. {q-unifesp2022-023}` },
         { id: "pos-osso", titulo: "Osteoporose",
           questoes: ["q-adap23-048"],
-          texto: `- Densitometria com osteoporose aos 58: **alendronato, cálcio e vitamina D**, exercício. {q-adap23-048}` },
+          texto: `- **Osteoporose:** sem estrogênio, a reabsorção óssea acelera nos primeiros anos da menopausa. A densitometria com **T-score ≤ −2,5** (ou fratura por fragilidade) confirma (osteoporose aos 58): **alendronato** (bisfosfonato, 1ª linha), **cálcio e vitamina D** e exercício. {q-adap23-048}` },
       ],
     },
     {
