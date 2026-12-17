@@ -8,6 +8,7 @@
   assunto: "ass-caendometrio",
   criadoEm: "2026-11-19",
   fontes: [
+    { id: "figo-2023-endometrio", texto: "Berek JS et al. FIGO staging of endometrial cancer: 2023. Int J Gynaecol Obstet 2023;162(2):383-394 (resumo PubMed 37593813)", lidoEm: "2026-12-17" },,
     { id: "esgo-endometrio", texto: "ESGO/ESTRO/ESP — Guidelines for the management of patients with endometrial carcinoma (2025)", lidoEm: null },
     { id: "figo-endometrio", texto: "FIGO — estadiamento do câncer do endométrio (2023), com classificação molecular", lidoEm: null },
     { id: "acog-spm", texto: "ACOG — Committee Opinion nº 734: The role of transvaginal ultrasonography in evaluating the endometrium of women with postmenopausal bleeding (2018)", lidoEm: null },
@@ -67,7 +68,7 @@ Veja também: **Climatério** (terapia hormonal e sangramento com eco fino), **C
           questoes: ["q-adap25-065","q-adap23-045","q-unifesp2023-045","q-unifesp2025-065","q-usp2023-025","q-amrigs2022-049","q-famema2023-046","q-unesp2021-036","q-unesp2021-038","q-unesp2024-037","q-unesp2025-035","q-uspsp4-026","q-uspsp3-064","q-simepm89-040","q-einstein2023-046"],
           casos: ["q-uspsp3-064"],
           texto: `- **Dois tipos clássicos e quatro moleculares:** **tipo I** = **endometrioide**, ligado ao estrogênio, na obesa, de **melhor prognóstico**. **Tipo II** = **seroso** e células claras, na idosa, sem relação com estrogênio, **mais agressivo**, que se espalha cedo (linfonodos extensos). A classificação molecular afina o prognóstico: **POLE mutado** (o melhor: **observação, sem adjuvância**), deficiência de reparo (MMRd, Lynch), sem perfil específico e **p53 anormal** (o pior). Também são de mau prognóstico o **grau 3**, a invasão do **estroma do colo** e a **invasão linfovascular**. {q-uspsp3-064,q-simepm89-040,q-unesp2021-038,q-adap25-065,q-unesp2024-037}
-- **Estadiamento cirúrgico (FIGO):** **I** restrito ao corpo (IA invade < 50% do miométrio, IB ≥ 50%); **II** estroma do colo; **III** serosa, anexos, vagina ou linfonodos; **IV** bexiga, reto ou à distância. O pré-tratamento **não** inclui colonoscopia de rotina. {q-amrigs2022-049}
+- **Estadiamento cirúrgico (FIGO):** **I** restrito ao corpo (IA invade < 50% do miométrio, IB ≥ 50%); **II** estroma do colo; **III** serosa, anexos, vagina ou linfonodos; **IV** bexiga, reto ou à distância. Esse é o estadiamento **FIGO 2009**, o que as provas cobram; a **FIGO 2023** subdivide I e II pelo tipo histológico e pela classe molecular (**p53 anormal** sobe o estádio, **POLE** mutado desce). O pré-tratamento **não** inclui colonoscopia de rotina. {q-amrigs2022-049}
 - **Cirurgia proporcional ao risco:** a base é **histerectomia + anexectomia + lavado**. **G1 com invasão < 50%**, colo livre (na congelação): **sem linfadenectomia** e nenhum outro procedimento; IA G1 operado: **seguimento**. **Tipo de alto risco**: somam-se **linfadenectomia pélvica e para-aórtica e omentectomia** (o seroso se comporta como o câncer de ovário). {q-einstein2023-046,q-famema2023-046,q-uspsp4-026,q-unifesp2023-045,q-unesp2021-036,q-unifesp2025-065}
 - **Preservar a fertilidade:** só na jovem com tumor endometrioide G1 restrito ao endométrio: **progestagênio em dose alta** (ou por 6 meses, com estilo de vida, mesmo no tumor em pólipo com POLE), com biópsias de controle. {q-adap23-045,q-usp2023-025,q-unesp2025-035}` },
       ],
