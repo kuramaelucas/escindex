@@ -27,19 +27,10 @@ Veja também: **Pré-natal**, **Trabalho de parto e parto** (manejo ativo do ter
           questoes: ["q-021","q-scmsp2022-052","q-scmsp2025-061","q-scmsp2026-030","q-usp2022-095","q-usp2025-010","q-usprp2023-036","q-famema2022-048","q-sessp2022-025","q-tp20212-085","q-unesp2024-022","q-famerp2024-033","q-unicampdis2023-048","q-fmabc2021-055","q-einstein2023-049","q-einstein2026-054"],
           casos: ["q-usp2022-095","q-usp2025-010"],
           prosa: `[[O metotrexato se acompanha pelo hCG do dia 4 ao dia 7: queda menor que 15% pede nova dose.|q-einstein2026-054]] [[Dor pélvica com pouco líquido livre e hCG negativo (cisto roto) se observa.|q-usprp2023-036]]`,
-          texto: `- Mulher com dor e anemia: **beta-hCG** antes da tomografia. {q-scmsp2026-030}
-- hCG positivo, útero vazio, sem massa: **localização indeterminada**, hCG em 48 h. {q-021}
-- Sem saco tópico nem ectópico: **dosar hCG quantitativo**. {q-famerp2024-033}
-- hCG 1.086 com imagem anexial pequena: **ectópica íntegra**, repetir em 48 h. {q-unesp2024-022}
-- Endométrio vazio com dor: **ectópica**. {q-unicampdis2023-048,q-usp2022-095}
-- Dor, choque e hCG positivo: **ectópica rota**. {q-sessp2022-025,q-einstein2023-049}
-- Muito líquido livre e instável: **laparotomia**. {q-scmsp2022-052,q-usp2025-010}
-- Massa vascularizada com DIU: **laparoscopia com salpingectomia**. {q-scmsp2025-061}
-- Ectópica prévia com metotrexato, massa nova: **videolaparoscopia**. {q-fmabc2021-055}
-- Banca: **laparotomia e salpingectomia** com embrião vivo. {q-famema2022-048}
-- hCG 1.360 estável: **metotrexato 50 mg/m²**. {q-tp20212-085}
-- Queda < 15% do 4º ao 7º dia: **nova dose**. {q-einstein2026-054}
-- Dor e pouco líquido, sem gravidez: **observação**. {q-usprp2023-036}` },
+          texto: `- **Onde a gravidez se implanta fora do útero:** quase sempre na **tuba** (sobretudo a ampola; depois o istmo e a porção intersticial/cornual). Mais raramente no ovário, no colo, na cicatriz de cesárea ou no abdome. O que lesa a tuba aumenta o risco: DIP, cirurgia tubária, ectópica prévia e gravidez com DIU. {q-scmsp2025-061,q-fmabc2021-055}
+- **Diagnóstico = hCG + ultrassom:** em mulher com dor e anemia, o **β-hCG** vem antes da tomografia. hCG positivo com útero vazio e sem massa = **gravidez de localização indeterminada**: **hCG quantitativo** e repetir em 48 h (a gestação tópica dobra o hCG; acima da zona discriminatória, o saco já deveria aparecer). Endométrio vazio com dor ou imagem anexial pequena (hCG 1.086) = **ectópica íntegra**, repetir em 48 h. {q-scmsp2026-030,q-021,q-famerp2024-033,q-unesp2024-022,q-unicampdis2023-048,q-usp2022-095}
+- **Três condutas, pela estabilidade e pelo tamanho:** **rota e instável** (dor, choque, muito líquido livre) = **cirurgia já, por laparotomia** (algumas bancas usam laparotomia com salpingectomia mesmo com embrião vivo). **Estável, mas massa grande, vascularizada ou recidiva** = **laparoscopia com salpingectomia**. **Estável, hCG baixo e massa pequena, sem batimento** = **metotrexato 50 mg/m²** (hCG 1.360 estável). {q-sessp2022-025,q-einstein2023-049,q-scmsp2022-052,q-usp2025-010,q-famema2022-048,q-tp20212-085}
+- **Seguir o metotrexato pelo hCG:** queda **< 15% do 4º ao 7º dia** = **nova dose**. Dor com pouco líquido livre e **hCG negativo** (cisto roto) = **observação**. {q-einstein2026-054,q-usprp2023-036}` },
       ],
     },
     {
@@ -52,19 +43,11 @@ Veja também: **Pré-natal**, **Trabalho de parto e parto** (manejo ativo do ter
           questoes: ["q-scmsp2021-076","q-scmsp2022-054","q-scmsp2023-074","q-unifesp2023-049","q-amrigs2023-058","q-famema2023-058","q-sessp2026-071","q-tp20202-098","q-unesp2022-024","q-famerp2024-037","q-unicampdis2023-037","q-udisc20262-088","q-uspsp3-050","q-sirio2023-072","q-sirio2026-073","q-sirio2027-064","q-fmabc2026-067","q-einstein2021-032","q-einstein2024-054","q-famerp2026-026"],
           casos: ["q-scmsp2022-054","q-unicampdis2023-037"],
           prosa: `[[Pré-termo e sangramento parado: internar, corticoide e cesárea programada perto de 36–37 semanas; sangramento grave: cesárea em qualquer idade.|q-unifesp2023-049,q-tp20202-098]] [[Na marginal ou lateral, com o trabalho de parto adiantado, romper a bolsa deixa a cabeça comprimir a placenta e pode permitir o parto vaginal.|q-famema2023-058]] [[Vasa prévia é vaso fetal na membrana sobre o colo: rompe com a bolsa, e quem sangra é o feto.|q-scmsp2022-054]]`,
-          texto: `- Sangramento indolor, útero normal: **placenta prévia**. {q-sessp2026-071,q-sirio2027-064,q-unesp2022-024}
-- Definição: placenta no **segmento inferior** após 28 semanas. {q-scmsp2023-074}
-- Bordo a 1 cm do orifício: **placenta baixa**. {q-sirio2026-073}
-- Imagem cobrindo o orifício: **prévia centro-total**. {q-unicampdis2023-037}
-- Fatores: **cesárea prévia, miomectomia, tabagismo, curetagem**. {q-sirio2023-072,q-einstein2021-032}
-- Suspeita: **não tocar**, ultrassom transvaginal. {q-udisc20262-088,q-uspsp3-050,q-fmabc2026-067,q-famerp2024-037}
-- 3 cesáreas, sangramento parado com 33 sem: **corticoide e cesárea após 36**. {q-unifesp2023-049}
-- Sangramento intenso com 35 sem: **reposição e cesárea**. {q-tp20202-098}
-- Marginal com dilatação: **romper a bolsa**. {q-famema2023-058}
-- Invasão vesical: **centro-total com percretismo**. {q-scmsp2021-076}
-- Acretismo na cesárea: incisão fora da placenta, **histerectomia com placenta in situ**. {q-amrigs2023-058,q-famerp2026-026}
-- 38 semanas com suspeita de acretismo: **cesárea programada**. {q-einstein2024-054}
-- Sangramento na amniotomia com vaso na membrana: **vasa prévia**. {q-scmsp2022-054}` },
+          texto: `- **Placenta prévia:** implantada no **segmento inferior** após 28 semanas. Pela distância ao orifício interno: **centro-total** (cobre o orifício), **parcial**, **marginal** (chega à borda) e **baixa** (bordo a menos de 2 cm; ex. 1 cm). Os fatores de risco são cicatriz e lesão do endométrio (**cesárea prévia, miomectomia, curetagem**), além do **tabagismo**. {q-scmsp2023-074,q-sirio2026-073,q-unicampdis2023-037,q-sirio2023-072,q-einstein2021-032}
+- **Quadro e primeira regra:** sangramento **vermelho, indolor, de repetição, com útero normal**. Na suspeita, **não tocar** (o dedo pode descolar a placenta) e fazer **ultrassom transvaginal**. {q-sessp2026-071,q-sirio2027-064,q-unesp2022-024,q-udisc20262-088,q-uspsp3-050,q-fmabc2026-067,q-famerp2024-037}
+- **Conduta pelo sangramento e pela idade gestacional:** sangramento que parou no pré-termo = internar, **corticoide** e **cesárea programada após 36 semanas** (3 cesáreas com 33 semanas). Sangramento intenso = **reposição e cesárea** em qualquer idade (35 semanas). Na **marginal** com o trabalho adiantado, **romper a bolsa** deixa a cabeça comprimir a placenta e pode permitir parto vaginal. {q-unifesp2023-049,q-tp20202-098,q-famema2023-058}
+- **Acretismo, pela profundidade da invasão:** **acreta** (adere ao miométrio), **increta** (invade o miométrio), **percreta** (atravessa e invade órgãos, como a bexiga: centro-total com percretismo). O risco é a prévia sobre cicatriz de cesárea. Conduta: **cesárea programada** (38 semanas com suspeita), incisão fora da placenta e **histerectomia com a placenta in situ** (arrancá-la sangra). {q-scmsp2021-076,q-einstein2024-054,q-amrigs2023-058,q-famerp2026-026}
+- **Vasa prévia:** vaso **fetal** na membrana sobre o colo. Rompe com a bolsa (sangramento na amniotomia), e **quem sangra é o feto**. {q-scmsp2022-054}` },
       ],
     },
     {
@@ -76,26 +59,16 @@ Veja também: **Pré-natal**, **Trabalho de parto e parto** (manejo ativo do ter
         { id: "des-dpp", titulo: "Descolamento prematuro de placenta", conferir: true, diretrizes: ["ms-alto-risco"],
           questoes: ["q-adap23-049","q-scmsp2026-062","q-usp2022-093","q-amrigs2020-044","q-unesp2023-026","q-famema2023-059","q-sessp2022-075","q-sessp2024-076","q-tp20212-088","q-tp20222-088","q-tp20231-089","q-tp20232-089","q-tp20241-087","q-tp20261-092","q-unesp2021-025","q-unesp2024-026","q-unicamp2022-051","q-unicampdis2024-105","q-uspsp1-090","q-uspsp5-042","q-sirio2024-069","q-sirio2026-076","q-sirio2021-071","q-sirio2022-080","q-fmabc2025-078","q-scmsp2025-029"],
           prosa: `[[Depois de trauma, mesmo sem achado no ultrassom, a gestante fica em observação com monitorização, porque o descolamento pode aparecer horas depois.|q-scmsp2025-029]]`,
-          texto: `- Dor, hipertonia, sangue escuro e BCF alterado: **DPP**. {q-tp20232-089,q-tp20261-092,q-scmsp2026-062,q-sirio2022-080,q-sirio2026-076,q-tp20241-087}
-- Sem BCF com hipertonia: **DPP**. {q-sirio2024-069}
-- Fator mais ligado: **hipertensão**. {q-amrigs2020-044,q-sirio2021-071}
-- Causas: **idade, hipertensão e cocaína**. {q-sessp2024-076}
-- Tabagismo: risco **2,5×**. {q-sessp2022-075}
-- Diagnóstico **clínico**. {q-fmabc2025-078}
-- Feto vivo: **amniotomia e cesárea**, salvo parto vaginal iminente; a amniotomia não pode atrasar a cesárea. {q-unesp2023-026,q-tp20222-088,q-usp2022-093,q-uspsp1-090}
-- Choque e bradicardia: **cesárea imediata**. {q-tp20231-089,q-tp20212-088,q-unesp2021-025,q-unesp2024-026,q-uspsp5-042}
-- Feto vivo: vaginal **só se o parto estiver iminente**. {q-famema2023-059}
-- Feto morto: banca, **cesárea** com instabilidade; vaginal se estável. {q-unicamp2022-051,q-unicampdis2024-105}
-- Fibrinogênio 150 e bradicardia: **cesárea com hemoderivados**. {q-adap23-049}
-- Trauma sem descolamento: **observar 24 h**. {q-scmsp2025-029}` },
+          texto: `- **O que acontece:** a placenta normalmente inserida descola antes do parto, e o sangue fica entre ela e o útero. Por isso há **dor, útero hipertônico** e sangue **escuro**, às vezes pouco ou retido, com **BCF alterado ou ausente**. O diagnóstico é **clínico**: o ultrassom pode não mostrar e não deve atrasar a conduta. {q-tp20232-089,q-tp20261-092,q-scmsp2026-062,q-sirio2022-080,q-sirio2026-076,q-tp20241-087,q-sirio2024-069,q-fmabc2025-078}
+- **O que lesa o vaso placentário causa:** a **hipertensão** é o fator mais ligado; também idade, **cocaína**, tabagismo (~**2,5×**) e trauma. Depois de trauma, mesmo com ultrassom normal, **observar e monitorar por 24 h**, porque o descolamento pode aparecer horas depois. {q-amrigs2020-044,q-sirio2021-071,q-sessp2024-076,q-sessp2022-075,q-scmsp2025-029}
+- **Feto vivo: tirar rápido.** Faz-se **amniotomia** (reduz a pressão e a passagem de tromboplastina) e **cesárea**, salvo **parto vaginal iminente**; a amniotomia não pode atrasar a cesárea. Choque ou bradicardia = **cesárea imediata**. Coagulopatia (fibrinogênio 150) = cesárea **com hemoderivados**. {q-unesp2023-026,q-tp20222-088,q-usp2022-093,q-uspsp1-090,q-famema2023-059,q-tp20231-089,q-tp20212-088,q-unesp2021-025,q-unesp2024-026,q-uspsp5-042,q-adap23-049}
+- **Feto morto:** prefere-se o **parto vaginal** se a mãe está estável; com instabilidade, **cesárea** (algumas bancas indicam cesárea direto). {q-unicamp2022-051,q-unicampdis2024-105}` },
         { id: "des-rotura", titulo: "Rotura uterina e embolia amniótica",
           questoes: ["q-scmsp2021-072","q-iamspe2021-061","q-iamspe2022-058","q-scmsp2026-075"],
           casos: ["q-scmsp2021-072"],
           prosa: `[[A rotura uterina acontece sobre cicatriz (cesárea, miomectomia) ou útero muito estimulado: dor súbita, parada das contrações, apresentação que sobe, choque e sofrimento fetal; dor no ombro pelo sangue sob o diafragma (sinal de Laffont).|q-iamspe2021-061,q-iamspe2022-058,q-scmsp2021-072]] [[Dispneia, cianose e choque súbitos no parto ou na cesárea, seguidos de coagulopatia, são embolia amniótica.|q-scmsp2026-075]]`,
-          texto: `- Miomectomia prévia, dor e choque: **rotura uterina**, cesárea. {q-iamspe2021-061}
-- Choque com apresentação alta e dor no ombro: **rotura com sinal de Laffont**. {q-iamspe2022-058}
-- Imagem na cesárea: **rotura uterina**. {q-scmsp2021-072}
-- Dispneia, cianose e hipotensão na cesárea: **embolia amniótica**. {q-scmsp2026-075}` },
+          texto: `- **Rotura uterina:** acontece sobre **cicatriz** (cesárea, **miomectomia**) ou em útero muito estimulado. Dor súbita, **contrações param**, a **apresentação sobe**, há choque e sofrimento fetal. O sangue sob o diafragma dá **dor no ombro (sinal de Laffont)**. Conduta: laparotomia/cesárea. {q-iamspe2021-061,q-iamspe2022-058,q-scmsp2021-072}
+- **Embolia amniótica:** líquido amniótico na circulação materna desencadeia uma reação anafilactoide. **Dispneia, cianose e hipotensão súbitas** no parto ou na cesárea, seguidas de coagulopatia. {q-scmsp2026-075}` },
       ],
     },
     {
@@ -109,17 +82,10 @@ Veja também: **Pré-natal**, **Trabalho de parto e parto** (manejo ativo do ter
           questoes: ["q-adap24-073","q-adap22-031","q-adap26-050","q-unifesp2022-031","q-unifesp2024-055","q-unifesp2024-056","q-unifesp2026-050","q-scmsp2021-080","q-usp2022-094","q-usp2023-031","q-usp2026-105","q-unesp2023-022","q-didepm-003"],
           casos: ["q-usp2022-094"],
           prosa: `[[Útero contraído com sangramento é laceração até prova em contrário; placenta retida com útero contraído pede extração manual sob analgesia.|q-didepm-003,q-adap26-050]] [[Hemorragia grande com choque pede protocolo de transfusão maciça.|q-usp2026-105]] [[Tontura e palidez no 2º dia sem sangramento ativo é anemia pós-parto.|q-unifesp2024-056]]`,
-          texto: `- Choque com 400 mL: aciona **pelos sinais**, mesmo abaixo de 500. {q-adap24-073}
-- Código acionado por **instabilidade hemodinâmica**. {q-unifesp2024-055}
-- Definição antiga da FIGO: **500 vaginal / 1.000 cesárea** ou instabilidade. {q-scmsp2021-080}
-- Índice de choque 1,1; risco: **sobredistensão**; **ocitocina + tranexâmico**. {q-unesp2023-022}
-- Útero mole acima do umbigo: **massagem, ocitocina, tranexâmico 1 g**, cristaloide, bexiga, canal. {q-adap22-031,q-unifesp2026-050}
-- Ocitocina e massagem sem resposta: **misoprostol e balão**. {q-unifesp2022-031,q-usp2023-031}
-- Atonia na laparotomia: **sutura compressiva**. {q-usp2022-094}
-- Choque grave: **transfusão maciça**. {q-usp2026-105}
-- Placenta retida, útero contraído: **remoção manual**. {q-adap26-050}
-- Útero contraído após fórceps: **laceração**, revisar e suturar. {q-didepm-003}
-- Tontura no 2º dia sem sangramento: **anemia pós-parto**. {q-unifesp2024-056}` },
+          texto: `- **Reconhecer pelos sinais, não só pelo volume:** a definição antiga da FIGO era **500 mL no parto vaginal e 1.000 mL na cesárea**, ou instabilidade. A OMS 2025 aciona com 300 mL e instabilidade ou com 500 mL. O que manda acionar o código é a **instabilidade hemodinâmica** (choque com 400 mL já aciona; índice de choque ≥ 1, como 1,1). {q-scmsp2021-080,q-adap24-073,q-unifesp2024-055,q-unesp2023-022}
+- **As causas são os 4 Ts:** **Tônus** (atonia, a mais comum; o risco é a **sobredistensão**), **Trauma** (laceração: útero contraído que sangra, após fórcipe, pede **revisar e suturar**), **Tecido** (placenta retida com útero contraído: **remoção manual** sob analgesia) e **Trombina** (coagulopatia). {q-unesp2023-022,q-didepm-003,q-adap26-050}
+- **Tratar a atonia em degraus:** **massagem + ocitocina + ácido tranexâmico 1 g** (na 1ª hora), cristaloide, esvaziar a bexiga e revisar o canal. Sem resposta: outros uterotônicos (**misoprostol**) e **balão** intrauterino. Na laparotomia: **sutura compressiva**, depois ligaduras e histerectomia. Choque grave: **transfusão maciça**. {q-adap22-031,q-unifesp2026-050,q-unifesp2022-031,q-usp2023-031,q-usp2022-094,q-usp2026-105}
+- **Depois:** tontura e palidez no 2º dia, sem sangramento ativo, é **anemia pós-parto**. {q-unifesp2024-056}` },
       ],
     },
     {
@@ -129,16 +95,14 @@ Veja também: **Pré-natal**, **Trabalho de parto e parto** (manejo ativo do ter
         { id: "dtg-mola", titulo: "Mola: diagnóstico, esvaziamento e seguimento", conferir: true,
           questoes: ["q-amrigs2020-048","q-tp20202-006","q-tp20231-100","q-usprp2024-100","q-sessp2026-061","q-unesp2026-029","q-adap25-075","q-uspsp5-041","q-unicampdis2025-040"],
           prosa: `[[Tratamento: **esvaziamento uterino por vácuo-aspiração** (com dilatação do colo), não curetagem nem indução com misoprostol, que aumentam embolização e perfuração.|q-usprp2024-100]] [[Seguimento: **hCG semanal** até negativar e ficar normal **3 semanas seguidas**, depois **mensal por 6 meses** (mola completa), com **contracepção eficaz** (hormonal serve; DIU não antes de negativar), porque uma gravidez confundiria o hCG.|q-adap25-075,q-uspsp5-041,q-unicampdis2025-040]]`,
-          texto: `- Mola completa: **46,XX paterno**, sem embrião, vilosidade coriônica hidrópica. {q-amrigs2020-048,q-tp20202-006,q-tp20231-100}
-- Útero grande, hiperêmese, **pré-eclâmpsia < 20 semanas**; risco de **embolização**. {q-sessp2026-061,q-unesp2026-029}
-- Tratar: **vácuo-aspiração**. {q-usprp2024-100}
-- Seguir: **hCG semanal** até 3 normais, depois mensal 6 meses, com **contracepção**. {q-adap25-075,q-uspsp5-041,q-unicampdis2025-040}` },
+          texto: `- **O espectro da doença trofoblástica:** benigna = **mola completa** e **mola parcial**; maligna (neoplasia trofoblástica) = mola invasora, **coriocarcinoma**, tumor do sítio placentário e tumor epitelioide. **Completa × parcial:** a **completa** é **46,XX de origem paterna** (óvulo sem núcleo), **sem embrião**, com toda a vilosidade **hidrópica**, hCG muito alto e mais risco de neoplasia. A **parcial** é **triploide** (69), com embrião ou partes fetais e hCG menos alto. {q-amrigs2020-048,q-tp20202-006,q-tp20231-100}
+- **O hCG alto explica o quadro:** útero maior que o esperado, hiperêmese, hipertireoidismo e **pré-eclâmpsia antes de 20 semanas**. No esvaziamento, o risco é a **embolização** trofoblástica. {q-sessp2026-061,q-unesp2026-029}
+- **Tratar com vácuo-aspiração** (com dilatação do colo), não com curetagem nem misoprostol, que aumentam embolização e perfuração. {q-usprp2024-100}
+- **Seguir com hCG semanal** até negativar e ficar normal **3 semanas seguidas**, depois **mensal por 6 meses** (na completa), com **contracepção eficaz** (hormonal serve; DIU não antes de negativar), porque uma gravidez confundiria o hCG. {q-adap25-075,q-uspsp5-041,q-unicampdis2025-040}` },
         { id: "dtg-neoplasia", titulo: "Neoplasia trofoblástica: quando tratar", conferir: true,
           questoes: ["q-didepm-068","q-usprp2022-056","q-einstein2027-048","q-unifesp2025-075"],
           prosa: `[[Neoplasia trofoblástica gestacional (FIGO) depois da mola: **hCG em platô** (4 valores em 3 semanas), **em ascensão** (3 valores em 2 semanas), persistente por 6 meses, ou **coriocarcinoma** na histologia. Estadia-se (FIGO) e pontua-se o risco (OMS): **baixo risco** (escore ≤ 6) → **quimioterapia com agente único** (**metotrexato** ou actinomicina D); **alto risco** (≥ 7, metástase de fígado ou cérebro) → **poliquimioterapia EMA-CO**. Cura-se mesmo metastática.|q-didepm-068,q-usprp2022-056,q-einstein2027-048,q-unifesp2025-075]]`,
-          texto: `- hCG em **platô ou subindo**: neoplasia trofoblástica. {q-didepm-068,q-usprp2022-056}
-- Baixo risco: **metotrexato** (agente único); alto risco: **EMA-CO**. {q-didepm-068,q-einstein2027-048}
-- Coriocarcinoma na curetagem: **estadiar e quimioterapia**. {q-unifesp2025-075}` },
+          texto: `- **Quando a mola vira neoplasia (FIGO):** **hCG em platô** (4 valores em 3 semanas), **em ascensão** (3 valores em 2 semanas), persistente por 6 meses ou **coriocarcinoma** na histologia. Estadia-se (FIGO) e pontua-se o risco (OMS). **Baixo risco** (≤ 6) = agente único (**metotrexato** ou actinomicina D); **alto risco** (≥ 7, metástase de fígado ou cérebro) = **EMA-CO**. Cura-se mesmo metastática, porque o tumor é muito quimiossensível e o hCG mostra a resposta. {q-didepm-068,q-usprp2022-056,q-einstein2027-048,q-unifesp2025-075}` },
       ],
     },
     {
