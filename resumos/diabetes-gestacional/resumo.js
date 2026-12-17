@@ -29,28 +29,13 @@ Veja também: **Diabetes** (clínica médica: tipos 1 e 2, insulinas), **Prematu
         { id: "dia-jejum", titulo: "Glicemia de jejum no início do pré-natal", conferir: false, diretrizes: ["opas-dmg-2017"],
           figuras: [{ arquivo: "figuras/diagnostico.svg", legenda: "Esquema autoral: o rastreio em duas etapas e os pontos de corte." }],
           questoes: ["q-unifesp2023-056","q-unifesp2025-072","q-scmsp2021-074","q-scmsp2022-058","q-scmsp2023-079-ia","q-unesp2021-024-ia","q-amrigs2020-041","q-iamspe2025-060","q-unesp2023-021","q-famema2023-054","q-sessp2026-067","q-tp20222-086","q-unesp2025-024","q-unesp2026-023","q-famerp2023-038","q-uspsp4-047","q-simepm89-021","q-sirio2027-063","q-sirio2022-070","q-fmabc2022-071","q-usprp2024-097"],
-          texto: `- Jejum < 92 no 1º trimestre: **TOTG 75 g com 24–28 semanas**. {q-scmsp2023-079-ia,q-unifesp2025-072,q-unesp2023-021,q-famerp2023-038}
-- Jejum < 92: **sem exames adicionais** agora. {q-unifesp2023-056}
-- Jejum **92 a 125**: **diabetes gestacional**, dieta e atividade. {q-sessp2026-067,q-sirio2027-063,q-scmsp2021-074,q-simepm89-021,q-amrigs2020-041,q-famema2023-054}
-- Jejum 112 com 12 semanas: **diabetes gestacional**, tratamento comportamental. {q-scmsp2022-058}
-- Jejum 94 com macrossomia anterior: **estilo de vida e glicemias**. {q-unesp2025-024,q-uspsp4-047,q-unesp2026-023}
-- Diagnosticada: **glicemias de jejum e pós-prandiais** já. {q-usprp2024-097}
-- Glicada 6,8% com jejum 90: **diabética** (dieta e atividade). {q-tp20222-086}
-- Jejum ≥ 126: **diabetes, não gestacional**. {q-fmabc2022-071}
-- Jejum 116 e 108 com glicada 6,8%: **diabetes pré-gestacional**, tratar. {q-unesp2021-024-ia}
-- Glicemia ao acaso 210: **diabetes diagnosticado na gravidez**. {q-sirio2022-070}
-- Overt: hiperglicemia na gestação com **critério de diabetes fora dela**. {q-iamspe2025-060}` },
+          texto: `- **Três situações diferentes:** **diabetes gestacional** é a hiperglicemia que surge porque os hormônios da placenta (lactogênio placentário, cortisol, progesterona) criam **resistência à insulina** na 2ª metade da gestação, e o pâncreas não compensa. **Diabetes diagnosticado na gestação (overt)** é o que já cumpre **critério de diabetes fora da gravidez**: jejum ≥ 126, glicada ≥ 6,5% ou glicemia ao acaso ≥ 200 (ex. 210). **Pré-gestacional** é o diabetes já conhecido. {q-iamspe2025-060,q-fmabc2022-071,q-sirio2022-070}
+- **Jejum na 1ª consulta (critério IADPSG):** **< 92** = normal por enquanto, **sem exames adicionais** agora e **TOTG 75 g com 24–28 semanas**. **92 a 125** = **diabetes gestacional** já (jejum 112 com 12 semanas; 94 com macrossomia anterior), e se começa **dieta, atividade física e glicemias** de jejum e pós-prandiais. **≥ 126**, ou glicada 6,8% (ex. jejum 116 e 108) = **diabetes, não gestacional**, a tratar como tal; uma banca tratou a glicada de 6,8% só com dieta e atividade. {q-scmsp2023-079-ia,q-unifesp2025-072,q-unesp2023-021,q-famerp2023-038,q-unifesp2023-056,q-sessp2026-067,q-sirio2027-063,q-scmsp2021-074,q-simepm89-021,q-amrigs2020-041,q-famema2023-054,q-scmsp2022-058,q-unesp2025-024,q-uspsp4-047,q-unesp2026-023,q-usprp2024-097,q-tp20222-086,q-unesp2021-024-ia}` },
         { id: "dia-totg", titulo: "TOTG de 75 g", conferir: false, diretrizes: ["opas-dmg-2017"],
           questoes: ["q-020","q-adap22-033","q-iamspe2021-060","q-iamspe2026-055","q-famema2021-057","q-sessp2026-086","q-unicamp2023-051","q-uspsp3-052","q-sirio2025-076","q-fmabc2026-062","q-einstein2023-058","q-einstein2027-071","q-tp20212-084","q-unicampdis2025-035"],
           prosa: `[[Feto no percentil 97 com polidrâmnio pede o TOTG, mesmo fora da janela.|q-unicampdis2025-035]] [[O TOTG feito antes de 24 semanas não substitui o da janela; a glicemia de jejum da primeira consulta é que vale nessa fase.|q-uspsp3-052,q-einstein2023-058]]`,
-          texto: `- Um valor alterado basta: **diabetes gestacional**. {q-020,q-adap22-033,q-einstein2027-071,q-unicamp2023-051,q-fmabc2026-062,q-tp20212-084}
-- Glicemia 95 com 27 semanas: **diabetes gestacional**, risco de DM2 depois. {q-famema2021-057}
-- Diagnóstico estabelecido: **dieta e atividade** já. {q-sessp2026-086}
-- Com viabilidade, toda gestante faz **jejum e TOTG**. {q-iamspe2021-060}
-- Errado: jejum **≥ 126** "deve fazer TOTG". {q-iamspe2026-055}
-- Jejum 95, 1 h 215, 2 h 200: **overt**. {q-sirio2025-076}
-- TOTG com 21 semanas: a **glicemia de jejum** do início é que estava certa. {q-uspsp3-052,q-einstein2023-058}
-- Feto P97 e polidrâmnio: **TOTG**. {q-unicampdis2025-035}` },
+          texto: `- **Por que 24–28 semanas:** é quando a resistência à insulina já apareceu e ainda dá tempo de tratar. Com viabilidade, **toda gestante** faz o jejum no início e o **TOTG** na janela. O TOTG feito antes (21 semanas) não substitui o da janela: nessa fase vale a **glicemia de jejum** do início. Fora da janela, um feto P97 com polidrâmnio também pede **TOTG**. {q-iamspe2021-060,q-uspsp3-052,q-einstein2023-058,q-unicampdis2025-035}
+- **Pontos de corte: jejum ≥ 92, 1 h ≥ 180, 2 h ≥ 153.** **Um valor alterado basta** (glicemia 95 com 27 semanas = diabetes gestacional, com risco de DM2 depois). Dieta e atividade começam **já**. Se algum valor atinge critério de diabetes (ex. 2 h de 200), é **overt**. Jejum ≥ 126 já é diagnóstico e **não** vai ao TOTG. {q-020,q-adap22-033,q-einstein2027-071,q-unicamp2023-051,q-fmabc2026-062,q-tp20212-084,q-famema2021-057,q-sessp2026-086,q-sirio2025-076,q-iamspe2026-055}` },
       ],
     },
     {
@@ -63,21 +48,13 @@ Veja também: **Diabetes** (clínica médica: tipos 1 e 2, insulinas), **Prematu
           questoes: ["q-adap25-072","q-unifesp2022-038","q-scmsp2025-064","q-usp2025-013","q-usprp2023-030","q-usprp2026-074","q-iamspe2022-061","q-tp20202-095","q-tp20231-086","q-tp20232-086","q-tp20241-084","q-tp20261-047","q-unesp2022-022","q-unesp2022-023","q-unicamp2022-053","q-udisc20262-081","q-uspsp5-040","q-sirio2021-077","q-didepm-008"],
           casos: ["q-tp20232-086","q-scmsp2025-064"],
           prosa: `[[A metformina atravessa a placenta e é alternativa quando a insulina não é possível.|q-usprp2023-030]] [[Glicemias muito altas com infecção pedem internação para iniciar insulina.|q-unicamp2022-053]]`,
-          texto: `- Metas: jejum **< 95**, 1 h **< 140**, 2 h **< 120**. {q-sirio2021-077,q-didepm-008}
-- Jejum acima da meta com dieta: **insulina**. {q-adap25-072}
-- Muitos valores fora da meta: **insulina**. {q-unifesp2022-038,q-tp20202-095,q-tp20231-086,q-tp20232-086,q-tp20261-047,q-usp2025-013}
-- 42,8% alterados: **internar, insulina e vitalidade**. {q-scmsp2025-064}
-- Médias altas e feto P97: **insulina**. {q-tp20241-084}
-- Controle bom mas feto P90: **insulina**. {q-uspsp5-040}
-- Perfil dentro da meta: **manter dieta e atividade**. {q-iamspe2022-061}
-- Controle inadequado e líquido aumentado: **insulina e parto a partir de 37 sem**. {q-unesp2022-022,q-unesp2022-023}
-- Jejum 110 com pós-prandiais bons: **aumentar a NPH da noite**. {q-udisc20262-081}
-- Ajuste por horário: **NPH noturna**, regular conforme a refeição. {q-usprp2026-074}
-- Alternativa farmacológica: **metformina**. {q-usprp2023-030}
-- Glicemias de 220 com síndrome gripal: **internar para insulina**. {q-unicamp2022-053}` },
+          texto: `- **Metas:** jejum **< 95**, 1 h **< 140**, 2 h **< 120**. Perfil dentro da meta = **manter dieta e atividade**. {q-sirio2021-077,q-didepm-008,q-iamspe2022-061}
+- **Insulina quando a dieta não basta, ou quando o feto mostra o excesso.** A glicose passa ao feto, a insulina não: o feto produz a própria insulina, cresce demais e acumula líquido. Por isso entram **insulina**: jejum acima da meta, muitos valores fora (42,8% alterados: **internar**, insulina e vitalidade), **feto grande** (P90–97) mesmo com médias aceitáveis, ou líquido aumentado (insulina e parto a partir de 37 semanas). {q-adap25-072,q-unifesp2022-038,q-tp20202-095,q-tp20231-086,q-tp20232-086,q-tp20261-047,q-usp2025-013,q-scmsp2025-064,q-tp20241-084,q-uspsp5-040,q-unesp2022-022,q-unesp2022-023}
+- **Ajuste por horário:** a **NPH da noite** controla o jejum (jejum 110 com pós-prandiais bons: **aumentar a NPH noturna**); a regular, a refeição seguinte. {q-udisc20262-081,q-usprp2026-074}
+- **Metformina** atravessa a placenta e é **alternativa** quando a insulina não é possível (uma banca a escolheu como terapia farmacológica). Glicemias de 220 com infecção (síndrome gripal) = **internar para insulina**. {q-usprp2023-030,q-unicamp2022-053}` },
         { id: "tra-placenta", titulo: "Hipoglicemia no fim da gestação",
           questoes: ["q-unifesp2022-033","q-unicampdis2024-038"],
-          texto: `- Hipoglicemias a partir de 35 semanas: pensar em **insuficiência placentária** e avaliar vitalidade e crescimento (o achado sozinho não indica o parto). {q-unifesp2022-033,q-unicampdis2024-038}` },
+          texto: `- **Hipoglicemias a partir de 35 semanas,** em quem usa insulina, podem significar que a placenta envelhece e produz menos hormônio contrainsulínico: pensar em **insuficiência placentária** e avaliar vitalidade e crescimento (o achado sozinho não indica o parto). {q-unifesp2022-033,q-unicampdis2024-038}` },
       ],
     },
     {
@@ -87,14 +64,8 @@ Veja também: **Diabetes** (clínica médica: tipos 1 e 2, insulinas), **Prematu
         { id: "pre-malformacoes", titulo: "Malformações e cuidados", conferir: true, diretrizes: ["sbd-2025"],
           questoes: ["q-adap23-056","q-amrigs2021-041","q-sessp2024-080","q-tp20252-004","q-sirio2024-073","q-fmabc2023-065","q-einstein2025-048","q-usprp2025-044"],
           prosa: `[[O controle ruim no fim da gestação, com feto grande, antecipa o parto.|q-usprp2025-044]]`,
-          texto: `- Organogênese descontrolada: **cardiopatia congênita**. {q-sessp2024-080}
-- Glicada 9,6%: **CIV e regressão caudal**. {q-einstein2025-048}
-- Glicada alta: malformação muito elevada, **adiar a gestação**. {q-fmabc2023-065}
-- DM1 com 12 semanas: **morfológico e ecocardiograma fetal**. {q-adap23-056}
-- Glicemia alterada com 20 semanas: eco fetal **24–28 sem**. {q-tp20252-004}
-- DM1 na 1ª consulta: **AAS**. {q-sirio2024-073}
-- Pré-gestacional: rastrear órgãos-alvo e ultrassom seriado (banca: a cada 2 semanas **não**). {q-amrigs2021-041}
-- DM1 descompensado com 36 sem: **resolver já**. {q-usprp2025-044}` },
+          texto: `- **A diferença do pré-gestacional é a organogênese:** a hiperglicemia nas primeiras 8 semanas causa malformações, na proporção da glicada. A mais comum é a **cardiopatia** (CIV); a mais característica, a **regressão caudal** (glicada 9,6%). Glicada muito alta antes de engravidar = **adiar a gestação** até controlar. {q-sessp2024-080,q-einstein2025-048,q-fmabc2023-065}
+- **Pré-natal da diabética:** **morfológico e ecocardiograma fetal** (24–28 semanas), **AAS** desde a 1ª consulta (risco de pré-eclâmpsia) e rastreio de órgãos-alvo. Ultrassom seriado, mas não a cada 2 semanas, segundo a banca. Descompensada com feto grande no fim (36 semanas) = **resolver já**. {q-adap23-056,q-tp20252-004,q-sirio2024-073,q-amrigs2021-041,q-usprp2025-044}` },
       ],
     },
     {
@@ -106,23 +77,13 @@ Veja também: **Diabetes** (clínica médica: tipos 1 e 2, insulinas), **Prematu
         { id: "par-momento", titulo: "Momento e via de parto", conferir: true, diretrizes: ["acog-dmg"],
           questoes: ["q-adap25-077","q-adap21-053","q-unifesp2025-077","q-unifesp2026-057","q-usp2026-099","q-usprp2021-053","q-tp20251-092"],
           prosa: `[[Com uma cesárea anterior e colo desfavorável, o preparo é com sonda de Foley.|q-tp20251-092]]`,
-          texto: `- Só dieta, feto P60: **aguardar até 40 sem e 6 dias**. {q-adap25-077}
-- Insulina, feto adequado: **indução entre 39 0/7 e 39 6/7**. {q-unifesp2025-077}
-- Insulina, circunferência abdominal P95: **indução imediata** com 37 sem. {q-unifesp2026-057}
-- Mau controle com 35 sem: **resolver** e controlar a glicemia no parto. {q-usprp2021-053}
-- Feto > 4.500 g: **cesárea eletiva**. {q-adap21-053}
-- Indução com dieta: **NPH reduzida** e regular conforme glicemia. {q-usp2026-099}
-- Cesárea anterior, 40 sem: **sonda de Foley**. {q-tp20251-092}` },
+          texto: `- **Quanto mais tratamento e mais repercussão, mais cedo nasce:** **só dieta** com feto normal (P60) = **aguardar até 40 semanas e 6 dias**; **insulina** com feto adequado = **indução entre 39 0/7 e 39 6/7**; feto grande com insulina (circunferência abdominal P95) = **induzir já com 37**; mau controle com 35 semanas = **resolver**, controlando a glicemia no parto. {q-adap25-077,q-unifesp2025-077,q-unifesp2026-057,q-usprp2021-053}
+- **Via e indução:** feto **> 4.500 g** = **cesárea eletiva** (risco de distocia de ombro). Na indução, **NPH reduzida** e regular conforme a glicemia; com cesárea anterior e colo desfavorável, **sonda de Foley**. {q-adap21-053,q-usp2026-099,q-tp20251-092}` },
         { id: "par-puerperio", titulo: "Recém-nascido e pós-parto", conferir: true, diretrizes: ["opas-dmg-2017"],
           questoes: ["q-adap22-038","q-adap26-057","q-tp20251-086","q-unesp2024-029","q-unesp2025-023","q-unicampdis2024-099","q-einstein2024-060","q-amrigs2022-061","q-unesp2023-004","q-fmabc2021-060","q-uspsp4-041"],
-          texto: `- Maior risco fetal: **macrossomia**. {q-fmabc2021-060}
-- Altura uterina grande: **polidrâmnio ou feto grande**. {q-uspsp4-041}
-- RN assintomático com glicemia baixa: **gel de dextrose** e nova glicemia em 30 min. {q-amrigs2022-061}
-- Não é do filho de diabética: **hipermagnesemia**. {q-unesp2023-004}
-- DMG com insulina: **suspender** no pós-parto. {q-adap26-057}
-- Pré-gestacional com 40 UI de NPH: **reduzir à metade**. {q-unicampdis2024-099}
-- Reclassificar: **TOTG entre 6 e 12 semanas**, depois anual. {q-adap22-038,q-tp20251-086}
-- Jejum 99 e 2 h 142–155: **intolerância à glicose**, estilo de vida. {q-unesp2024-029,q-unesp2025-023,q-einstein2024-060}` },
+          texto: `- **O feto da diabética (hipótese de Pedersen):** glicose materna alta → hiperglicemia fetal → **hiperinsulinemia fetal**. Daí a **macrossomia** (o maior risco), o polidrâmnio (altura uterina grande), a **hipoglicemia neonatal** (a insulina continua alta quando o cordão é cortado), policitemia, icterícia, hipocalcemia e atraso da maturidade pulmonar. Hipermagnesemia **não** é do filho de diabética. RN assintomático com glicemia baixa = **gel de dextrose** e nova glicemia em 30 min. {q-fmabc2021-060,q-uspsp4-041,q-unesp2023-004,q-amrigs2022-061}
+- **Pós-parto: a placenta saiu, a resistência some.** DMG em insulina = **suspender**. Pré-gestacional = **reduzir a dose à metade** (ex. 40 UI de NPH). {q-adap26-057,q-unicampdis2024-099}
+- **Reclassificar:** **TOTG entre 6 e 12 semanas** pós-parto e depois anual, porque metade terá DM2 em anos. Jejum 99 com 2 h de 142–155 = **intolerância à glicose**: estilo de vida. {q-adap22-038,q-tp20251-086,q-unesp2024-029,q-unesp2025-023,q-einstein2024-060}` },
       ],
     },
     {
