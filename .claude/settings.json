@@ -7,7 +7,6 @@
       "Read(./dados/reposicoes-*.js)",
       "Read(./dados/flashcards-*.js)",
       "Read(./resumos/*/resumo.js)",
-      "Read(./docs/HISTORICO.md)",
       "Read(./docs/auditoria-simulado-epm-2.md)"
     ]
   },

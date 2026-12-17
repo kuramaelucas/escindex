@@ -7,3 +7,4 @@ lotes/
 
 # Atalho local para o Chromium do Playwright: link absoluto que quebra o deploy do GitHub Pages
 headless_shell
+.claude/settings.local.json
