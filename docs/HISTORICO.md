@@ -910,3 +910,7 @@ Com as duas portarias: lista completa de 66 itens (Jan/2026) e as mudanças de m
 ## 09/12/2026 — ACG 2024 e KDIGO glomerulopatias
 
 PDFs do ACG 2024 (pancreatite aguda) e do KDIGO 2021/2024 (doenças glomerulares) lidos. As duas questões de pancreatite pendentes (`q-usp2022-064`, `q-usp2024-044`) já tinham nota de 18/11/2026 conferida com o ACG 2024; `q-usp2022-047` ganhou nota com o capítulo 7 do KDIGO. Gabaritos mantidos.
+
+## 17/12/2026 — HerniaSurge 2023
+
+Atualização HerniaSurge 2023 (BJS Open 2023;7(5):zrad080) lida. Capítulo 21 (urgência) confrontado com as questões de hérnia aguda irredutível: nova nomenclatura e sugestão (fraca) de tentar redução manual sem suspeita de isquemia; `q-famerp2022-077` e `q-uspsp4-056` ficam com divergência pontual registrada, gabarito da banca mantido. Capítulo 19 (dor crônica) confirma as duas questões de inguinodinia. As demais questões que citam a diretriz tratam de capítulos não atualizados. Os PDFs do ACG 2024 e da ATA 2025 reenviados já estavam conferidos.

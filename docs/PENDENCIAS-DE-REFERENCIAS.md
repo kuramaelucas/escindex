@@ -30,7 +30,6 @@ Gerado de `docs/REFERENCIAS-COM-EDICAO-ANTERIOR.md` (tabela `ferramentas/edicoes
 |---|---|---|---|
 | NCCN (versões frequentes) | Versões 2026 em nccn.org (exigem login) | 23 | `q-unifesp2022`: 015, 024, 030; `q-unifesp2023`: 043, 045, 086; `q-unifesp2024`: 013, 014; `q-unifesp2025`: 013; `q-unifesp2026`: 006; `q-usp2022`: 061, 073, 085; `q-usp2023`: 011, 013, 020, 025; `q-usp2024`: 025, 027, 036, 045, 046; `q-usp2026`: 031 |
 | EAU (edições anuais) | EAU 2026 (urolitíase: revisão completa) | 1 | `q-usp2025`: 061 |
-| HerniaSurge, hérnia inguinal | HerniaSurge 2023 (BJS Open) | 41 | PDF recebido em 29/11/2026 é a edição de **2018** (Hernia 2018;22:1-165): as 41 questões que a citam foram conferidas nela; falta a atualização de **2023 (BJS Open)** |
 | ATA, câncer diferenciado de tireoide | ATA 2025 (Thyroid 2025, doi 10.1177/10507256251363120) | 2 | `q-usp2024`: 046; `q-usp2025`: 034 |
 | ACG, pancreatite aguda | ACG 2024 (Am J Gastroenterol 2024;119) | 2 | `q-usp2022`: 064; `q-usp2024`: 044 |
 | ACOG, diabetes na gestação | Atualização clínica ACOG, julho/2024 | 2 | `q-unifesp2025`: 077; `q-unifesp2026`: 057 |
