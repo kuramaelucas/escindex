@@ -1,93 +1,63 @@
 # Questões que citam uma diretriz sem a edição vigente
 
-Gerado por `npm run referencias-a-conferir` em 29/11/2026 para **todas** as provas de `dados/` (reais e autorais), com a tabela `ferramentas/edicoes-vigentes.json` (39 diretrizes). Uma questão entra aqui se a referência casa com a diretriz e não menciona o ano da edição vigente nem um posterior. Isso **não** prova que a explicação esteja errada: é a fila de revisão. Questões criadas a partir de 2026-11-02 não podem ficar aqui (o conferidor recusa).
+Gerado por `npm run referencias-a-conferir` em 10/12/2026 para **todas** as provas de `dados/` (reais e autorais), com a tabela `ferramentas/edicoes-vigentes.json` (39 diretrizes). Uma questão entra aqui se a referência casa com a diretriz e não menciona o ano da edição vigente nem um posterior. Isso **não** prova que a explicação esteja errada: é a fila de revisão. Questões criadas a partir de 2026-11-02 não podem ficar aqui (o conferidor recusa).
 
 | Diretriz (edição vigente) | Questões |
 |---|---|
 | NCCN (versões frequentes): Versões 2026 em nccn.org (exigem login) | 108 |
-| WSES, apendicite aguda: WSES Jerusalem 2025 (JAMA Surg 2026) | 36 |
-| AHA, RCP e atendimento cardiovascular de emergência: AHA/AAP 2025 (Partes 5, 6, 8 e 11) | 21 |
 | ESC/EACTS, valvopatias: ESC/EACTS 2025 (doi 10.1093/eurheartj/ehaf194) | 19 |
-| Lista Nacional de Notificação Compulsória: Portarias GM/MS nº 6.734/2025, 10.175/2026 e 11.211/2026 | 17 |
-| BTS, doença pleural: BTS 2023 (Thorax 2023;78 Suppl 3) | 16 |
-| ACC/AHA, síndromes coronarianas agudas: ACC/AHA/ACEP/NAEMSP/SCAI 2025 (Circulation 2025;151) | 14 |
-| AHA/ASA, AVC isquêmico agudo: AHA/ASA 2026 (Stroke, doi 10.1161/STR.0000000000000513) | 11 |
+| Lista Nacional de Notificação Compulsória: Portarias GM/MS nº 6.734/2025, 10.175/2026 e 11.211/2026 | 15 |
 | Critérios de Roma: Roma V (Gastroenterology 2026;170(6)) | 8 |
-| ESGO/ESTRO/ESP, carcinoma endometrial: ESGO/ESTRO/ESP 2025 (Lancet Oncol 2025;26) | 8 |
-| OMS, hemorragia pós-parto: OMS/FIGO/ICM 2025 (51 recomendações) | 6 |
 | GINA, asma: GINA 2026 (Strategy Report, maio/2026) | 6 |
+| OMS, hemorragia pós-parto: OMS/FIGO/ICM 2025 (51 recomendações) | 5 |
 | ACOG, diabetes na gestação: Atualização clínica ACOG, julho/2024 | 4 |
-| Difficult Airway Society: DAS 2025 (Br J Anaesth) | 4 |
 | EAU (edições anuais): EAU 2026 (urolitíase: revisão completa) | 4 |
+| AHA, RCP e atendimento cardiovascular de emergência: AHA/AAP 2025 (Partes 5, 6, 8 e 11) | 4 |
 | OMS, critérios de elegibilidade contraceptiva: OMS MEC 6ª edição (2025) | 4 |
 | OMS, Selected practice recommendations: OMS SPR 4ª edição (2025) | 2 |
 | ESMO, CPNPC inicial e localmente avançado: ESMO 2025 (Ann Oncol 2025;36) | 2 |
+| WSES, apendicite aguda: WSES Jerusalem 2025 (JAMA Surg 2026) | 2 |
+| AHA/ASA, AVC isquêmico agudo: AHA/ASA 2026 (Stroke, doi 10.1161/STR.0000000000000513) | 2 |
 | ACG, pancreatite aguda: ACG 2024 (Am J Gastroenterol 2024;119) | 2 |
-| PCDT, fibrose cística: Portaria Conjunta SAES/SECTICS nº 5, de 30/04/2024 | 2 |
 | PCDT, doença de Parkinson: Portaria Conjunta SAES/SECTICS nº 16, de 01/08/2025 | 1 |
 | IDSA, gram-negativos resistentes: IDSA 2026 AMR Guidance (30/07/2026) | 1 |
-| ESVS, aneurisma de aorta abdominal: ESVS 2024 (Eur J Vasc Endovasc Surg 2024;67) | 1 |
 | ERS, bronquiectasias do adulto: ERS 2025 (Eur Respir J 2025) | 1 |
 
 ## NCCN (versões frequentes) — vigente: Versões 2026 em nccn.org (exigem login) (108)
 
 `q-adap24-010` (unifesp-2024-adaptado), `q-adap24-029` (unifesp-2024-adaptado), `q-adap24-030` (unifesp-2024-adaptado), `q-adap24-060` (unifesp-2024-adaptado), `q-adap24-061` (unifesp-2024-adaptado), `q-adap26-004` (simulado-epm-4), `q-adap26-006` (simulado-epm-4), `q-adap26-013` (simulado-epm-4), `q-adap26-017` (simulado-epm-4), `q-adap26-031` (simulado-epm-4), `q-adap26-045` (simulado-epm-4), `q-adap26-100` (simulado-epm-4), `q-adap23-043` (simulado-epm-5), `q-adap23-063` (simulado-epm-5), `q-adap23-086` (simulado-epm-5), `q-unifesp2022-030` (unifesp-2022), `q-unifesp2023-009` (unifesp-2023), `q-unifesp2023-081` (unifesp-2023), `q-unifesp2024-014` (unifesp-2024), `q-unifesp2025-065` (unifesp-2025), `q-unifesp2025-081` (unifesp-2025), `q-scmsp2021-024` (santacasa-2021), `q-scmsp2021-066` (santacasa-2021), `q-scmsp2025-005` (santacasa-2025), `q-scmsp2025-031` (santacasa-2025), `q-scmsp2025-034` (santacasa-2025), `q-scmsp2026-022` (santacasa-2026), `q-scmsp2026-025` (santacasa-2026), `q-scmsp2026-029` (santacasa-2026), `q-scmsp2026-040` (santacasa-2026), `q-scmsp2026-068` (santacasa-2026), `q-scmsp2026-080` (santacasa-2026), `q-usp2023-011` (usp-2023), `q-usp2023-013` (usp-2023), `q-usp2023-020` (usp-2023), `q-usp2023-025` (usp-2023), `q-usp2024-027` (usp-2024), `q-usp2024-045` (usp-2024), `q-usp2024-046` (usp-2024), `q-usprp2021-066` (usprp-2021), `q-usprp2021-069` (usprp-2021), `q-usprp2022-031` (usprp-2022), `q-usprp2022-054` (usprp-2022), `q-usprp2024-022` (usprp-2024), `q-usprp2024-088` (usprp-2024), `q-usprp2025-086` (usprp-2025), `q-usprp2025-097` (usprp-2025), `q-usprp2026-029` (usprp-2026), `q-usprp2026-069` (usprp-2026), `q-amrigs2022-049` (amrigs-2022), `q-iamspe2021-054` (iamspe-2021), `q-iamspe2022-018` (iamspe-2022), `q-iamspe2022-024` (iamspe-2022), `q-unesp2023-015` (unesp-2023), `q-unesp2023-033` (unesp-2023), `q-unesp2023-036` (unesp-2023), `q-unesp2023-067` (unesp-2023), `q-famema2023-046` (famema-2023), `q-famema2023-073` (famema-2023), `q-tp20202-088` (tp-2020-2), … e mais 48
 
-## WSES, apendicite aguda — vigente: WSES Jerusalem 2025 (JAMA Surg 2026) (36)
-
-`q-007` (didatico), `q-scmsp2021-039` (santacasa-2021), `q-scmsp2022-006` (santacasa-2022), `q-scmsp2023-039` (santacasa-2023), `q-scmsp2025-021` (santacasa-2025), `q-usprp2023-091` (usprp-2023), `q-usprp2024-028` (usprp-2024), `q-usprp2026-008` (usprp-2026), `q-amrigs2022-026` (amrigs-2022), `q-amrigs2024-026` (amrigs-2024), `q-amrigs2024-074` (amrigs-2024), `q-amrigs2025-026` (amrigs-2025), `q-iamspe2021-023` (iamspe-2021), `q-iamspe2022-026` (iamspe-2022), `q-iamspe2022-027` (iamspe-2022), `q-iamspe2023-025` (iamspe-2023), `q-iamspe2025-029` (iamspe-2025), `q-famema2021-020` (famema-2021), `q-famema2023-084` (famema-2023), `q-sessp2022-024` (sessp-2022), `q-sessp2023-013` (sessp-2023), `q-sessp2025-028` (sessp-2025), `q-tp20202-063` (tp-2020-2), `q-tp20222-063` (tp-2022-2), `q-unesp2021-065` (unesp-2021), `q-unesp2022-062` (unesp-2022), `q-unesp2024-064` (unesp-2024), `q-unesp2025-068` (unesp-2025), `q-famerp2023-052` (famerp-2023), `q-famerp2022-078` (famerp-2022), `q-uspsp1-035` (uspsp-simulado-1), `q-uspsp2-082` (uspsp-simulado-2), `q-simepm89-011` (simulado-epm-2026-10), `q-simepm89-014` (simulado-epm-2026-10), `q-sirio2025-035` (sirio-2025), `q-didepm-092` (simulado-didatico-epm)
-
-## AHA, RCP e atendimento cardiovascular de emergência — vigente: AHA/AAP 2025 (Partes 5, 6, 8 e 11) (21)
-
-`q-card-24` (didatico), `q-scmsp2021-050` (santacasa-2021), `q-usprp2021-043` (usprp-2021), `q-usprp2025-062` (usprp-2025), `q-amrigs2022-011` (amrigs-2022), `q-amrigs2023-073` (amrigs-2023), `q-amrigs2021-001` (amrigs-2021), `q-amrigs2021-002` (amrigs-2021), `q-amrigs2021-071` (amrigs-2021), `q-famema2023-039` (famema-2023), `q-sessp2022-002` (sessp-2022), `q-unesp2025-050` (unesp-2025), `q-unesp2026-009` (unesp-2026), `q-uspsp1-003` (uspsp-simulado-1), `q-uspsp2-065` (uspsp-simulado-2), `q-uspsp5-103` (uspsp-simulado-5), `q-uspsp4-106` (uspsp-simulado-4), `q-uspsp4-109` (uspsp-simulado-4), `q-uspsp4-110` (uspsp-simulado-4), `q-simepm89-081` (simulado-epm-2026-10), `q-sirio2024-052` (sirio-2024)
-
 ## ESC/EACTS, valvopatias — vigente: ESC/EACTS 2025 (doi 10.1093/eurheartj/ehaf194) (19)
 
 `q-adap24-092` (unifesp-2024-adaptado), `q-scmsp2026-004` (santacasa-2026), `q-usprp2021-097` (usprp-2021), `q-usprp2022-061` (usprp-2022), `q-usprp2024-042` (usprp-2024), `q-usprp2026-044` (usprp-2026), `q-usprp2026-087` (usprp-2026), `q-iamspe2023-010` (iamspe-2023), `q-famema2022-021` (famema-2022), `q-tp20222-011` (tp-2022-2), `q-tp20222-022` (tp-2022-2), `q-unesp2021-041` (unesp-2021), `q-unesp2024-071` (unesp-2024), `q-unesp2025-072` (unesp-2025), `q-famerp2025-013` (famerp-2025), `q-unicamp2022-008` (unicamp-2022), `q-unicampdis2023-019` (unicamp-2023-dissertativa), `q-unicampdis2024-080` (unicamp-2024-dissertativa), `q-uspsp5-006` (uspsp-simulado-5)
 
-## Lista Nacional de Notificação Compulsória — vigente: Portarias GM/MS nº 6.734/2025, 10.175/2026 e 11.211/2026 (17)
+## Lista Nacional de Notificação Compulsória — vigente: Portarias GM/MS nº 6.734/2025, 10.175/2026 e 11.211/2026 (15)
 
-`q-adap24-066` (unifesp-2024-adaptado), `q-adap24-085` (unifesp-2024-adaptado), `q-adap25-044` (simulado-epm-2), `q-usp2026-089` (usp-2026), `q-amrigs2022-095` (amrigs-2022), `q-amrigs2023-084` (amrigs-2023), `q-amrigs2024-088` (amrigs-2024), `q-amrigs2025-089` (amrigs-2025), `q-iamspe2021-067` (iamspe-2021), `q-iamspe2025-094` (iamspe-2025), `q-famema2021-078` (famema-2021), `q-sessp2023-084` (sessp-2023), `q-sessp2024-100` (sessp-2024), `q-tp20222-115` (tp-2022-2), `q-tp20222-119` (tp-2022-2), `q-uspsp2-098` (uspsp-simulado-2), `q-simepm89-075` (simulado-epm-2026-10)
-
-## BTS, doença pleural — vigente: BTS 2023 (Thorax 2023;78 Suppl 3) (16)
-
-`q-scmsp2021-029` (santacasa-2021), `q-usprp2023-073` (usprp-2023), `q-usprp2025-005` (usprp-2025), `q-unesp2023-064` (unesp-2023), `q-famema2023-026` (famema-2023), `q-unesp2021-070` (unesp-2021), `q-unesp2024-076` (unesp-2024), `q-unesp2025-042` (unesp-2025), `q-unesp2025-075` (unesp-2025), `q-famerp2024-029` (famerp-2024), `q-famerp2025-005` (famerp-2025), `q-unicampdis2023-021` (unicamp-2023-dissertativa), `q-unicampdis2024-021` (unicamp-2024-dissertativa), `q-udisc20262-077` (unifesp-discente-2026-2), `q-udisc20262-078` (unifesp-discente-2026-2), `q-sirio2026-004` (sirio-2026)
-
-## ACC/AHA, síndromes coronarianas agudas — vigente: ACC/AHA/ACEP/NAEMSP/SCAI 2025 (Circulation 2025;151) (14)
-
-`q-scmsp2026-003` (santacasa-2026), `q-usprp2022-080` (usprp-2022), `q-usprp2023-061` (usprp-2023), `q-amrigs2023-014` (amrigs-2023), `q-iamspe2023-005` (iamspe-2023), `q-iamspe2026-004` (iamspe-2026), `q-iamspe2026-016` (iamspe-2026), `q-iamspe2026-097` (iamspe-2026), `q-iamspe2026-098` (iamspe-2026), `q-tp20222-021` (tp-2022-2), `q-unesp2022-041` (unesp-2022), `q-unesp2025-057` (unesp-2025), `q-famerp2022-064` (famerp-2022), `q-uspsp1-066` (uspsp-simulado-1)
-
-## AHA/ASA, AVC isquêmico agudo — vigente: AHA/ASA 2026 (Stroke, doi 10.1161/STR.0000000000000513) (11)
-
-`q-usprp2024-038` (usprp-2024), `q-usprp2026-094` (usprp-2026), `q-amrigs2025-016` (amrigs-2025), `q-amrigs2020-013` (amrigs-2020), `q-sessp2022-005` (sessp-2022), `q-sessp2024-007` (sessp-2024), `q-sessp2025-010` (sessp-2025), `q-sessp2025-017` (sessp-2025), `q-tp20212-021` (tp-2021-2), `q-tp20222-034` (tp-2022-2), `q-uspsp5-011` (uspsp-simulado-5)
+`q-adap24-066` (unifesp-2024-adaptado), `q-adap24-085` (unifesp-2024-adaptado), `q-adap25-044` (simulado-epm-2), `q-amrigs2022-095` (amrigs-2022), `q-amrigs2023-084` (amrigs-2023), `q-amrigs2024-088` (amrigs-2024), `q-amrigs2025-089` (amrigs-2025), `q-iamspe2021-067` (iamspe-2021), `q-iamspe2025-094` (iamspe-2025), `q-famema2021-078` (famema-2021), `q-sessp2024-100` (sessp-2024), `q-tp20222-115` (tp-2022-2), `q-tp20222-119` (tp-2022-2), `q-uspsp2-098` (uspsp-simulado-2), `q-simepm89-075` (simulado-epm-2026-10)
 
 ## Critérios de Roma — vigente: Roma V (Gastroenterology 2026;170(6)) (8)
 
 `q-adap25-088` (simulado-epm-2), `q-unesp2024-046` (unesp-2024), `q-famerp2022-031` (famerp-2022), `q-unicamp2022-005` (unicamp-2022), `q-unicamp2022-043` (unicamp-2022), `q-unicampdis2025-023` (unicamp-2025-dissertativa), `q-unicampdis2025-072` (unicamp-2025-dissertativa), `q-sirio2021-018` (sirio-2021)
 
-## ESGO/ESTRO/ESP, carcinoma endometrial — vigente: ESGO/ESTRO/ESP 2025 (Lancet Oncol 2025;26) (8)
-
-`q-amrigs2022-049` (amrigs-2022), `q-iamspe2023-050` (iamspe-2023), `q-tp20222-099` (tp-2022-2), `q-unesp2021-036` (unesp-2021), `q-unesp2024-037` (unesp-2024), `q-unesp2025-035` (unesp-2025), `q-uspsp1-079` (uspsp-simulado-1), `q-uspsp4-026` (uspsp-simulado-4)
-
-## OMS, hemorragia pós-parto — vigente: OMS/FIGO/ICM 2025 (51 recomendações) (6)
-
-`q-famema2021-041` (famema-2021), `q-sessp2023-059` (sessp-2023), `q-sessp2023-060` (sessp-2023), `q-sessp2024-074` (sessp-2024), `q-sessp2024-075` (sessp-2024), `q-uspsp4-042` (uspsp-simulado-4)
-
 ## GINA, asma — vigente: GINA 2026 (Strategy Report, maio/2026) (6)
 
 `q-sessp2022-046` (sessp-2022), `q-sessp2022-049` (sessp-2022), `q-sessp2023-035` (sessp-2023), `q-sessp2024-051` (sessp-2024), `q-sessp2024-052` (sessp-2024), `q-sessp2025-053` (sessp-2025)
+
+## OMS, hemorragia pós-parto — vigente: OMS/FIGO/ICM 2025 (51 recomendações) (5)
+
+`q-famema2021-041` (famema-2021), `q-sessp2023-059` (sessp-2023), `q-sessp2023-060` (sessp-2023), `q-sessp2024-074` (sessp-2024), `q-sessp2024-075` (sessp-2024)
 
 ## ACOG, diabetes na gestação — vigente: Atualização clínica ACOG, julho/2024 (4)
 
 `q-adap25-077` (simulado-epm-2), `q-unifesp2025-077` (unifesp-2025), `q-unifesp2026-057` (unifesp-2026), `q-unicampdis2024-038` (unicamp-2024-dissertativa)
 
-## Difficult Airway Society — vigente: DAS 2025 (Br J Anaesth) (4)
-
-`q-usp2022-071` (usp-2022), `q-unesp2022-080` (unesp-2022), `q-unicampdis2023-013` (unicamp-2023-dissertativa), `q-sirio2026-026` (sirio-2026)
-
 ## EAU (edições anuais) — vigente: EAU 2026 (urolitíase: revisão completa) (4)
 
 `q-usprp2025-085` (usprp-2025), `q-unicampdis2023-018` (unicamp-2023-dissertativa), `q-unicampdis2024-024` (unicamp-2024-dissertativa), `q-unicampdis2024-046` (unicamp-2024-dissertativa)
+
+## AHA, RCP e atendimento cardiovascular de emergência — vigente: AHA/AAP 2025 (Partes 5, 6, 8 e 11) (4)
+
+`q-amrigs2022-011` (amrigs-2022), `q-amrigs2021-002` (amrigs-2021), `q-uspsp5-103` (uspsp-simulado-5), `q-uspsp4-109` (uspsp-simulado-4)
 
 ## OMS, critérios de elegibilidade contraceptiva — vigente: OMS MEC 6ª edição (2025) (4)
 
@@ -101,13 +71,17 @@ Gerado por `npm run referencias-a-conferir` em 29/11/2026 para **todas** as prov
 
 `q-usprp2022-036` (usprp-2022), `q-usprp2025-076` (usprp-2025)
 
+## WSES, apendicite aguda — vigente: WSES Jerusalem 2025 (JAMA Surg 2026) (2)
+
+`q-sessp2022-024` (sessp-2022), `q-simepm89-011` (simulado-epm-2026-10)
+
+## AHA/ASA, AVC isquêmico agudo — vigente: AHA/ASA 2026 (Stroke, doi 10.1161/STR.0000000000000513) (2)
+
+`q-sessp2025-010` (sessp-2025), `q-sessp2025-017` (sessp-2025)
+
 ## ACG, pancreatite aguda — vigente: ACG 2024 (Am J Gastroenterol 2024;119) (2)
 
 `q-unicamp2022-027` (unicamp-2022), `q-uspsp2-095` (uspsp-simulado-2)
-
-## PCDT, fibrose cística — vigente: Portaria Conjunta SAES/SECTICS nº 5, de 30/04/2024 (2)
-
-`q-unicampdis2022-030` (unicamp-2022-dissertativa), `q-uspsp2-066` (uspsp-simulado-2)
 
 ## PCDT, doença de Parkinson — vigente: Portaria Conjunta SAES/SECTICS nº 16, de 01/08/2025 (1)
 
@@ -116,10 +90,6 @@ Gerado por `npm run referencias-a-conferir` em 29/11/2026 para **todas** as prov
 ## IDSA, gram-negativos resistentes — vigente: IDSA 2026 AMR Guidance (30/07/2026) (1)
 
 `q-adap25-027` (simulado-epm-2)
-
-## ESVS, aneurisma de aorta abdominal — vigente: ESVS 2024 (Eur J Vasc Endovasc Surg 2024;67) (1)
-
-`q-unicamp2022-032` (unicamp-2022)
 
 ## ERS, bronquiectasias do adulto — vigente: ERS 2025 (Eur Respir J 2025) (1)
 

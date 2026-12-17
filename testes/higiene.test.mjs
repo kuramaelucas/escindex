@@ -69,8 +69,16 @@ test(`cada arquivo diz o que tem na primeira linha e nenhum passa de ${LIMITE_DE
   assert.deepEqual(problemas, []);
 });
 
+/* O CLAUDE.md entra em toda conversa (custo fixo de tokens): fica curto e o
+   detalhe mora em docs/ROTEADOR.md e docs/GUIA-DO-CODIGO.md, lidos sob demanda. */
+const lerGuias = () => ["CLAUDE.md", "docs/ROTEADOR.md", "docs/GUIA-DO-CODIGO.md"]
+  .map(a => fs.readFileSync(path.join(RAIZ, a), "utf8")).join("\n");
+test("o CLAUDE.md continua curto", () => {
+  const n = fs.statSync(path.join(RAIZ, "CLAUDE.md")).size;
+  assert.ok(n <= 9500, `CLAUDE.md com ${n} bytes: mova o detalhe para docs/ROTEADOR.md ou docs/GUIA-DO-CODIGO.md`);
+});
 test("o CLAUDE.md cita todo arquivo de codigo/", () => {
-  const guia = fs.readFileSync(path.join(RAIZ, "CLAUDE.md"), "utf8");
+  const guia = lerGuias();
   const faltam = arquivos.map(a => path.basename(a)).filter(nome => !guia.includes(nome));
   assert.deepEqual(faltam, [], "arquivo novo em codigo/ sem linha no mapa do CLAUDE.md");
 });
@@ -79,7 +87,7 @@ test("o CLAUDE.md cita todo arquivo de codigo/", () => {
    nível, comando npm ou guia de dados/ que nasce sem linha ali volta a obrigar
    quem trabalha a reler tudo para descobrir onde as coisas estão. */
 test("o CLAUDE.md cita toda pasta de primeiro nível, todo comando npm e todo guia de dados/", () => {
-  const guia = fs.readFileSync(path.join(RAIZ, "CLAUDE.md"), "utf8");
+  const guia = lerGuias();
   const ignoradas = new Set(["node_modules", "testes/resultados"]);
   const pastas = fs.readdirSync(RAIZ, { withFileTypes: true })
     .filter(d => d.isDirectory() && !d.name.startsWith(".") && !ignoradas.has(d.name)).map(d => d.name);

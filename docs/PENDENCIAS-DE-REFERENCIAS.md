@@ -26,12 +26,12 @@ Gerado de `docs/REFERENCIAS-COM-EDICAO-ANTERIOR.md` (tabela `ferramentas/edicoes
 
 **Rodada de 09/12/2026:** a Portaria 10.175/2026 traz a Lista Nacional de Notificação Compulsória completa (66 itens) e a 11.211/2026 inclui caxumba e febre do Oropouche, retira a covid-19 e torna imediatas difteria e tétano; 11 questões de notificação foram conferidas contra a lista completa. O resumo das revisões da ADA 2026 e a Parte 5 da AHA (repetida) não trouxeram ponto novo.
 
+**Rodada de 17/12/2026:** HerniaSurge 2023 lida (49 questões anotadas; a linha saiu da tabela). ACG 2024 e ATA 2025 reenviados, já conferidos, e as duas de pancreatite (`q-usp2022-064`, `q-usp2024-044`) já tinham nota de 18/11 com o ACG 2024. EAU 2026 de urolitíase reenviado: já lido em 18/11 (62 questões), sem questão nova; as 4 questões que sobravam da EAU foram conferidas no mesmo dia com os PDFs de pediatria, câncer de próstata, LUTS masculino e LUTS feminino (EAU 2026), e a linha saiu da tabela.
+
 | Diretriz | Edição vigente | Questões | Quais |
 |---|---|---|---|
 | NCCN (versões frequentes) | Versões 2026 em nccn.org (exigem login) | 23 | `q-unifesp2022`: 015, 024, 030; `q-unifesp2023`: 043, 045, 086; `q-unifesp2024`: 013, 014; `q-unifesp2025`: 013; `q-unifesp2026`: 006; `q-usp2022`: 061, 073, 085; `q-usp2023`: 011, 013, 020, 025; `q-usp2024`: 025, 027, 036, 045, 046; `q-usp2026`: 031 |
-| EAU (edições anuais) | EAU 2026 (urolitíase: revisão completa) | 1 | `q-usp2025`: 061 |
 | ATA, câncer diferenciado de tireoide | ATA 2025 (Thyroid 2025, doi 10.1177/10507256251363120) | 2 | `q-usp2024`: 046; `q-usp2025`: 034 |
-| ACG, pancreatite aguda | ACG 2024 (Am J Gastroenterol 2024;119) | 2 | `q-usp2022`: 064; `q-usp2024`: 044 |
 | ACOG, diabetes na gestação | Atualização clínica ACOG, julho/2024 | 2 | `q-unifesp2025`: 077; `q-unifesp2026`: 057 |
 
 ## 3. Diretrizes que a tabela de edições ainda não cobre

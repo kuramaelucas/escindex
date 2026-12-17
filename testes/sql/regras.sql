@@ -238,6 +238,18 @@ with x as (update avisos set removido=true where id='av1' returning 1) select pg
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000f',false);
 update avisos set removido=true where id='av1';
 select pg_temp.igual((select count(*) from avisos where id='av1' and removido), 1, 'o administrador retira o aviso (removido, sem apagar a linha)');
+
+-- CONVITES DA EQUIPE: trazem e-mails; só o administrador lê e grava
+select pg_temp.tem_de_falhar($$insert into convites(id,email,papel) values ('cv0','x@y','admin')$$, 'convite com papel que não é professor/residente');
+insert into convites(id,email,papel) values ('cv1','prof2@x','professor')
+  on conflict (id) do update set papel=excluded.papel;   -- o mesmo upsert do site
+select pg_temp.igual((select count(*) from convites where id='cv1'), 1, 'o administrador lê o convite (outro aparelho dele também)');
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000a',false);
+select pg_temp.igual((select count(*) from convites), 0, 'aluno não vê os convites (e-mails)');
+select pg_temp.tem_de_falhar($$insert into convites(id,email,papel) values ('cv2','eu@x','professor')$$, 'aluno se convidando');
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000c',false);
+select pg_temp.igual((select count(*) from convites), 0, 'professor não vê os convites');
+with x as (update convites set papel='residente' where id='cv1' returning 1) select pg_temp.igual(count(*), 0, 'professor não altera convite') from x;
 reset role;
 
 -- GRUPOS, MEMBROS, GRUPOS DE ESTUDO, E AS QUESTÕES E CARTÕES DE GRUPO

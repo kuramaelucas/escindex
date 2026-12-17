@@ -167,14 +167,19 @@ test("Meu Grupo abre o envio já apontando para o grupo, o destino sobrevive à 
       const sel = document.getElementById("impDestino").value;
       mudarModoImportacao("avulsas");
       const depoisDoModo = document.getElementById("impDestino").value;
+      // a escolha em caixas esconde o select; trocar a caixa tem de levar o select junto (a pré-visualização lê dele)
+      document.querySelector('input[name="impDivisao"][value="faculdade"]').click();
+      const caixaFaculdade = document.getElementById("impDestino").value;
+      document.querySelector('input[name="impDivisao"][value="grupo2"]').click();
       document.getElementById("textoImportacao").value = lote;
       previsualizarImportacao();
       const botao = [...document.querySelectorAll("#previewImportacao .btn-primary")].pop().textContent;
       const aviso = document.getElementById("previewImportacao").innerText;
-      return { opcoes, sel, depoisDoModo, botao, aviso };
+      return { opcoes, sel, depoisDoModo, caixaFaculdade, botao, aviso };
     }, [g1, g2, LOTE]);
     assert.deepEqual(r.opcoes, ["grupo", "grupo2", "faculdade"]);
     assert.equal(r.sel, "grupo2"); assert.equal(r.depoisDoModo, "grupo2");
+    assert.equal(r.caixaFaculdade, "faculdade", "a caixa escolhida chega ao select escondido");
     assert.match(r.botao, /para o grupo Grupo Dois/);
     assert.match(r.aviso, /Destino: só o grupo Grupo Dois/);
     assert.match(r.aviso, /Outros › Assunto geral/);

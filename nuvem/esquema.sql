@@ -768,6 +768,23 @@ create table if not exists public.avisos (
 );
 create index if not exists avisos_sync_idx on public.avisos (atualizado_em);
 
+-- CONVITES DA EQUIPE (codigo/11g): e-mail + papel (professor/residente) que o
+-- administrador convidou. Na nuvem para que aprovar o pedido em OUTRO aparelho
+-- também dê o papel (antes o convite ficava só no navegador de quem o criou e
+-- a pessoa entrava como aluno, sem aviso). Traz e-mails: só a administração lê.
+-- Revogar marca `removido`, para a revogação descer aos outros aparelhos.
+create table if not exists public.convites (
+  id              text        primary key,
+  email           text        not null default '',
+  papel           text        not null default 'professor' check (papel in ('professor', 'residente')),
+  criado_em       date,
+  removido        boolean     not null default false,
+  atualizado_por  uuid        references auth.users(id) on delete set null,
+  atualizado_em   timestamptz not null default now()
+);
+create index if not exists convites_sync_idx on public.convites (atualizado_em);
+create index if not exists convites_email_idx on public.convites (lower(email));
+
 -- ---------------------------------------------------------------------------
 -- 11-K. SINALIZACOES_QUESTOES — "Sinalizar questão" chegando à equipe
 -- ---------------------------------------------------------------------------
@@ -895,7 +912,7 @@ begin
     'perfis', 'revisoes', 'revisoes_flashcards', 'favoritos',
     'favoritos_cartoes', 'questoes_ocultas', 'destaques', 'flashcards_pessoais',
     'sessao_em_andamento', 'simulados_em_andamento', 'calendario', 'livro_ouro', 'formatacao_aprovada', 'provas_inativas', 'config_geral',
-    'comentarios', 'questoes_enviadas', 'feedbacks', 'correcoes_questoes', 'avisos', 'sinalizacoes_questoes',
+    'comentarios', 'questoes_enviadas', 'feedbacks', 'correcoes_questoes', 'avisos', 'convites', 'sinalizacoes_questoes',
     'grupos', 'grupo_membros', 'subgrupos', 'flashcards_enviados'
   ] loop
     execute format('drop trigger if exists carimbo_%1$s on public.%1$I', t);
@@ -1040,6 +1057,7 @@ alter table public.questoes_enviadas    enable row level security;
 alter table public.feedbacks            enable row level security;
 alter table public.correcoes_questoes   enable row level security;
 alter table public.avisos               enable row level security;
+alter table public.convites             enable row level security;
 alter table public.sinalizacoes_questoes enable row level security;
 alter table public.grupos               enable row level security;
 alter table public.grupo_membros        enable row level security;
@@ -1475,6 +1493,18 @@ create policy avisos_alterar on public.avisos
   for update to authenticated
   using (public.e_admin()) with check (public.e_admin());
 
+-- CONVITES: só o administrador lê, cria e altera (a lista traz e-mails).
+drop policy if exists convites_ler     on public.convites;
+drop policy if exists convites_criar   on public.convites;
+drop policy if exists convites_alterar on public.convites;
+create policy convites_ler on public.convites
+  for select to authenticated using (public.e_admin());
+create policy convites_criar on public.convites
+  for insert to authenticated with check (public.e_admin());
+create policy convites_alterar on public.convites
+  for update to authenticated
+  using (public.e_admin()) with check (public.e_admin());
+
 -- AS DEMAIS TABELAS: são o estudo de uma pessoa só. Ler, criar e alterar
 -- apenas as próprias linhas. Ninguém apaga nada (o app marca "removido" em
 -- vez de apagar, para a remoção também conseguir viajar entre aparelhos).
@@ -1560,7 +1590,7 @@ begin
     'favoritos', 'favoritos_cartoes', 'questoes_ocultas', 'destaques', 'flashcards_pessoais',
     'sessoes', 'resultados_simulados', 'sessao_em_andamento', 'simulados_em_andamento', 'calendario',
     'livro_ouro', 'formatacao_aprovada', 'provas_inativas', 'config_geral', 'comentarios', 'questoes_enviadas',
-    'feedbacks', 'correcoes_questoes', 'avisos', 'sinalizacoes_questoes',
+    'feedbacks', 'correcoes_questoes', 'avisos', 'convites', 'sinalizacoes_questoes',
     'grupos', 'grupo_membros', 'subgrupos', 'flashcards_enviados', 'push_inscricoes'
   ] loop
     execute format('revoke all on public.%1$I from anon', t);
