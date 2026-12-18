@@ -922,3 +922,11 @@ Conferidos depois (17/12/2026): ordem da toxicidade do magnésio (reflexo patela
 ## 17/12/2026 — EAU 2026 (pediatria, próstata, LUTS masculino e feminino)
 
 Quatro questões que citavam edições antigas da EAU foram conferidas com os PDFs de 2026: `q-usprp2025-085`, `q-unicampdis2023-018`, `q-unicampdis2024-024`, `q-unicampdis2024-046`. Condutas das explicações compatíveis; nuances anotadas (orquidopexia antes de 12 meses, vigilância ativa × observação pela expectativa de vida, limiar de 40 mL para 5-ARI). Nada mudou nos gabaritos.
+
+## 18/12/2026 — Conferência AHA 2025 (resumo executivo) e AHA/ASA 2026
+
+Seis questões receberam nota datada (4 de RCP, 2 de AVC fora de escopo); nenhum gabarito ou explicação alterado. ADA 2027 (só introdução) não muda a edição vigente.
+
+## 18/12/2026 — ADA Standards of Care 2027
+
+Edição vigente da ADA atualizada para 2027 em `edicoes-vigentes.json`; 60 questões anotadas, sem mudança de gabarito ou explicação.
