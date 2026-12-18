@@ -926,3 +926,7 @@ Quatro questões que citavam edições antigas da EAU foram conferidas com os PD
 ## 18/12/2026 — Conferência AHA 2025 (resumo executivo) e AHA/ASA 2026
 
 Seis questões receberam nota datada (4 de RCP, 2 de AVC fora de escopo); nenhum gabarito ou explicação alterado. ADA 2027 (só introdução) não muda a edição vigente.
+
+## 18/12/2026 — ADA Standards of Care 2027
+
+Edição vigente da ADA atualizada para 2027 em `edicoes-vigentes.json`; 60 questões anotadas, sem mudança de gabarito ou explicação.
