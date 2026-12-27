@@ -154,6 +154,8 @@ window.ESC_ARQUIVOS.dados = [
   "prova-unifesp-2027",
   "prova-iamspe-2027",
   "prova-usp-2027",
+  "prova-enamed-2025",
+  "prova-enamed-2026",
   "banco-simulado-didatico-epm",
   "banco-didatico-grad-malaria",
   "banco-didatico-grad-tuberculose",
