@@ -930,3 +930,5 @@ Seis questões receberam nota datada (4 de RCP, 2 de AVC fora de escopo); nenhum
 ## 18/12/2026 — ADA Standards of Care 2027
 
 Edição vigente da ADA atualizada para 2027 em `edicoes-vigentes.json`; 60 questões anotadas, sem mudança de gabarito ou explicação.
+
+**Enamed 2025 e 2026 (27/12/2026).** Entraram as duas provas do Enamed (200 questões, caderno 1, gabarito definitivo), com explicações autorais nas diretrizes vigentes. O que decide o tratamento de cada caso especial: as anuladas (2025: 7, 9, 10, 11, 43, 76 e 100; 2026: 26 e 60) entram como anuladas, com o motivo marcado como não publicado; as "Excluídas" de 2025 (2, 40 e 88) vieram sem letra no gabarito oficial, e a letra gravada (B, B e D) é a resposta técnica definida aqui, com aviso na explicação; as desconsideradas de 2026 (12, 33, 67 e 80) mantêm a letra oficial, com aviso. Onde a diretriz atual diverge do gabarito, a letra oficial fica e a explicação mostra a conduta atual. Fontes: `docs/CONFERENCIA-DE-REFERENCIAS-NA-WEB.md`.
