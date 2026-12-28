@@ -3,7 +3,7 @@
 > Gerado por `npm run publicar` a partir do próprio conteúdo — **não edite**. A ordem é a de
 > carga (`dados/manifesto.js`). Para o detalhe de uma prova ou questão sem abrir arquivo: `npm run dados`.
 
-**Total:** 12738 questões (9905 reais, 2833 autorais), 943 cartões, 237 assuntos, 7 simulado(s), 172 arquivos.
+**Total:** 13038 questões (10205 reais, 2833 autorais), 943 cartões, 237 assuntos, 7 simulado(s), 175 arquivos.
 
 | Arquivo | O que é | Itens | Observações |
 | --- | --- | ---: | --- |
@@ -153,6 +153,9 @@
 | `prova-usp-2027.js` | USP-SP (FMUSP) 2027 — Residência Médica, Áreas Básicas e Acesso Direto | 100 questões |  |
 | `prova-enamed-2025.js` | Enamed 2025 | 100 questões | 7 anulada(s) |
 | `prova-enamed-2026.js` | Enamed 2026 | 100 questões | 2 anulada(s) |
+| `prova-enare-2022.js` | ENARE (Acesso Direto) 2022 | 100 questões | 6 anulada(s) |
+| `prova-enare-2024.js` | ENARE (Acesso Direto) 2024 | 100 questões |  |
+| `prova-enare-2025.js` | ENARE (Acesso Direto) 2025 | 100 questões | 4 anulada(s) |
 | `banco-simulado-didatico-epm.js` | SIMULADO DIDÁTICO EPM — 100 questões autorais (base: UNIFESP-EPM 2022 a 2026) | 100 questões |  |
 | `banco-didatico-grad-malaria.js` | Esc — Banco Didático 2026 | 27 questões | 3 anulada(s) |
 | `banco-didatico-grad-tuberculose.js` | Esc — Banco Didático 2026 | 182 questões | 9 anulada(s); 6 esperando figura |
