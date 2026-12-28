@@ -263,3 +263,17 @@ Textos oficiais abertos para as 200 explicações (só os trechos que decidem qu
 - **PCDT de TDAH 2022**, **osteoporose 2025**, **DM2 2026**, **dor crônica 2024**, **doença falciforme 2024**, **IST 2022**, **PEP 2024**, **malária 3ª ed. 2026**, **anemia ferropriva 2014**, **dengue 6ª ed. 2024**, **tuberculose 2019**, **Guia de Vigilância 6ª ed.**, **indicador C3 da APS (2025)**, **raiva (NT 8/2022 e NTC 35/2026)**, **declaração de óbito 2022**, **ondas de calor**, **SBP VSR 2017**, **SBC síndrome coronariana 2021**, **WSES colecistite 2020**.
 
 **Não abriram:** ISPAD (cetoacidose na criança), Diretriz Brasileira de Dislipidemias 2025 (2026/33: a repetição entre 12 e 16 anos é a do gabarito), orientações do SUS para inundações (2026/77), Inca 2016, CFM e sociedades de acesso fechado. Cada referência diz se o texto foi aberto.
+
+## Enare 2021/2022, 2023/2024 e 2024/2025 (Acesso Direto) — 28/12/2026
+
+Gabaritos usados:
+
+- **2021/2022**: definitivo, com o parecer dos recursos (gov.br/hubrasil). Anuladas 34, 51, 59, 68, 71 e 76; a 87 passou de E para B.
+- **2023/2024**: **preliminar** (21/11/2023). O portal gov.br não publica o definitivo, e os sites do Instituto AOCP e do Enare estão fora da rede da sessão. Há lista de anulações em repositório de terceiros, sem fonte oficial: não foi usada. **Pendente:** conferir com o definitivo as questões 9, 13, 50, 53, 87 e 99.
+- **2024/2025**: definitivo retificado (FGV, dez/2024). Anuladas 16, 42, 56 e 84.
+
+Textos oficiais abertos (só os trechos que decidem questão): Instrução Normativa do Calendário 2026, PCDT de IST 2022, manual de tuberculose, dengue 6ª ed., Guia de Vigilância 6ª ed., Lei nº 14.443/2022 (laqueadura) e a notícia do MS sobre mamografia (set/2025).
+
+Onde a norma atual difere do gabarito, a explicação mantém o gabarito e diz o que mudou: 2025/24, 26, 30, 39, 50, 57, 66, 67 e 91; 2022/41, 48, 51, 52, 65, 67 e 84; 2024/17 (publicidade médica) e 2024/87 (ganho de peso na gestação). Enunciado incoerente anotado em 2024/50 (o IMC calculado é 18,8, e não 23).
+
+**Não abriram:** CFM (resoluções), PCDT de hepatite C, ISPAD e sociedades de acesso fechado. Cada referência diz se o texto foi aberto.
